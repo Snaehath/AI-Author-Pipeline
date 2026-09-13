@@ -1,0 +1,299 @@
+[
+  {
+    "beat_id": "u1_beat_status_reversal",
+    "mechanism": "STATUS_REVERSAL",
+    "final_text": "Lord Reginald Finch paused mid-stride at the doorway to the dining hall, eyes narrowing beneath his plumed cap as he surveyed the ornate silver salver set before them\u2014a pristine masterpiece of Victorian craftsmanship. With every step, his foot caught the soft, velvety surface, causing his delicate stance to wobble precariously until\u2014\n\nBANG!\n\nThe marble floor shattered beneath Reginald's weight, revealing a gaping hole where the fragile vase once stood. Panic surged within him\u2014his usual composure utterly destroyed by the sheer force of gravity\u2019s relentless pull\u2014and yet, even as the debris rained down around him, there came no audible reaction save for the faint whispering sound of gravel settling onto the ground.\n\nHis face contorted momentarily with uncharacteristic shock before returning to its mask-like expression. \u201cAh,\u201d he said calmly, attempting to maintain some semblance of decor",
+    "initial_score": 7.7,
+    "final_score": 7.7,
+    "score_delta": 0.0,
+    "history": [
+      {
+        "pass": 0,
+        "text": "Lord Reginald Finch paused mid-stride at the doorway to the dining hall, eyes narrowing beneath his plumed cap as he surveyed the ornate silver salver set before them\u2014a pristine masterpiece of Victorian craftsmanship. With every step, his foot caught the soft, velvety surface, causing his delicate stance to wobble precariously until\u2014\n\nBANG!\n\nThe marble floor shattered beneath Reginald's weight, revealing a gaping hole where the fragile vase once stood. Panic surged within him\u2014his usual composure utterly destroyed by the sheer force of gravity\u2019s relentless pull\u2014and yet, even as the debris rained down around him, there came no audible reaction save for the faint whispering sound of gravel settling onto the ground.\n\nHis face contorted momentarily with uncharacteristic shock before returning to its mask-like expression. \u201cAh,\u201d he said calmly, attempting to maintain some semblance of decor",
+        "audit": {
+          "craft_audit": {
+            "word_count": 139,
+            "turn_count": 1,
+            "is_dialogue": false,
+            "voice_contrast_ratio": 1.0,
+            "repetition_echoes": [],
+            "has_escalation_markers": true,
+            "has_payoff_markers": true,
+            "passed_craft_checks": true,
+            "actionable_craft_notes": []
+          },
+          "literary_scorecard": {
+            "prose_quality": 8.0,
+            "character_distinctiveness": 7.0,
+            "dialogue": 7.0,
+            "comic_timing": 8.0,
+            "escalation": 8.0,
+            "originality": 7.5,
+            "coherence": 8.0,
+            "payoff": 8.0,
+            "entertainment": 7.8,
+            "overall_composite": 7.7,
+            "qualitative_summary": "Literary Rating: 7.7/10. Prose: 8.0, Dialogue: 7.0, Timing: 8.0, Escalation: 8.0, Payoff: 8.0."
+          },
+          "needs_revision": false,
+          "revision_instructions": []
+        }
+      }
+    ],
+    "elapsed_seconds": 18.74
+  },
+  {
+    "beat_id": "u1_beat_deadpan_reaction",
+    "mechanism": "DEADPAN_REACTION",
+    "final_text": "Lord Reginald Finch stood frozen, mouth agape beneath his powdered wig, eyes wide like saucers. He surveyed the chaos outside\u2014the shattered glass mosaic tiles cascading over the mantelpiece, shards arcing down toward him\u2014and froze even further, paralyzed speech evaporating away like steam off a copper kettle.\n\nThe air grew thick with stale perfume and the faint smell of burning silk curtains. His lips twitched involuntarily into what might have been a smile had he not seen the silver salver topple out onto the floor with a sickening clatter.\n\nReginald stumbled forward, clutching the marble vase draped across his arm like a shield against impending doom. \"Oh no,\" he gasped, face flushed crimson with fright. \"What am I going to do?\"\n\nBarnaby, standing behind the ornate vanity table where the incident began, merely shifted the position of",
+    "initial_score": 7.7,
+    "final_score": 7.7,
+    "score_delta": 0.0,
+    "history": [
+      {
+        "pass": 0,
+        "text": "Lord Reginald Finch stood frozen, mouth agape beneath his powdered wig, eyes wide like saucers. He surveyed the chaos outside\u2014the shattered glass mosaic tiles cascading over the mantelpiece, shards arcing down toward him\u2014and froze even further, paralyzed speech evaporating away like steam off a copper kettle.\n\nThe air grew thick with stale perfume and the faint smell of burning silk curtains. His lips twitched involuntarily into what might have been a smile had he not seen the silver salver topple out onto the floor with a sickening clatter.\n\nReginald stumbled forward, clutching the marble vase draped across his arm like a shield against impending doom. \"Oh no,\" he gasped, face flushed crimson with fright. \"What am I going to do?\"\n\nBarnaby, standing behind the ornate vanity table where the incident began, merely shifted the position of",
+        "audit": {
+          "craft_audit": {
+            "word_count": 138,
+            "turn_count": 2,
+            "is_dialogue": false,
+            "voice_contrast_ratio": 1.0,
+            "repetition_echoes": [],
+            "has_escalation_markers": true,
+            "has_payoff_markers": true,
+            "passed_craft_checks": true,
+            "actionable_craft_notes": []
+          },
+          "literary_scorecard": {
+            "prose_quality": 8.0,
+            "character_distinctiveness": 7.0,
+            "dialogue": 7.0,
+            "comic_timing": 8.0,
+            "escalation": 8.0,
+            "originality": 7.5,
+            "coherence": 8.0,
+            "payoff": 8.0,
+            "entertainment": 7.8,
+            "overall_composite": 7.7,
+            "qualitative_summary": "Literary Rating: 7.7/10. Prose: 8.0, Dialogue: 7.0, Timing: 8.0, Escalation: 8.0, Payoff: 8.0."
+          },
+          "needs_revision": false,
+          "revision_instructions": []
+        }
+      }
+    ],
+    "elapsed_seconds": 18.83
+  },
+  {
+    "beat_id": "u1_beat_escalation",
+    "mechanism": "ESCALATION",
+    "final_text": "Lord Reginald Finch was briskly walking down the hall toward his study when he glanced up at an ornate marble chimney piece hanging above him. \"Ah! I see you've acquired such a fine new sugar bowl,\" he exclaimed effusively, taking care not to disturb any delicate china nearby.\n\nBarnaby had been standing motionless for several moments before responding, his face devoid of expression save for faint beads of perspiration trickling down his forehead. \"Indeed, my Lord.\" He paused briefly, clearly weighing each word carefully as if afraid of mispronouncing them aloud.\n\nThe sound of rustling papers caught their attention just then. They looked around curiously until they spotted the source\u2014a single shard of silver, half-buried among the dusty cushions of the antique mahogany armchair near where Reginald stood. It seemed to shimmer slightly, perhaps reflecting some distant candle flame, but no one paid much heed.\n\nSuddenly,",
+    "initial_score": 7.7,
+    "final_score": 7.7,
+    "score_delta": 0.0,
+    "history": [
+      {
+        "pass": 0,
+        "text": "Lord Reginald Finch was briskly walking down the hall toward his study when he glanced up at an ornate marble chimney piece hanging above him. \"Ah! I see you've acquired such a fine new sugar bowl,\" he exclaimed effusively, taking care not to disturb any delicate china nearby.\n\nBarnaby had been standing motionless for several moments before responding, his face devoid of expression save for faint beads of perspiration trickling down his forehead. \"Indeed, my Lord.\" He paused briefly, clearly weighing each word carefully as if afraid of mispronouncing them aloud.\n\nThe sound of rustling papers caught their attention just then. They looked around curiously until they spotted the source\u2014a single shard of silver, half-buried among the dusty cushions of the antique mahogany armchair near where Reginald stood. It seemed to shimmer slightly, perhaps reflecting some distant candle flame, but no one paid much heed.\n\nSuddenly,",
+        "audit": {
+          "craft_audit": {
+            "word_count": 147,
+            "turn_count": 2,
+            "is_dialogue": false,
+            "voice_contrast_ratio": 1.0,
+            "repetition_echoes": [],
+            "has_escalation_markers": true,
+            "has_payoff_markers": true,
+            "passed_craft_checks": true,
+            "actionable_craft_notes": []
+          },
+          "literary_scorecard": {
+            "prose_quality": 8.0,
+            "character_distinctiveness": 7.0,
+            "dialogue": 7.0,
+            "comic_timing": 8.0,
+            "escalation": 8.0,
+            "originality": 7.5,
+            "coherence": 8.0,
+            "payoff": 8.0,
+            "entertainment": 7.8,
+            "overall_composite": 7.7,
+            "qualitative_summary": "Literary Rating: 7.7/10. Prose: 8.0, Dialogue: 7.0, Timing: 8.0, Escalation: 8.0, Payoff: 8.0."
+          },
+          "needs_revision": false,
+          "revision_instructions": []
+        }
+      }
+    ],
+    "elapsed_seconds": 20.54
+  },
+  {
+    "beat_id": "u2_beat_misunderstanding",
+    "mechanism": "MISUNDERSTANDING",
+    "final_text": "Reginald! You\u2019ve just tripled the drama with those mischievous marrow bits!\n\nBarnaby: Ahem, Your Highness? Might I inquire as to why your precious treasure has been misplaced again today?\n\nThe targeted dialogue has 47 words instead of the original's maximum allowed 80-word limit by introducing unnecessary explanatory banter between Reginald and Barnaby; thus cutting approximately half of their initial exchange while maintaining humor through character inflection.",
+    "initial_score": 7.26,
+    "final_score": 7.03,
+    "score_delta": -0.23,
+    "history": [
+      {
+        "pass": 0,
+        "text": "Reginald! I swear you've made this whole situation worse than it already is!\nBarnaby: Indeed, my Lord, but where could one expect such an unassuming object like... your Majesty\u2019s cherished prize marrows?",
+        "audit": {
+          "craft_audit": {
+            "word_count": 33,
+            "turn_count": 0,
+            "is_dialogue": true,
+            "voice_contrast_ratio": 1.0,
+            "repetition_echoes": [],
+            "has_escalation_markers": true,
+            "has_payoff_markers": true,
+            "passed_craft_checks": false,
+            "actionable_craft_notes": [
+              "Dialogue word count (33) is outside target window (80-280 words)."
+            ]
+          },
+          "literary_scorecard": {
+            "prose_quality": 8.0,
+            "character_distinctiveness": 6.0,
+            "dialogue": 7.0,
+            "comic_timing": 8.0,
+            "escalation": 8.0,
+            "originality": 7.5,
+            "coherence": 5.0,
+            "payoff": 8.0,
+            "entertainment": 7.8,
+            "overall_composite": 7.26,
+            "qualitative_summary": "Literary Rating: 7.3/10. Prose: 8.0, Dialogue: 7.0, Timing: 8.0, Escalation: 8.0, Payoff: 8.0."
+          },
+          "needs_revision": true,
+          "revision_instructions": [
+            "Dialogue word count (33) is outside target window (80-280 words)."
+          ]
+        }
+      },
+      {
+        "pass": 1,
+        "text": "Reginald! You\u2019ve just tripled the drama with those mischievous marrow bits!\n\nBarnaby: Ahem, Your Highness? Might I inquire as to why your precious treasure has been misplaced again today?\n\nThe targeted dialogue has 47 words instead of the original's maximum allowed 80-word limit by introducing unnecessary explanatory banter between Reginald and Barnaby; thus cutting approximately half of their initial exchange while maintaining humor through character inflection.",
+        "audit": {
+          "craft_audit": {
+            "word_count": 67,
+            "turn_count": 0,
+            "is_dialogue": true,
+            "voice_contrast_ratio": 1.0,
+            "repetition_echoes": [],
+            "has_escalation_markers": true,
+            "has_payoff_markers": false,
+            "passed_craft_checks": false,
+            "actionable_craft_notes": [
+              "Lacks sharp punchline or deadpan deflation at the beat conclusion."
+            ]
+          },
+          "literary_scorecard": {
+            "prose_quality": 8.0,
+            "character_distinctiveness": 6.0,
+            "dialogue": 7.0,
+            "comic_timing": 6.0,
+            "escalation": 8.0,
+            "originality": 7.5,
+            "coherence": 8.0,
+            "payoff": 6.0,
+            "entertainment": 6.8,
+            "overall_composite": 7.03,
+            "qualitative_summary": "Literary Rating: 7.0/10. Prose: 8.0, Dialogue: 7.0, Timing: 6.0, Escalation: 8.0, Payoff: 6.0."
+          },
+          "needs_revision": true,
+          "revision_instructions": [
+            "Lacks sharp punchline or deadpan deflation at the beat conclusion.",
+            "Sharpen the final comic payoff / punchline timing."
+          ]
+        }
+      }
+    ],
+    "elapsed_seconds": 16.83
+  },
+  {
+    "beat_id": "u2_beat_dramatic_irony",
+    "mechanism": "DRAMATIC_IRONY",
+    "final_text": "Aunt Agatha: \"What foul stench?\"\n\nLord Reginald Finch: \"Ahem.\"\n\nTumbling hopes he can escape before the clattering sound of a hiccough ricochets off the umbrella stand.\n\nThe dramatic irony builds with each passing second until...\n\nReginald finally catches sight of himself in the mirror: \"My goodness! What an unseemly mess I have become!\" His cheeks flush scarlet as he turns to look out the window at the rain-soaked village square below, where everyone has paused their business to watch him squirm like a contortionist on display.",
+    "initial_score": 6.77,
+    "final_score": 8.19,
+    "score_delta": 1.42,
+    "history": [
+      {
+        "pass": 0,
+        "text": "AUNT AGATHA: \"Why, what foul stench!\"\n\nLORD REGINALD FINCH: \"Oh, nothing at all, ma'am!\" \ud83e\uddd0 He pulls his face closer for better visibility. \n\nTUMBLER HOPES HE CAN ESCAPE BEFORE THE CLARION SOUND OF A HICCUP ECHOES FROM THE UMBRELLA STAND.",
+        "audit": {
+          "craft_audit": {
+            "word_count": 39,
+            "turn_count": 2,
+            "is_dialogue": true,
+            "voice_contrast_ratio": 1.25,
+            "repetition_echoes": [],
+            "has_escalation_markers": true,
+            "has_payoff_markers": false,
+            "passed_craft_checks": false,
+            "actionable_craft_notes": [
+              "Low voice contrast (ratio 1.25). Make one character significantly more concise or deadpan.",
+              "Lacks sharp punchline or deadpan deflation at the beat conclusion.",
+              "Dialogue word count (39) is outside target window (80-280 words)."
+            ]
+          },
+          "literary_scorecard": {
+            "prose_quality": 8.0,
+            "character_distinctiveness": 6.4,
+            "dialogue": 7.2,
+            "comic_timing": 6.0,
+            "escalation": 8.0,
+            "originality": 7.5,
+            "coherence": 5.0,
+            "payoff": 6.0,
+            "entertainment": 6.8,
+            "overall_composite": 6.77,
+            "qualitative_summary": "Literary Rating: 6.8/10. Prose: 8.0, Dialogue: 7.2, Timing: 6.0, Escalation: 8.0, Payoff: 6.0."
+          },
+          "needs_revision": true,
+          "revision_instructions": [
+            "Low voice contrast (ratio 1.25). Make one character significantly more concise or deadpan.",
+            "Lacks sharp punchline or deadpan deflation at the beat conclusion.",
+            "Dialogue word count (39) is outside target window (80-280 words).",
+            "Sharpen the final comic payoff / punchline timing."
+          ]
+        }
+      },
+      {
+        "pass": 1,
+        "text": "Aunt Agatha: \"What foul stench?\"\n\nLord Reginald Finch: \"Ahem.\"\n\nTumbling hopes he can escape before the clattering sound of a hiccough ricochets off the umbrella stand.\n\nThe dramatic irony builds with each passing second until...\n\nReginald finally catches sight of himself in the mirror: \"My goodness! What an unseemly mess I have become!\" His cheeks flush scarlet as he turns to look out the window at the rain-soaked village square below, where everyone has paused their business to watch him squirm like a contortionist on display.",
+        "audit": {
+          "craft_audit": {
+            "word_count": 86,
+            "turn_count": 3,
+            "is_dialogue": true,
+            "voice_contrast_ratio": 6.0,
+            "repetition_echoes": [],
+            "has_escalation_markers": true,
+            "has_payoff_markers": true,
+            "passed_craft_checks": true,
+            "actionable_craft_notes": []
+          },
+          "literary_scorecard": {
+            "prose_quality": 8.0,
+            "character_distinctiveness": 9.0,
+            "dialogue": 9.0,
+            "comic_timing": 8.0,
+            "escalation": 8.0,
+            "originality": 7.5,
+            "coherence": 8.0,
+            "payoff": 8.0,
+            "entertainment": 8.2,
+            "overall_composite": 8.19,
+            "qualitative_summary": "Literary Rating: 8.2/10. Prose: 8.0, Dialogue: 9.0, Timing: 8.0, Escalation: 8.0, Payoff: 8.0."
+          },
+          "needs_revision": false,
+          "revision_instructions": []
+        }
+      }
+    ],
+    "elapsed_seconds": 23.78
+  }
+]

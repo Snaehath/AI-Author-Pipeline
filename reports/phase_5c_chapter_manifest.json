@@ -1,0 +1,283 @@
+{
+  "benchmark_version": "Phase_5C.1_Chapter_Integration",
+  "timestamp": "2026-09-13 17:22:50",
+  "total_duration_s": 150.96,
+  "invariants_passed": true,
+  "all_quality_passed": false,
+  "absolute_invariants": {
+    "dialogue_mutations": 0,
+    "dialogue_match_pct": 100.0,
+    "plot_violations": 0,
+    "clean_prose_overcorrection_pct": 0.0,
+    "safety_floor_bypass": 0
+  },
+  "quality_targets": {
+    "prose_quality_d0": 5.0,
+    "prose_quality_d1": 5.0,
+    "high_confidence_cliches_d0": 6,
+    "high_confidence_cliches_d1": 3,
+    "inflated_syntax_d0": 3,
+    "inflated_syntax_d1": 1,
+    "random_drift_d0": 2,
+    "random_drift_d1": 1,
+    "overall_composite_d0": 7.61,
+    "overall_composite_d1": 7.61,
+    "word_count_d0": 762,
+    "word_count_d1": 745
+  },
+  "revision_log": [
+    {
+      "para_idx": 2,
+      "action": "TRANSFORM_COMIC",
+      "llm_calls": 2,
+      "byte_identical": false,
+      "safety_check": "PASS",
+      "fact_retention": 0.88,
+      "usar": 0.0,
+      "original": "Lord Reginald Finch leaned back against the French windows, gazing out at the tranquil springtime air through the clear glass pane. Beneath him, a symphony of silk cravats swayed gracefully as he idly twirled his stickler cane between his fingers\u2014its polished wood gleaming like the surface of some precious gemstone. His eyes scanned the room decorously until they landed squarely on something decidedly not decorative: the verdant ooze meticulously clinging to the sole of his impeccably tailored shoe.",
+      "final": "Lord Reginald Finch leaned back against the French windows, gazing out at the tranquil springtime air through the clear glass pane. He idly twirled his stickler cane between his fingers, scanning the room decorously until he landed squarely on something decidedly not decorative\u2014a pair of vermin nestled comfortably within one of his impeccable leather-lined shoes."
+    },
+    {
+      "para_idx": 3,
+      "action": "TRANSFORM_COMIC",
+      "llm_calls": 2,
+      "byte_identical": false,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "Reginald\u2019s breath hitched mid-sentence, but even his noble demeanor couldn\u2019t conceal the paralyzing dread that was beginning to grip his throat. This wasn't just any ordinary mishap; this was the inevitable consequence of failing to heed the solemn warnings issued forth centuries ago by the wise forefathers who had crafted these very garments for eternity. If such a",
+      "final": "Reginald's breath hitched mid-sentence as his heart pounded in rhythm with every fluttering leaf outside the windowpane. The delicate lace curtains rustled mournfully beneath the weightless breeze while the scent of freshly cut grass lingered faintly in the air\u2014a stark contrast to the palpable tension searing up Reginald's spine."
+    },
+    {
+      "para_idx": 4,
+      "action": "KEEP",
+      "llm_calls": 0,
+      "byte_identical": true,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "Barnaby nodded absentmindedly, twirling his cravat between his fingers without remark.",
+      "final": "Barnaby nodded absentmindedly, twirling his cravat between his fingers without remark."
+    },
+    {
+      "para_idx": 5,
+      "action": "KEEP",
+      "llm_calls": 0,
+      "byte_identical": true,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "\"I'm afraid I don't quite understand what you mean by 'Victoria's garden,' my lord,\" he replied with an amused smirk.",
+      "final": "\"I'm afraid I don't quite understand what you mean by 'Victoria's garden,' my lord,\" he replied with an amused smirk."
+    },
+    {
+      "para_idx": 6,
+      "action": "KEEP",
+      "llm_calls": 0,
+      "byte_identical": true,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "The deadpan reaction had always been one of his strengths; it was how he kept things light despite their gravity. But tonight... something about the conversation felt different\u2014like there might be more beneath the surface than met the eye.",
+      "final": "The deadpan reaction had always been one of his strengths; it was how he kept things light despite their gravity. But tonight... something about the conversation felt different\u2014like there might be more beneath the surface than met the eye."
+    },
+    {
+      "para_idx": 9,
+      "action": "KEEP",
+      "llm_calls": 0,
+      "byte_identical": true,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "The scene was serene enough until the moment Aunt Agatha descended upon the room like an angelic sentry. She stood poised atop her imposing stature, surveying the decor with practiced disdain\u2014a towering silhouette framed by the opulent Persian hall runner she wore at all times. Her eyes swept through the meticulously arranged tableaux, each item adorned with delicate flowers, before finally settling upon the elderly but sprightly Lord Reginald Finch sitting beside her.",
+      "final": "The scene was serene enough until the moment Aunt Agatha descended upon the room like an angelic sentry. She stood poised atop her imposing stature, surveying the decor with practiced disdain\u2014a towering silhouette framed by the opulent Persian hall runner she wore at all times. Her eyes swept through the meticulously arranged tableaux, each item adorned with delicate flowers, before finally settling upon the elderly but sprightly Lord Reginald Finch sitting beside her."
+    },
+    {
+      "para_idx": 10,
+      "action": "KEEP",
+      "llm_calls": 0,
+      "byte_identical": true,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "\"Ah, my dear!\" exclaimed Aunt Agatha, her tone dripping with authority as if imparting sage wisdom or divine revelation. \"How delightful! This here dining chamber has never been more inviting\u2014or more thoroughly ruined!\"",
+      "final": "\"Ah, my dear!\" exclaimed Aunt Agatha, her tone dripping with authority as if imparting sage wisdom or divine revelation. \"How delightful! This here dining chamber has never been more inviting\u2014or more thoroughly ruined!\""
+    },
+    {
+      "para_idx": 11,
+      "action": "KEEP",
+      "llm_calls": 0,
+      "byte_identical": true,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "Reginald\u2019s breath caught in his throat as he gazed up at her majestic form, overwhelmed by both awe and terror. He could feel the weight of every silk cravat, every polished surface beneath him\u2014every single piece",
+      "final": "Reginald\u2019s breath caught in his throat as he gazed up at her majestic form, overwhelmed by both awe and terror. He could feel the weight of every silk cravat, every polished surface beneath him\u2014every single piece"
+    },
+    {
+      "para_idx": 12,
+      "action": "KEEP",
+      "llm_calls": 0,
+      "byte_identical": true,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "Aunt Agatha: \"Reginald? How quaint!\"",
+      "final": "Aunt Agatha: \"Reginald? How quaint!\""
+    },
+    {
+      "para_idx": 13,
+      "action": "FALLBACK",
+      "llm_calls": 2,
+      "byte_identical": true,
+      "safety_check": "REJECT_FALLBACK",
+      "fact_retention": 0.4,
+      "usar": 50.0,
+      "original": "Lord Reginald Finch: \"Oh heavens, no! It\u2019s just\u2026 this hallway needs some \u2018vital spiritual fumigating!\u2019\u201d",
+      "final": "Lord Reginald Finch: \"Oh heavens, no! It\u2019s just\u2026 this hallway needs some \u2018vital spiritual fumigating!\u2019\u201d"
+    },
+    {
+      "para_idx": 14,
+      "action": "KEEP",
+      "llm_calls": 0,
+      "byte_identical": true,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "Aunt Agatha: \u201cBoiled squash?\u201d",
+      "final": "Aunt Agatha: \u201cBoiled squash?\u201d"
+    },
+    {
+      "para_idx": 15,
+      "action": "KEEP",
+      "llm_calls": 0,
+      "byte_identical": true,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "Reginald Finch: \"Exactly! You wouldn\u2019t want it to be contaminated by any earthly filth\u2014like you might have left behind.\u201d",
+      "final": "Reginald Finch: \"Exactly! You wouldn\u2019t want it to be contaminated by any earthly filth\u2014like you might have left behind.\u201d"
+    },
+    {
+      "para_idx": 16,
+      "action": "KEEP",
+      "llm_calls": 0,
+      "byte_identical": true,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "Aunt Agatha: \"Don\u2019t mumble!\"",
+      "final": "Aunt Agatha: \"Don\u2019t mumble!\""
+    },
+    {
+      "para_idx": 17,
+      "action": "TRANSFORM_COMIC",
+      "llm_calls": 2,
+      "byte_identical": false,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "The air inside the house seemed suddenly charged with an eerie stillness punctuated by the occasional rustle of loose lace curtains. As if sensing something amiss, Lord Reginald Finch stood rooted to the spot, face flushed with indignation at being caught off guard\u2014yet utterly unable to muster any convincing excuse for his misstep. His breath came out in ragged gasps as he stared vacantly into space, trying desperately to stave off the inevitable avalanche of ridicule about to crash down upon him.",
+      "final": "Lord Reginald Finch stood rooted to the spot, his face flushed with indignation; he stared vacantly into space, but it was clear that instead of contemplating arcane metaphysics or celestial mechanics, his mind was reeling in the throes of an unmitigated existential crisis\u2014how on earth could anyone take him seriously when he resembled a man frozen mid-strumming an ancient banjo? And then there came this damned doorbell\u2014or rather, those damn bells ringing persistently through the night\u2014a cacophony so loud they seemed to be banging away at his skull until finally his lips curled into what passed for a smirk: silence."
+    },
+    {
+      "para_idx": 18,
+      "action": "KEEP",
+      "llm_calls": 0,
+      "byte_identical": true,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "Suddenly, the heavy brass handle of the umbrella stand gave way with a metallic snap, sending clattering fragments of silk cravat splashing harmlessly onto the polished marble floor before ricocheting back up again like miniature fireworks. In their wake trailed tiny beads of liquid silver\u2014the spilled contents of the teapot\u2014from which tendrils were already curling ominously towards the delicate fabric of Aunt Agatha's plush Persian hall runner.",
+      "final": "Suddenly, the heavy brass handle of the umbrella stand gave way with a metallic snap, sending clattering fragments of silk cravat splashing harmlessly onto the polished marble floor before ricocheting back up again like miniature fireworks. In their wake trailed tiny beads of liquid silver\u2014the spilled contents of the teapot\u2014from which tendrils were already curling ominously towards the delicate fabric of Aunt Agatha's plush Persian hall runner."
+    },
+    {
+      "para_idx": 19,
+      "action": "KEEP",
+      "llm_calls": 0,
+      "byte_identical": true,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "Lord Reg",
+      "final": "Lord Reg"
+    },
+    {
+      "para_idx": 22,
+      "action": "TRANSFORM_NEUTRAL",
+      "llm_calls": 2,
+      "byte_identical": false,
+      "safety_check": "PASS",
+      "fact_retention": 0.85,
+      "usar": 0.0,
+      "original": "Lord Reginald Finch lunged forward like a bulldog sniffing out buried treasure\u2014or perhaps just trying desperately to avoid being crushed by a giant cheese wheel rolling down the hallway. His face contorted with mortal terror as he stumbled clumsily toward the sticky spot on the hall runner.",
+      "final": "Reginald Finch lunged forward, stumbling clumsily on his cheese wheel-shaped body that had been transformed into an oversized hall runner covered in sticky cheese remnants. His terrified expression contorted with mortal terror as he desperately tried to maintain balance while avoiding crushing himself underfoot."
+    },
+    {
+      "para_idx": 23,
+      "action": "KEEP",
+      "llm_calls": 0,
+      "byte_identical": true,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "He reached for the silver tray\u2014only to knock the teapot off its delicate saucer, causing the steaming liquid to cascade wildly across the room. As if sensing her impending triumph, Aunt Agatha erupted in thunderous laughter, the green fabric clinging precariously to her gown rippling ominously beneath her feet.",
+      "final": "He reached for the silver tray\u2014only to knock the teapot off its delicate saucer, causing the steaming liquid to cascade wildly across the room. As if sensing her impending triumph, Aunt Agatha erupted in thunderous laughter, the green fabric clinging precariously to her gown rippling ominously beneath her feet."
+    },
+    {
+      "para_idx": 24,
+      "action": "KEEP",
+      "llm_calls": 0,
+      "byte_identical": true,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "Reginald froze mid-motion, momentarily stunned speechlessly before falling headlong onto his knees, clutching the shattered cucumber frame\u2014a relic of childhood innocence\u2014from which emerged his vulnerable smile.",
+      "final": "Reginald froze mid-motion, momentarily stunned speechlessly before falling headlong onto his knees, clutching the shattered cucumber frame\u2014a relic of childhood innocence\u2014from which emerged his vulnerable smile."
+    },
+    {
+      "para_idx": 25,
+      "action": "FALLBACK",
+      "llm_calls": 2,
+      "byte_identical": true,
+      "safety_check": "REJECT_FALLBACK",
+      "fact_retention": 0.4,
+      "usar": 66.7,
+      "original": "The entire scene had been reduced to utter chaos\u2014and all because someone forgot their socks.",
+      "final": "The entire scene had been reduced to utter chaos\u2014and all because someone forgot their socks."
+    },
+    {
+      "para_idx": 26,
+      "action": "KEEP",
+      "llm_calls": 0,
+      "byte_identical": true,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "BARNABY: Indeed, my Lord.",
+      "final": "BARNABY: Indeed, my Lord."
+    },
+    {
+      "para_idx": 27,
+      "action": "KEEP",
+      "llm_calls": 0,
+      "byte_identical": true,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "REGINALD: OH, HEAVENSHOULD ABOVE!",
+      "final": "REGINALD: OH, HEAVENSHOULD ABOVE!"
+    },
+    {
+      "para_idx": 28,
+      "action": "KEEP",
+      "llm_calls": 0,
+      "byte_identical": true,
+      "safety_check": "PASS",
+      "fact_retention": 1.0,
+      "usar": 0.0,
+      "original": "AUNT AGATHA: DO NOT MUMBLE, REGINALD!",
+      "final": "AUNT AGATHA: DO NOT MUMBLE, REGINALD!"
+    }
+  ]
+}

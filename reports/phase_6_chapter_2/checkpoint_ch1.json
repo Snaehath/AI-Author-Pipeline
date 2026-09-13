@@ -1,0 +1,80 @@
+{
+  "chapter_num": 1,
+  "events_summary": "Chapter 1 concluded. Reginald attempted to disguise the marrow mishap as spiritual fumigation while Aunt Agatha smelled boiled squash. Initial: 'Lord Reginald Finch leaned back against the French windows, gazing out at the tranquil springtime air through the clear glass pane. He idly twirled hi...'; Concluding: 'AUNT AGATHA: DO NOT MUMBLE, REGINALD!'.",
+  "character_knowledge": {
+    "Lord Reginald Finch": [
+      "Prize marrow was crushed by Reginald",
+      "Aunt Agatha smelled boiled squash and inspected his shoe",
+      "Cucumber frame was shattered"
+    ],
+    "Barnaby": [
+      "Prize marrow was crushed by Reginald",
+      "Reginald attempted to claim the smell was spiritual fumigation"
+    ],
+    "Aunt Agatha": [
+      "Hallway smelled of boiled squash",
+      "Reginald behaved in a guilty, flustered manner",
+      "Reginald had verdant residue on his shoe"
+    ],
+    "Countess of Dumbleton": []
+  },
+  "prop_states": {
+    "prize marrow": "ruined / punctured / concealed",
+    "cucumber frame": "shattered",
+    "reginald shoe": "stained with verdant marrow ooze"
+  },
+  "unresolved_secrets": [
+    {
+      "secret_id": "ruined_prize_marrow",
+      "known_by": [
+        "Lord Reginald Finch",
+        "Barnaby"
+      ],
+      "hidden_from": [
+        "Aunt Agatha",
+        "Countess of Dumbleton"
+      ],
+      "content": "The 40-pound prize marrow in the conservatory is crushed and ruined."
+    }
+  ],
+  "open_threads": [
+    "Aunt Agatha announces 3:00 PM formal inspection of the conservatory marrow",
+    "Reginald must procure a substitute decoy marrow or keep original concealed"
+  ],
+  "callbacks": [
+    {
+      "id": "cb_001",
+      "source_chapter": 1,
+      "source_event": "Reginald damaged the cucumber frame in the conservatory",
+      "target_chapter": 2,
+      "callback_type": "physical_reaction",
+      "phrase_or_concept": "shattered cucumber frame",
+      "target_scene": 1,
+      "required": true,
+      "status": "pending"
+    },
+    {
+      "id": "cb_002",
+      "source_chapter": 1,
+      "source_event": "Reginald claimed the marrow stench was spiritual fumigating",
+      "target_chapter": 2,
+      "callback_type": "verbal_echo",
+      "phrase_or_concept": "vital spiritual fumigating",
+      "target_scene": 2,
+      "required": true,
+      "status": "pending"
+    },
+    {
+      "id": "cb_003",
+      "source_chapter": 1,
+      "source_event": "Aunt Agatha smelled boiled squash in the hall",
+      "target_chapter": 2,
+      "callback_type": "verbal_echo",
+      "phrase_or_concept": "boiled squash",
+      "target_scene": 2,
+      "required": true,
+      "status": "pending"
+    }
+  ],
+  "timeline_marker": "Afternoon follows Late Morning (approximately 1:30 PM to 3:00 PM tea)"
+}
