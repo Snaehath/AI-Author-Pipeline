@@ -6,7 +6,6 @@ to prevent text collage leakage and enforce consistent character identities.
 """
 
 from typing import Dict, Any, List, Optional
-import json
 
 
 class CharacterSpec:

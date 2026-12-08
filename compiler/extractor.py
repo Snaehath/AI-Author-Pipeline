@@ -6,7 +6,7 @@ Uses deterministic regex and keyword pattern rules to ground prose in state muta
 """
 
 import re
-from typing import List, Dict, Any, Optional
+from typing import List, Any, Optional
 from story_engine.events.event import StoryEvent, EventType
 from story_engine.events.diff import CandidateDiff, StateDelta
 from story_engine.contracts.scene import SceneContract

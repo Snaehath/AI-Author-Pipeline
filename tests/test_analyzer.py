@@ -5,8 +5,6 @@ Executes automated checks on POV detectors, tone/mood analyzers, conflict classi
 foreshadowing detectors, and end-to-end story_analysis.json generation.
 """
 
-import json
-import os
 import sys
 import tempfile
 import unittest

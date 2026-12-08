@@ -11,8 +11,6 @@ Verifies:
 """
 
 import json
-from pathlib import Path
-import pytest
 
 from dataset_generator.taxonomy import (
     ComicMechanism,

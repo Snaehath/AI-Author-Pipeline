@@ -37,7 +37,13 @@ def setup_logger(
         datefmt="%Y-%m-%d %H:%M:%S",
     )
 
-    # Console Handler
+    # Console Handler. Windows consoles default to cp1252, which cannot encode the
+    # ✓/🟢 glyphs used in log messages; degrade them instead of raising.
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(errors="replace")
+        except (ValueError, OSError):
+            pass
     console_handler = logging.StreamHandler(sys.stdout)
     console_handler.setFormatter(formatter)
     logger.addHandler(console_handler)

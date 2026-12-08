@@ -7,7 +7,7 @@ rather than memorizing specific character names.
 """
 
 import re
-from typing import Dict, List
+from typing import Dict
 
 
 class CharacterAnonymizer:

@@ -35,7 +35,7 @@ if str(WORKSPACE_ROOT.parent) not in sys.path:
     sys.path.insert(0, str(WORKSPACE_ROOT.parent))
 
 try:
-    import pyarrow
+    import pyarrow  # noqa: F401  (probe: a broken pyarrow DLL must not crash transformers)
 except (OSError, ModuleNotFoundError, ImportError):
     sys.modules["pyarrow"] = None
 
@@ -483,40 +483,6 @@ def run_inference_regime(
     return raw_results
 
 
-def run_experiment_003(
-    model_path: Path = DEFAULT_MODEL_PATH,
-    adapter_path: Path = DEFAULT_ADAPTER_PATH,
-    eval_file: Path = DEFAULT_EVAL_FILE,
-    regime_a_raw_out: Path = DEFAULT_REGIME_A_RAW,
-    regime_b_raw_out: Path = DEFAULT_REGIME_B_RAW,
-    report_json_path: Path = DEFAULT_REPORT_JSON,
-    report_md_path: Path = DEFAULT_REPORT_MD,
-) -> dict[str, Any]:
-    """Execute complete Phase 4C-1 A/B experiment."""
-    # 1. Verify sealed benchmark
-    eval_records = verify_benchmark_dataset(eval_file)
-    bench_hash = compute_file_sha256(eval_file)
-    print(f"Benchmark verified: {eval_file.name} ({len(eval_records)} records, SHA-256: {bench_hash})")
-
-    # 2. Load model + Epoch-2 adapter
-    print(f"Loading tokenizer from: {model_path}...")
-    tokenizer = AutoTokenizer.from_pretrained(str(model_path), trust_remote_code=True)
-    if tokenizer.pad_token is None:
-        tokenizer.pad_token = tokenizer.eos_token
-
-    print(f"Loading base model from: {model_path}...")
-    base_model = AutoModelForCausalLM.from_pretrained(
-        str(model_path),
-        torch_dtype=torch.float16,
-        device_map="auto",
-        trust_remote_code=True,
-    )
-
-    print(f"Attaching Epoch-2 Adapter from: {adapter_path}...")
-    model = PeftModel.from_pretrained(base_model, str(adapter_path))
-    model.eval()
-
-    # 3. Run Regime A (Control)
 def generate_markdown_report(report_data: dict[str, Any]) -> str:
     """Generate comprehensive markdown scorecard and scientific analysis."""
     sc_a = report_data["regime_a_control"]

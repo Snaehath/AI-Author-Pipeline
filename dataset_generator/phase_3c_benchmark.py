@@ -9,14 +9,13 @@ the gold human audit.
 
 import argparse
 import json
-import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 
 from dataset_generator.deduplicator import NormalizedTextDeduplicator
 from dataset_generator.factual_analyzer import FactualSceneAnalyzer
 from dataset_generator.craft_annotator import ComedyCraftAnnotator
-from dataset_generator.taxonomy import CraftPresence, CraftStratum, ReviewStatus
+from dataset_generator.taxonomy import CraftStratum, ReviewStatus
 
 
 class Phase3CRegressionBenchmark:

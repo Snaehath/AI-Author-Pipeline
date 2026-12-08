@@ -86,7 +86,6 @@ class TextNormalizer:
         text = "\n".join(lines)
 
         # Collapse 3 or more consecutive newlines into double newlines (paragraph boundary)
-        max_newlines = "\n" * (self.max_blank_lines + 1)
         target_newlines = "\n" * 2
         text = re.sub(rf"\n{{{self.max_blank_lines + 1},}}", target_newlines, text)
 

@@ -14,7 +14,6 @@ logger = setup_logger("AI_Author.Ingestion.Extractors")
 
 class ExtractionError(Exception):
     """Exception raised for errors encountered during text extraction."""
-    pass
 
 
 def extract_from_txt(file_path: Path) -> str:

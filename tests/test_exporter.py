@@ -4,7 +4,6 @@ Unit and Integration Tests for Manuscript Exporter Utility.
 Executes automated checks on DOCX and PDF manuscript generation.
 """
 
-import os
 import sys
 import tempfile
 import unittest

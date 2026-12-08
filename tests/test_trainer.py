@@ -6,7 +6,6 @@ and training pipeline path resolution.
 """
 
 import json
-import os
 import sys
 import tempfile
 import unittest

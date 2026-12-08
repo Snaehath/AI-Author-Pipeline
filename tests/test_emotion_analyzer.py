@@ -5,8 +5,6 @@ Executes automated checks on valence & intensity calculators, emotion timeline t
 and end-to-end emotion_analysis.json generation.
 """
 
-import json
-import os
 import sys
 import tempfile
 import unittest

@@ -352,7 +352,7 @@ python setup_project.py
 
 ### Run Tests
 
-Run the full automated test suite (119 tests covering state engine, invariants, compiler, search, deduplication, comedy craft gate, and calibration regression benchmark):
+Run the full automated test suite (state engine, invariants, compiler, search, deduplication, comedy craft gate, entity grounding, and calibration regression benchmark):
 
 ```powershell
 python -m pytest tests/

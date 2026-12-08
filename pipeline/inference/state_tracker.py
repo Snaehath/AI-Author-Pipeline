@@ -6,8 +6,7 @@ that evolve scene-by-scene to maintain deep psychological and narrative continui
 """
 
 from dataclasses import dataclass, field, asdict
-from typing import Dict, Any, List, Optional
-import json
+from typing import Dict, Any, List
 
 
 @dataclass

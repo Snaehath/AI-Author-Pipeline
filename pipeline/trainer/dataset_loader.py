@@ -7,7 +7,7 @@ ready for causal language modeling fine-tuning.
 
 import sys
 try:
-    import pyarrow
+    import pyarrow  # noqa: F401  (probe: a broken pyarrow DLL must not crash transformers)
 except (OSError, ModuleNotFoundError, ImportError):
     sys.modules["pyarrow"] = None
 
@@ -17,6 +17,26 @@ from typing import List, Dict, Any, Optional
 from AI_Author.utils.logger import setup_logger
 
 logger = setup_logger("AI_Author.Trainer.DatasetLoader")
+
+
+def split_chatml_prompt_completion(example: Dict[str, Any]) -> Dict[str, str]:
+    """Splits an SFT record into a ChatML prompt (system + user + assistant header) and its completion.
+
+    Training on {"prompt", "completion"} pairs makes TRL compute the loss on the completion only,
+    so the model learns to write the story rather than to reproduce the instructions.
+    """
+    sys_msg = example.get("system", "You are a professional AI novel author.")
+    instruction = example.get("instruction", "")
+    inp = example.get("input", "")
+    user_msg = f"{instruction}\n\n{inp}".strip() if inp else instruction
+    return {
+        "prompt": (
+            f"<|im_start|>system\n{sys_msg}<|im_end|>\n"
+            f"<|im_start|>user\n{user_msg}<|im_end|>\n"
+            f"<|im_start|>assistant\n"
+        ),
+        "completion": f"{example.get('output', '')}<|im_end|>",
+    }
 
 
 def format_chatml_prompt(example: Dict[str, Any]) -> str:
@@ -72,7 +92,7 @@ def load_and_tokenize_sft_dataset(
     tokenizer: Optional[Any] = None,
     max_seq_length: int = 512,
 ) -> Any:
-    """Loads JSONL dataset and converts to Hugging Face Dataset format if dependencies are available.
+    """Loads a JSONL SFT dataset as a Hugging Face Dataset of {"prompt", "completion"} pairs.
 
     Args:
         jsonl_path: Path to jsonl dataset file.
@@ -80,18 +100,16 @@ def load_and_tokenize_sft_dataset(
         max_seq_length: Token length cutoff.
 
     Returns:
-        Hugging Face Dataset or list of formatted prompt dicts.
+        Hugging Face Dataset with "prompt" and "completion" columns.
     """
     raw_entries = load_sft_jsonl_raw(jsonl_path)
-    formatted_prompts = [format_chatml_prompt(entry) for entry in raw_entries]
+    pairs = [split_chatml_prompt_completion(entry) for entry in raw_entries]
 
-    try:
-        from datasets import Dataset
+    from datasets import Dataset
 
-        data_dict = {"text": formatted_prompts}
-        hf_dataset = Dataset.from_dict(data_dict)
-        logger.info(f"Converted {len(formatted_prompts)} prompts to Hugging Face Dataset object.")
-        return hf_dataset
-    except ImportError:
-        logger.warning("'datasets' package not installed. Returning raw text prompt list.")
-        return [{"text": p} for p in formatted_prompts]
+    hf_dataset = Dataset.from_dict({
+        "prompt": [p["prompt"] for p in pairs],
+        "completion": [p["completion"] for p in pairs],
+    })
+    logger.info(f"Built {len(pairs)} prompt/completion pairs from '{Path(jsonl_path).name}'.")
+    return hf_dataset

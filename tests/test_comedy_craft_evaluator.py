@@ -26,14 +26,12 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
 
 import pytest
 
 from pipeline.evaluator.comedy_craft_evaluator import (
     CANONICAL_MECHANISMS,
     EXPECTED_EVAL_COUNT,
-    EXPECTED_EVAL_SHA256,
     compute_evaluation_metrics,
     format_eval_prompt,
     parse_prediction,

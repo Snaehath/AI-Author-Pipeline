@@ -5,7 +5,7 @@ Filters and retrieves ONLY scene-relevant character states, object locations, an
 for the specific characters present in the active scene, keeping prompt contexts focused and scalable.
 """
 
-from typing import List, Dict, Any
+from typing import List
 from AI_Author.pipeline.inference.state_tracker import CharacterStateTracker
 
 

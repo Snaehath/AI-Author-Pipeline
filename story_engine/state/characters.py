@@ -3,7 +3,7 @@ Character state definitions.
 """
 
 from dataclasses import dataclass, field, asdict
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List
 
 
 @dataclass

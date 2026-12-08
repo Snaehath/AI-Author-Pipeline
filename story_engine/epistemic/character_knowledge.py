@@ -4,8 +4,8 @@ Character Knowledge Isolation.
 Maintains what individual characters know, suspect, or are completely ignorant of.
 """
 
-from dataclasses import dataclass, field, asdict
-from typing import Dict, Any, Set, List, Optional
+from dataclasses import dataclass, field
+from typing import Dict, Any, Set
 
 
 @dataclass

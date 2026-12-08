@@ -3,7 +3,7 @@ Spatial Locations and Accessibility Graph.
 """
 
 from dataclasses import dataclass, field, asdict
-from typing import Dict, Any, List, Set, Optional
+from typing import Dict, Any, List, Optional
 
 
 @dataclass

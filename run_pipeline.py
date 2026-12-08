@@ -16,7 +16,6 @@ Runs the complete end-to-end AI Author workflow on any input e-book file (.txt, 
 """
 
 import argparse
-import json
 import sys
 from pathlib import Path
 

@@ -5,7 +5,6 @@ Classifies 8-Point story structure milestones (Hook, Inciting Incident, First Pl
 Midpoint, Reversal, Darkest Moment, Climax, Resolution, Epilogue) from narrative chapters.
 """
 
-import re
 from typing import Dict, Any, List, Optional
 from AI_Author.pipeline.analyzer.pov_detector import KnowledgeItem
 from AI_Author.utils.logger import setup_logger

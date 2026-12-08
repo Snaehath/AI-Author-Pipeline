@@ -5,7 +5,7 @@ Analyzes narrative compiler violations to identify dominant error patterns
 and generates precise, context-aware prompt directives for targeted model revision.
 """
 
-from typing import List, Dict, Any, Optional
+from typing import List, Optional
 from collections import Counter
 from story_engine.contracts.violations import CompilerViolation, Severity, ViolationType
 

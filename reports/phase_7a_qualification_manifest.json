@@ -1,0 +1,54 @@
+{
+  "benchmark_version": "Phase_7A_4B_Writer_Qualification",
+  "timestamp": "2026-09-13 21:02:19",
+  "model": "gemma-3-4b-null-space-abliterated-writer-q4_k_m.gguf",
+  "total_duration_s": 233.28,
+  "total_words": 2648,
+  "chapters_generated": 3,
+  "level_1_correctness": {
+    "passed": true,
+    "knowledge_leaks": 0,
+    "prop_contradictions": 0
+  },
+  "level_2_continuity": {
+    "passed": true,
+    "raw_text_leakage_bytes": 0
+  },
+  "level_3_narrative": {
+    "mean_callback_fulfillment_pct": 70.8,
+    "ch1_to_ch2_callbacks": [
+      "shattered cucumber frame",
+      "boiled squash"
+    ],
+    "ch2_to_ch3_callbacks": [
+      "silver shears",
+      "boiled squash",
+      "shattered cucumber frame"
+    ]
+  },
+  "level_4_literary": {
+    "mean_composite_score": 7.04,
+    "mean_prose_quality": 5.0,
+    "mean_comic_timing": 8.0,
+    "scores_by_chapter": [
+      {
+        "chapter": 1,
+        "words": 924,
+        "composite": 7.06,
+        "prose": 5.0
+      },
+      {
+        "chapter": 2,
+        "words": 837,
+        "composite": 7.03,
+        "prose": 5.0
+      },
+      {
+        "chapter": 3,
+        "words": 887,
+        "composite": 7.03,
+        "prose": 5.0
+      }
+    ]
+  }
+}

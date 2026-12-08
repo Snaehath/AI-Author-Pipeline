@@ -7,7 +7,6 @@ Performs a post-generation verification pass over generated chapters to detect:
 3. Unresolved plot points or missing scene goal completions.
 """
 
-import re
 from typing import Dict, Any, List
 
 

@@ -4,8 +4,8 @@ Ground Truth Fact Base (World Truth).
 Maintains all objective truths of the fictional universe, regardless of who knows them.
 """
 
-from dataclasses import dataclass, field, asdict
-from typing import Dict, Any, List, Optional
+from dataclasses import dataclass, asdict
+from typing import Dict, Any, Optional
 
 
 @dataclass

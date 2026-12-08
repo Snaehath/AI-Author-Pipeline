@@ -1,13 +1,15 @@
 """
 Training Pipeline Orchestrator Module.
 
-Loads train/val SFT datasets, builds 4-bit QLoRA model, runs local training,
-and saves fine-tuned LoRA adapters to models/story_lora_adapter/.
+Loads train/val SFT datasets as prompt/completion pairs (loss on the completion only),
+builds a 4-bit QLoRA model, trains locally and saves the LoRA adapter.
+
+    python -m pipeline.trainer.train_pipeline --config config/train_story_config.json
 """
 
 import sys
 try:
-    import pyarrow
+    import pyarrow  # noqa: F401  (probe: a broken pyarrow DLL must not crash transformers)
 except OSError:
     sys.modules["pyarrow"] = None
 
@@ -19,8 +21,9 @@ from typing import Dict, Any, Optional
 
 # Ensure project root is in sys.path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+for _p in (PROJECT_ROOT, PROJECT_ROOT.parent):  # parent makes `import AI_Author` resolvable
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 from .dataset_loader import load_and_tokenize_sft_dataset
 from .qlora_builder import build_qlora_model_and_tokenizer, TrainingDependencyError
@@ -96,7 +99,7 @@ class TrainingPipeline:
         val_path = self.root_dir / val_rel
 
         if not train_path.exists():
-            raise FileNotFoundError(f"Train dataset missing at '{train_path}'. Please run Module 8 first.")
+            raise FileNotFoundError(f"Train dataset missing at '{train_path}'. Build it with: python -m dataset_generator.build_story_sft")
 
         # Step 3: Build Model & Tokenizer
         lora_settings = self.config.get("lora", {})
@@ -119,90 +122,59 @@ class TrainingPipeline:
         adapter_output_path = self.root_dir / out_rel
         adapter_output_path.mkdir(parents=True, exist_ok=True)
 
-        try:
-            try:
-                from trl import SFTConfig, SFTTrainer
+        from trl import SFTConfig, SFTTrainer
 
-                sft_args = SFTConfig(
-                    output_dir=str(adapter_output_path),
-                    per_device_train_batch_size=t_cfg.get("per_device_train_batch_size", 1),
-                    per_device_eval_batch_size=t_cfg.get("per_device_eval_batch_size", 1),
-                    gradient_accumulation_steps=t_cfg.get("gradient_accumulation_steps", 8),
-                    learning_rate=t_cfg.get("learning_rate", 2e-4),
-                    num_train_epochs=t_cfg.get("num_train_epochs", 3),
-                    warmup_ratio=t_cfg.get("warmup_ratio", 0.05),
-                    fp16=t_cfg.get("fp16", True),
-                    bf16=t_cfg.get("bf16", False),
-                    gradient_checkpointing=t_cfg.get("gradient_checkpointing", True),
-                    optim=t_cfg.get("optim", "paged_adamw_8bit"),
-                    logging_steps=t_cfg.get("logging_steps", 1),
-                    save_strategy=t_cfg.get("save_strategy", "epoch"),
-                    eval_strategy=t_cfg.get("eval_strategy", t_cfg.get("evaluation_strategy", "epoch")) if val_ds else "no",
-                    max_length=max_seq_len,
-                    dataset_text_field="text",
-                    report_to="none",
-                )
+        sft_args = SFTConfig(
+            output_dir=str(adapter_output_path),
+            per_device_train_batch_size=t_cfg.get("per_device_train_batch_size", 1),
+            per_device_eval_batch_size=t_cfg.get("per_device_eval_batch_size", 1),
+            gradient_accumulation_steps=t_cfg.get("gradient_accumulation_steps", 8),
+            learning_rate=t_cfg.get("learning_rate", 2e-4),
+            lr_scheduler_type=t_cfg.get("lr_scheduler_type", "cosine"),
+            num_train_epochs=t_cfg.get("num_train_epochs", 2),
+            max_steps=t_cfg.get("max_steps", -1),
+            # transformers 5 folds warmup_ratio into warmup_steps (a float < 1 is a ratio).
+            warmup_steps=t_cfg.get("warmup_steps", t_cfg.get("warmup_ratio", 0.05)),
+            fp16=t_cfg.get("fp16", False),
+            bf16=t_cfg.get("bf16", True),
+            gradient_checkpointing=t_cfg.get("gradient_checkpointing", True),
+            optim=t_cfg.get("optim", "paged_adamw_8bit"),
+            logging_steps=t_cfg.get("logging_steps", 10),
+            save_strategy=t_cfg.get("save_strategy", "steps"),
+            save_steps=t_cfg.get("save_steps", 200),
+            save_total_limit=t_cfg.get("save_total_limit", 3),
+            eval_strategy=t_cfg.get("eval_strategy", "steps") if val_ds is not None else "no",
+            eval_steps=t_cfg.get("eval_steps", 200),
+            max_length=max_seq_len,
+            completion_only_loss=True,
+            seed=t_cfg.get("seed", 42),
+            report_to="none",
+        )
+        trainer = SFTTrainer(
+            model=model,
+            processing_class=tokenizer,
+            train_dataset=train_ds,
+            eval_dataset=val_ds,
+            args=sft_args,
+        )
 
-                trainer = SFTTrainer(
-                    model=model,
-                    train_dataset=train_ds,
-                    eval_dataset=val_ds,
-                    args=sft_args,
-                )
-            except Exception as trl_err:
-                logger.info(f"SFTConfig initialization note ({trl_err}). Using standard Hugging Face Trainer.")
-                from transformers import TrainingArguments, Trainer, DataCollatorForLanguageModeling
+        logger.info("Executing QLoRA fine-tuning (loss on story completions only)...")
+        trainer.train(resume_from_checkpoint=self.config.get("resume_from_checkpoint"))
 
-                training_args = TrainingArguments(
-                    output_dir=str(adapter_output_path),
-                    per_device_train_batch_size=t_cfg.get("per_device_train_batch_size", 1),
-                    per_device_eval_batch_size=t_cfg.get("per_device_eval_batch_size", 1),
-                    gradient_accumulation_steps=t_cfg.get("gradient_accumulation_steps", 8),
-                    learning_rate=t_cfg.get("learning_rate", 2e-4),
-                    num_train_epochs=t_cfg.get("num_train_epochs", 3),
-                    warmup_ratio=t_cfg.get("warmup_ratio", 0.05),
-                    fp16=t_cfg.get("fp16", True),
-                    bf16=t_cfg.get("bf16", False),
-                    gradient_checkpointing=t_cfg.get("gradient_checkpointing", True),
-                    optim=t_cfg.get("optim", "paged_adamw_8bit"),
-                    logging_steps=1,
-                    save_strategy=t_cfg.get("save_strategy", "epoch"),
-                    eval_strategy=t_cfg.get("eval_strategy", "epoch") if val_ds else "no",
-                    report_to="none",
-                )
-
-                def tokenize_fn(examples):
-                    return tokenizer(examples["text"], truncation=True, max_length=max_seq_len)
-
-                train_tokenized = train_ds.map(tokenize_fn, batched=True, remove_columns=["text"])
-                val_tokenized = val_ds.map(tokenize_fn, batched=True, remove_columns=["text"]) if val_ds else None
-
-                trainer = Trainer(
-                    model=model,
-                    train_dataset=train_tokenized,
-                    eval_dataset=val_tokenized,
-                    data_collator=DataCollatorForLanguageModeling(tokenizer, mlm=False),
-                    args=training_args,
-                )
-
-            logger.info("Executing QLoRA fine-tuning...")
-            trainer.train()
-
-            # Save LoRA Adapter
-            logger.info(f"Saving fine-tuned LoRA adapter weights to: '{adapter_output_path}'")
-            trainer.model.save_pretrained(str(adapter_output_path))
-            tokenizer.save_pretrained(str(adapter_output_path))
-
-        except Exception as e:
-            logger.error(f"Training failed: {e}")
-            raise
+        logger.info(f"Saving fine-tuned LoRA adapter weights to: '{adapter_output_path}'")
+        trainer.model.save_pretrained(str(adapter_output_path))
+        tokenizer.save_pretrained(str(adapter_output_path))
+        log_history = trainer.state.log_history
 
         timestamp = datetime.now(timezone.utc).isoformat()
         metrics = {
             "base_model": target_model,
             "adapter_output_dir": str(adapter_output_path),
+            "train_dataset": str(train_path),
+            "val_dataset": str(val_path) if val_ds is not None else None,
             "timestamp": timestamp,
             "status": "completed",
+            "log_history": log_history,
         }
         with open(adapter_output_path / "training_metrics.json", "w", encoding="utf-8") as f:
             json.dump(metrics, f, indent=2)
@@ -220,6 +192,11 @@ class TrainingPipeline:
 
 
 if __name__ == "__main__":
-    pipeline = TrainingPipeline()
+    import argparse
+
+    ap = argparse.ArgumentParser(description="Local QLoRA fine-tuning")
+    ap.add_argument("--config", type=Path, default=None, help="training config JSON (default: config/train_config.json)")
+    cli = ap.parse_args()
+    pipeline = TrainingPipeline(config_path=cli.config.resolve() if cli.config else None)
     res = pipeline.run_training()
     print(json.dumps(res.to_dict(), indent=2))

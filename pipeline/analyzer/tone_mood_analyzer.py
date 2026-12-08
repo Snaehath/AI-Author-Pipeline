@@ -5,7 +5,6 @@ Extracts narrative tone, emotional mood, and structural pacing metrics
 with confidence scores and text evidence.
 """
 
-import re
 from typing import Dict, Any, Optional
 from AI_Author.pipeline.analyzer.pov_detector import KnowledgeItem
 from AI_Author.utils.logger import setup_logger
@@ -59,7 +58,6 @@ class ToneMoodAnalyzer:
         sentences = [s.strip() for s in text.replace("\n", " ").split(".") if s.strip()]
         avg_sentence_len = sum(len(s.split()) for s in sentences) / max(1, len(sentences))
 
-        evidence = sentences[0] if sentences else text[:80]
 
         # Fast pacing: high dialogue OR short punchy sentences (< 10 words)
         if dialogue_ratio > 0.4 or avg_sentence_len < 10:
@@ -85,7 +83,6 @@ class ToneMoodAnalyzer:
         self, text: str, categories: Dict[str, list], default_value: str
     ) -> KnowledgeItem:
         """Helper method to match keyword categories and compute confidence/evidence."""
-        words = re.findall(r"\b[a-zA-Z]+\b", text.lower())
         sentences = [s.strip() for s in text.replace("\n", " ").split(".") if s.strip()]
 
         scores: Dict[str, int] = {}

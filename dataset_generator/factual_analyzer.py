@@ -173,7 +173,7 @@ class FactualSceneAnalyzer:
         lower_text = text.lower()
 
         for char in characters:
-            short_name = char.split()[-1].lower()
+            char.split()[-1].lower()
             if any(k in lower_text for k in ["apologize", "sorry", "forgive", "pardon"]):
                 goals[char] = "offer apology or avert social fallout"
             elif any(k in lower_text for k in ["money", "cheque", "loan", "pound", "borrow"]):

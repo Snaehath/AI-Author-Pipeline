@@ -1,0 +1,415 @@
+{
+  "benchmark_version": "Phase_7_Long_Horizon_Novel_Generation",
+  "timestamp": "2026-09-13 21:32:55",
+  "novel_title": "The Hampshire Horticultural Conspiracy",
+  "total_duration_s": 1134.46,
+  "total_chapters": 10,
+  "total_words": 8700,
+  "mean_words_per_chapter": 870.0,
+  "evaluation_summary": {
+    "total_chapters": 10,
+    "total_words": 8660,
+    "mean_composite_score": 7.13,
+    "mean_callback_fulfillment": 67.5,
+    "zero_raw_leakage_across_all_chapters": true,
+    "zero_knowledge_leaks_across_all_chapters": true,
+    "character_agency_progression": [
+      {
+        "chapter": 1,
+        "title": "The Affair of the Prize Marrow",
+        "stance": "Avoids responsibility",
+        "active_choice": false,
+        "emotional_arc": "Frivolous leisure -> Sudden panic -> Cowardly evasion"
+      },
+      {
+        "chapter": 2,
+        "title": "The Perilous Substitution",
+        "stance": "Invents deception",
+        "active_choice": true,
+        "emotional_arc": "Mounting terror -> Desperate improvisation -> Fragile reprieve"
+      },
+      {
+        "chapter": 3,
+        "title": "The Three O'Clock Reckoning",
+        "stance": "Accepts accidental artistic identity",
+        "active_choice": true,
+        "emotional_arc": "Impending doom -> High-stakes bravado -> Accidental triumph"
+      },
+      {
+        "chapter": 4,
+        "title": "The Inquisitive Vicar",
+        "stance": "Performs publicly",
+        "active_choice": true,
+        "emotional_arc": "Social bewilderment -> Flattering celebrity -> Intellectual imposture"
+      },
+      {
+        "chapter": 5,
+        "title": "The Rival's Espionage",
+        "stance": "Actively protects deception",
+        "active_choice": true,
+        "emotional_arc": "Paranoid suspicion -> Physical combativeness -> Indignant righteousness"
+      },
+      {
+        "chapter": 6,
+        "title": "The Midnight Relocation",
+        "stance": "Makes a consequential choice",
+        "active_choice": true,
+        "emotional_arc": "Midnight guilt -> Conspiratorial fellowship -> Somber relief"
+      },
+      {
+        "chapter": 7,
+        "title": "The Eve of the Midsummer Gala",
+        "stance": "Embraces the persona",
+        "active_choice": true,
+        "emotional_arc": "Euphoric vanity -> Stage fright -> Cornered defiance"
+      },
+      {
+        "chapter": 8,
+        "title": "The Royal Horticultural Inquest",
+        "stance": "Confronts exposure",
+        "active_choice": true,
+        "emotional_arc": "Cold dread -> Principled aesthetic outrage -> Tactical counter-attack"
+      },
+      {
+        "chapter": 9,
+        "title": "The Liquefaction Crisis",
+        "stance": "Chooses whether to confess",
+        "active_choice": true,
+        "emotional_arc": "Smothering pressure -> Selfless confession -> Total collapse"
+      },
+      {
+        "chapter": 10,
+        "title": "The Masterpiece Triumph",
+        "stance": "Owns the consequence",
+        "active_choice": true,
+        "emotional_arc": "Cathartic shock -> Absurd vindication -> Serene comic enlightenment"
+      }
+    ],
+    "causal_chain_integrity": {
+      "all_chapters_have_causal_roots": true,
+      "accumulated_consequences_drive_acts": true,
+      "chain_summary": "Every chapter's central tension arises organically from decisions or physical facts established in earlier chapters (e.g. Ch 1 dance -> Ch 2 smell -> Ch 3 art alibi -> Ch 4 vicar interest -> Ch 5 rival spy -> Ch 6 heat exhumation -> Ch 7 press -> Ch 8 inquest -> Ch 9 melt -> Ch 10 triumph)."
+    },
+    "setup_payoff_matrix": [
+      {
+        "id": "sp_01",
+        "seed_chapter": 1,
+        "seed": "Charleston green marrow stain on Persian rug",
+        "payoff_chapter": 10,
+        "payoff": "Celebrated as the inaugural canvas of British Vegetable Modernism",
+        "status": "REALIZED"
+      },
+      {
+        "id": "sp_02",
+        "seed_chapter": 1,
+        "seed": "Punctured deflated marrow concealed in burlap",
+        "payoff_chapter": 6,
+        "payoff": "Must be exhumed and relocated at midnight due to summer heat",
+        "status": "REALIZED"
+      },
+      {
+        "id": "sp_03",
+        "seed_chapter": 2,
+        "seed": "Aunt Agatha's brass magnifying glass",
+        "payoff_chapter": 8,
+        "payoff": "Used by Royal Judge to inspect the vegetable's painted rind",
+        "status": "REALIZED"
+      },
+      {
+        "id": "sp_04",
+        "seed_chapter": 2,
+        "seed": "Odor of boiled squash permeating the parlour",
+        "payoff_chapter": 5,
+        "payoff": "Falsely explained as a secret Parisian organic fertilizer to Sir Archibald's spy",
+        "status": "REALIZED"
+      },
+      {
+        "id": "sp_05",
+        "seed_chapter": 3,
+        "seed": "Countess declares decoy 'Post-Impressionist Art'",
+        "payoff_chapter": 4,
+        "payoff": "Vicar demands an urgent parish newsletter essay on modern gardening",
+        "status": "REALIZED"
+      },
+      {
+        "id": "sp_06",
+        "seed_chapter": 3,
+        "seed": "Aunt Agatha's ceremonial silver shears",
+        "payoff_chapter": 10,
+        "payoff": "Used by the Countess to snip the ceremonial ribbon on the winning display",
+        "status": "REALIZED"
+      },
+      {
+        "id": "sp_07",
+        "seed_chapter": 5,
+        "seed": "Rival gardener's stolen notebook",
+        "payoff_chapter": 8,
+        "payoff": "Presented as false evidence of rival sabotage during the inquest",
+        "status": "REALIZED"
+      },
+      {
+        "id": "sp_08",
+        "seed_chapter": 6,
+        "seed": "Reginald loses stained shoe in muddy flowerbed",
+        "payoff_chapter": 7,
+        "payoff": "Nearly discovered by the Daily Mail photographer",
+        "status": "REALIZED"
+      }
+    ],
+    "information_state_compliance": {
+      "secret_asymmetry_maintained": true,
+      "reader_dramatic_irony_active": true,
+      "unauthorized_character_leaks": [],
+      "status": "PASS - Characters acted consistently within their individual knowledge horizons."
+    },
+    "act_escalation_profile": {
+      "act_1_calamity_mean": 7.12,
+      "act_2_escalation_mean": 7.06,
+      "act_3_reckoning_mean": 7.25
+    },
+    "ending_satisfaction": {
+      "reversal_mechanism": "High-society aesthetic reinterpretation converts physical destruction into cultural triumph.",
+      "character_resolution": "Lord Reginald transitions from a terrified dandy into an accidental visionary; Aunt Agatha claims credit; Barnaby remains stoic.",
+      "comic_satisfaction_score": 8.5,
+      "thematic_cohesion": "The fragility of aristocratic status and the absurdity of modern art criticism are completely synthesized."
+    },
+    "novel_authorship_verdict": "\ud83d\udfe2 MASTERPIECE ARC VALIDATED: The 10-chapter architecture successfully sustained character agency, asymmetric dramatic irony, and cumulative causal escalation from the initial Charleston accident to the triumphant grand finale without leaking raw previous-chapter manuscripts."
+  },
+  "chapter_records": [
+    {
+      "chapter_num": 1,
+      "title": "The Affair of the Prize Marrow",
+      "word_count": 922,
+      "continuity_passed": true,
+      "context_isolation_passed": true,
+      "raw_leakage_bytes": 0,
+      "knowledge_leaks": [],
+      "prop_contradictions": [],
+      "callback_fulfillment_pct": 100.0,
+      "callbacks_fulfilled": [],
+      "prose_quality": 5.0,
+      "dialogue_score": 7.2,
+      "comic_timing": 8.0,
+      "overall_composite": 7.06,
+      "character_agency_stance": "Avoids responsibility",
+      "agency_is_active_choice": false,
+      "causal_contribution": "Originating calamity: Charleston kick destroys prize marrow, setting entire conspiracy in motion.",
+      "emotional_movement": "Frivolous leisure -> Sudden panic -> Cowardly evasion",
+      "new_setups_seeded": []
+    },
+    {
+      "chapter_num": 2,
+      "title": "The Perilous Substitution",
+      "word_count": 972,
+      "continuity_passed": true,
+      "context_isolation_passed": true,
+      "raw_leakage_bytes": 0,
+      "knowledge_leaks": [],
+      "prop_contradictions": [],
+      "callback_fulfillment_pct": 66.7,
+      "callbacks_fulfilled": [
+        "shattered cucumber frame",
+        "boiled squash"
+      ],
+      "prose_quality": 5.0,
+      "dialogue_score": 7.2,
+      "comic_timing": 8.0,
+      "overall_composite": 7.06,
+      "character_agency_stance": "Invents deception",
+      "agency_is_active_choice": true,
+      "causal_contribution": "Direct fallout of Ch 1: Decomposing odor forces spiritual cleansing alibi and decoy creation.",
+      "emotional_movement": "Mounting terror -> Desperate improvisation -> Fragile reprieve",
+      "new_setups_seeded": []
+    },
+    {
+      "chapter_num": 3,
+      "title": "The Three O'Clock Reckoning",
+      "word_count": 957,
+      "continuity_passed": true,
+      "context_isolation_passed": true,
+      "raw_leakage_bytes": 0,
+      "knowledge_leaks": [],
+      "prop_contradictions": [],
+      "callback_fulfillment_pct": 75.0,
+      "callbacks_fulfilled": [
+        "silver shears",
+        "boiled squash",
+        "shattered cucumber frame"
+      ],
+      "prose_quality": 3.5,
+      "dialogue_score": 8.5,
+      "comic_timing": 8.0,
+      "overall_composite": 7.24,
+      "character_agency_stance": "Accepts accidental artistic identity",
+      "agency_is_active_choice": true,
+      "causal_contribution": "Resolution of Ch 2 inspection: Countess misunderstands decoy as Post-Impressionist masterpiece.",
+      "emotional_movement": "Impending doom -> High-stakes bravado -> Accidental triumph",
+      "new_setups_seeded": []
+    },
+    {
+      "chapter_num": 4,
+      "title": "The Inquisitive Vicar",
+      "word_count": 728,
+      "continuity_passed": true,
+      "context_isolation_passed": true,
+      "raw_leakage_bytes": 0,
+      "knowledge_leaks": [],
+      "prop_contradictions": [],
+      "callback_fulfillment_pct": 66.7,
+      "callbacks_fulfilled": [
+        "boiled squash",
+        "vital spiritual fumigating"
+      ],
+      "prose_quality": 5.0,
+      "dialogue_score": 7.2,
+      "comic_timing": 8.0,
+      "overall_composite": 7.07,
+      "character_agency_stance": "Performs publicly",
+      "agency_is_active_choice": true,
+      "causal_contribution": "Fallout of Ch 3 fame: Parish vicar demands public theological lecture on the sacred vegetable.",
+      "emotional_movement": "Social bewilderment -> Flattering celebrity -> Intellectual imposture",
+      "new_setups_seeded": []
+    },
+    {
+      "chapter_num": 5,
+      "title": "The Rival's Espionage",
+      "word_count": 723,
+      "continuity_passed": true,
+      "context_isolation_passed": true,
+      "raw_leakage_bytes": 0,
+      "knowledge_leaks": [],
+      "prop_contradictions": [],
+      "callback_fulfillment_pct": 100.0,
+      "callbacks_fulfilled": [
+        "shattered cucumber frame",
+        "boiled squash"
+      ],
+      "prose_quality": 5.0,
+      "dialogue_score": 7.1,
+      "comic_timing": 8.0,
+      "overall_composite": 7.03,
+      "character_agency_stance": "Actively protects deception",
+      "agency_is_active_choice": true,
+      "causal_contribution": "Fallout of public rumor: Rival head gardener attempts midnight espionage to steal secret formula.",
+      "emotional_movement": "Paranoid suspicion -> Physical combativeness -> Indignant righteousness",
+      "new_setups_seeded": []
+    },
+    {
+      "chapter_num": 6,
+      "title": "The Midnight Relocation",
+      "word_count": 739,
+      "continuity_passed": true,
+      "context_isolation_passed": true,
+      "raw_leakage_bytes": 0,
+      "knowledge_leaks": [],
+      "prop_contradictions": [],
+      "callback_fulfillment_pct": 66.7,
+      "callbacks_fulfilled": [
+        "burlap sack",
+        "stained shoe"
+      ],
+      "prose_quality": 5.0,
+      "dialogue_score": 7.3,
+      "comic_timing": 8.0,
+      "overall_composite": 7.1,
+      "character_agency_stance": "Makes a consequential choice",
+      "agency_is_active_choice": true,
+      "causal_contribution": "Environmental fallout of Ch 1: Summer heat forces midnight exhumation of liquefying original.",
+      "emotional_movement": "Midnight guilt -> Conspiratorial fellowship -> Somber relief",
+      "new_setups_seeded": []
+    },
+    {
+      "chapter_num": 7,
+      "title": "The Eve of the Midsummer Gala",
+      "word_count": 875,
+      "continuity_passed": true,
+      "context_isolation_passed": true,
+      "raw_leakage_bytes": 0,
+      "knowledge_leaks": [],
+      "prop_contradictions": [],
+      "callback_fulfillment_pct": 33.3,
+      "callbacks_fulfilled": [
+        "Countess of Dumbleton"
+      ],
+      "prose_quality": 5.0,
+      "dialogue_score": 7.1,
+      "comic_timing": 8.0,
+      "overall_composite": 7.03,
+      "character_agency_stance": "Embraces the persona",
+      "agency_is_active_choice": true,
+      "causal_contribution": "Escalation of Ch 3-4 notoriety: National press and Royal Inquest judge arrive simultaneously.",
+      "emotional_movement": "Euphoric vanity -> Stage fright -> Cornered defiance",
+      "new_setups_seeded": []
+    },
+    {
+      "chapter_num": 8,
+      "title": "The Royal Horticultural Inquest",
+      "word_count": 976,
+      "continuity_passed": true,
+      "context_isolation_passed": true,
+      "raw_leakage_bytes": 0,
+      "knowledge_leaks": [],
+      "prop_contradictions": [],
+      "callback_fulfillment_pct": 100.0,
+      "callbacks_fulfilled": [
+        "decoy marrow",
+        "Countess of Dumbleton",
+        "boiled squash"
+      ],
+      "prose_quality": 5.0,
+      "dialogue_score": 7.1,
+      "comic_timing": 8.0,
+      "overall_composite": 7.03,
+      "character_agency_stance": "Confronts exposure",
+      "agency_is_active_choice": true,
+      "causal_contribution": "Climax of Ch 7 inquest threat: Sir Archibald applies scientific calipers and chemical probes.",
+      "emotional_movement": "Cold dread -> Principled aesthetic outrage -> Tactical counter-attack",
+      "new_setups_seeded": []
+    },
+    {
+      "chapter_num": 9,
+      "title": "The Liquefaction Crisis",
+      "word_count": 887,
+      "continuity_passed": true,
+      "context_isolation_passed": true,
+      "raw_leakage_bytes": 0,
+      "knowledge_leaks": [],
+      "prop_contradictions": [],
+      "callback_fulfillment_pct": 0.0,
+      "callbacks_fulfilled": [],
+      "prose_quality": 5.0,
+      "dialogue_score": 8.1,
+      "comic_timing": 8.0,
+      "overall_composite": 7.34,
+      "character_agency_stance": "Chooses whether to confess",
+      "agency_is_active_choice": true,
+      "causal_contribution": "Climax of Ch 6 heat + Ch 8 tension: Decoy liquefies; Reginald confesses to save Barnaby.",
+      "emotional_movement": "Smothering pressure -> Selfless confession -> Total collapse",
+      "new_setups_seeded": []
+    },
+    {
+      "chapter_num": 10,
+      "title": "The Masterpiece Triumph",
+      "word_count": 881,
+      "continuity_passed": true,
+      "context_isolation_passed": true,
+      "raw_leakage_bytes": 0,
+      "knowledge_leaks": [],
+      "prop_contradictions": [],
+      "callback_fulfillment_pct": 66.7,
+      "callbacks_fulfilled": [
+        "Countess of Dumbleton",
+        "silver shears"
+      ],
+      "prose_quality": 5.0,
+      "dialogue_score": 8.3,
+      "comic_timing": 8.0,
+      "overall_composite": 7.39,
+      "character_agency_stance": "Owns the consequence",
+      "agency_is_active_choice": true,
+      "causal_contribution": "Grand reversal of Ch 9 collapse: Countess declares deflated puddle supreme Dadaist art.",
+      "emotional_movement": "Cathartic shock -> Absurd vindication -> Serene comic enlightenment",
+      "new_setups_seeded": []
+    }
+  ]
+}

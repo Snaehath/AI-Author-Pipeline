@@ -4,7 +4,6 @@ Unit & Regression Tests for Phase 3D.1 Sampling, Scopes, Provenance, and Gold Ev
 
 import json
 from pathlib import Path
-import pytest
 
 from dataset_generator.taxonomy import (
     AnnotationSource,
@@ -12,15 +11,10 @@ from dataset_generator.taxonomy import (
     CraftPresence,
     CraftStratum,
     MechanismHorizon,
-    ReviewStatus,
     get_mechanism_horizon,
     CraftAnnotation,
-    ComedyCraftRecord,
-    SourcePassage,
-    StoryFacts,
     HumanCraftAudit,
 )
-from dataset_generator.audit_sampler import AuditSampler
 from dataset_generator.gold_audit_evaluator import GoldAuditEvaluator
 
 

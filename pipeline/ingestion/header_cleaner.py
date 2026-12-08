@@ -6,7 +6,7 @@ from ingested book text.
 """
 
 import re
-from typing import List, Dict, Any, Optional
+from typing import Dict, Any, Optional
 from AI_Author.utils.logger import setup_logger
 
 logger = setup_logger("AI_Author.Ingestion.HeaderCleaner")
@@ -52,7 +52,6 @@ class HeaderCleaner:
 
         lines = text.split("\n")
         line_counts: Dict[str, int] = {}
-        candidate_lines = []
 
         # Count frequencies of short lines (potential headers/footers are usually < 80 chars)
         for line in lines:

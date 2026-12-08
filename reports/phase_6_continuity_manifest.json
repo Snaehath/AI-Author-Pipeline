@@ -1,0 +1,60 @@
+{
+  "benchmark_version": "Phase_6_1_Structured_Narrative_Callbacks",
+  "timestamp": "2026-09-13 20:45:40",
+  "total_duration_s": 198.75,
+  "three_questions": {
+    "question_a_state_commit": "PASS",
+    "question_b_state_handover": "PASS",
+    "question_c_continuity": "PASS"
+  },
+  "all_invariants_passed": true,
+  "absolute_invariants": {
+    "chapter_1_manuscript_leakage_bytes": 0,
+    "character_knowledge_leaks": 0,
+    "prop_state_contradictions": 0,
+    "character_contradictions": 0,
+    "timeline_contradictions": 0,
+    "state_serialization_corruption": 0,
+    "dialogue_mutations": 0,
+    "plot_violations": 0
+  },
+  "quality_targets": {
+    "unresolved_secrets_carried": true,
+    "callback_fulfillment_pct": 66.7,
+    "callbacks_found": [
+      "shattered cucumber frame",
+      "boiled squash"
+    ],
+    "callback_results": [
+      {
+        "id": "cb_001",
+        "phrase_or_concept": "shattered cucumber frame",
+        "callback_type": "physical_reaction",
+        "source_event": "Reginald damaged the cucumber frame in the conservatory",
+        "required": true,
+        "status": "fulfilled"
+      },
+      {
+        "id": "cb_002",
+        "phrase_or_concept": "vital spiritual fumigating",
+        "callback_type": "verbal_echo",
+        "source_event": "Reginald claimed the marrow stench was spiritual fumigating",
+        "required": true,
+        "status": "missed"
+      },
+      {
+        "id": "cb_003",
+        "phrase_or_concept": "boiled squash",
+        "callback_type": "verbal_echo",
+        "source_event": "Aunt Agatha smelled boiled squash in the hall",
+        "required": true,
+        "status": "fulfilled"
+      }
+    ],
+    "chapter_2_word_count": 772,
+    "chapter_2_composite_score": 7.28,
+    "chapter_2_prose_quality": 5.0,
+    "chapter_2_comic_timing": 8.0
+  },
+  "violations": []
+}

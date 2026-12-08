@@ -8,7 +8,7 @@ Speech Style, Vocabulary, Dialogue Length), and outputs outputs/<book_slug>/dial
 
 import json
 import sys
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 

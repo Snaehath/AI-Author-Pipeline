@@ -5,12 +5,9 @@ Converts generated novel manuscripts (outputs/<book_slug>/generated_novel_manusc
 into beautifully styled DOCX (.docx) and PDF (.pdf) documents for human reading & evaluation.
 """
 
-import json
-import re
 import sys
 from pathlib import Path
-from typing import Dict, Any, Optional
-import sys
+from typing import Dict
 
 # Ensure project root is in sys.path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent

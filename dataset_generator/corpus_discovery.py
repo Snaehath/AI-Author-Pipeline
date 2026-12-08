@@ -10,7 +10,7 @@ import argparse
 import json
 import sys
 import time
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -21,7 +21,6 @@ from dataset_generator.taxonomy import (
     ComicMechanism,
     CraftPresence,
     CraftStratum,
-    ReviewStatus,
 )
 
 

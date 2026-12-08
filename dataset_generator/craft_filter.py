@@ -7,7 +7,7 @@ violence, philosophical exposition, historical apparatus).
 """
 
 import re
-from typing import Dict, List, Tuple
+from typing import Dict, Tuple
 
 from dataset_generator.taxonomy import CraftPresence, StoryFacts
 

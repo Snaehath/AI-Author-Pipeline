@@ -17,8 +17,6 @@ Validates:
 
 from __future__ import annotations
 
-import copy
-import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -31,7 +29,6 @@ from dataset_generator.sft_train_builder import (
     build_and_save_dataset,
     build_training_stream,
     compute_file_sha256,
-    reconcile_keep_records,
 )
 
 AUDIT_PATH = Path("reports/comedy_craft_audit_batch_180.json")

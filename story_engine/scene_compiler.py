@@ -10,17 +10,17 @@ invalid transitions are rejected with zero effect on canonical state.
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Optional, List, Dict, Any, Tuple
+from typing import Optional, List, Any
 
 from story_engine.state.world import WorldState
 from story_engine.state.checkpoints import StoryCheckpointManager
 from story_engine.epistemic.character_knowledge import EpistemicTracker
 from story_engine.epistemic.world_truth import WorldTruthBase
 from story_engine.contracts.scene import SceneContract
-from story_engine.contracts.violations import CompilerViolation, Severity
+from story_engine.contracts.violations import CompilerViolation
 from story_engine.context.budgeter import ContextBudgeter
 from story_engine.events.event import StoryEvent
-from story_engine.events.diff import CandidateDiff, StateDelta
+from story_engine.events.diff import StateDelta
 from story_engine.events.ledger import EventLedger
 from compiler.continuity import ContinuityCompiler, CompilationResult
 from compiler.extractor import StateExtractor
@@ -87,7 +87,7 @@ class StatefulSceneCompiler:
         Does NOT modify canonical_world in place. Returns a transactional result.
         """
         before_hash = canonical_world.state_hash()
-        ledger_count_before = len(self.ledger)
+        len(self.ledger)
 
         # 1. Extract Candidate Events & State Delta from prose proposal
         candidate_diff = self.extractor.extract_from_prose(prose, contract, canonical_world, world_truth=world_truth)

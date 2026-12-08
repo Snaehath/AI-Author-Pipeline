@@ -5,7 +5,7 @@ Identifies major and minor character names from text across dialogue tags and na
 """
 
 import re
-from typing import List, Dict, Any, Set
+from typing import List, Dict
 from AI_Author.utils.logger import setup_logger
 
 logger = setup_logger("AI_Author.Analyzer.CharacterExtractor")

@@ -7,11 +7,10 @@ Runs:
 - System C: Compiler-Guided BoN (1.5B + Context Budgeter + Best-of-3 + 3-Stage Gate + Targeted Repair)
 """
 
-import copy
 import json
 import time
 from pathlib import Path
-from typing import Dict, Any, List, Optional, Callable
+from typing import Dict, Any, Optional, Callable
 
 from story_engine.state.world import WorldState
 from story_engine.state.characters import Character
@@ -347,7 +346,7 @@ class ExperimentHarness:
         )
 
         winning_eval = next((c for c in search_result.candidates if c.candidate_id == search_result.selected_candidate_id), None)
-        is_valid = winning_eval.is_valid if winning_eval else False
+        winning_eval.is_valid if winning_eval else False
 
         # Atomic Commit of ONE Winner
         comp_result = compiler.compile_scene_candidate(

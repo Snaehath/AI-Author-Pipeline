@@ -14,7 +14,6 @@ import shutil
 
 from story_engine.state.world import WorldState
 from story_engine.epistemic.character_knowledge import EpistemicTracker
-from story_engine.events.ledger import EventLedger
 from story_engine.events.event import StoryEvent
 from story_engine.events.diff import StateDelta, CandidateDiff
 from story_engine.contracts.scene import SceneContract

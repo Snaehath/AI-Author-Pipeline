@@ -16,16 +16,10 @@ import argparse
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 from dataset_generator.taxonomy import (
     AnnotationSource,
-    ComicMechanism,
-    CraftPresence,
-    CraftStratum,
-    MechanismHorizon,
-    ReviewStatus,
-    get_mechanism_horizon,
 )
 
 

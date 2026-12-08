@@ -8,16 +8,14 @@ Midpoint, Reversal, Darkest Moment, Climax, Resolution, Epilogue), and outputs o
 
 import json
 import sys
-from dataclasses import dataclass, asdict
 from pathlib import Path
-from typing import List, Dict, Any, Optional
+from typing import Dict, Any, Optional
 
 # Ensure project root is in sys.path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from AI_Author.pipeline.analyzer.pov_detector import KnowledgeItem
 from AI_Author.pipeline.analyzer.plot_point_classifier import PlotPointClassifier
 from AI_Author.utils.logger import setup_logger
 

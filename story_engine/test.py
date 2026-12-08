@@ -8,8 +8,6 @@ Usage:
 import sys
 import os
 import argparse
-from pathlib import Path
-from typing import List
 
 from story_engine.state.world import WorldState
 from story_engine.state.characters import Character
@@ -20,7 +18,6 @@ from story_engine.contracts.scene import SceneContract
 from story_engine.events.event import StoryEvent, EventType
 from story_engine.events.diff import CandidateDiff, StateDelta
 from compiler.continuity import ContinuityCompiler
-from compiler.violations import Severity
 
 
 def run_story_compiler_suite(novel_path: str = ""):

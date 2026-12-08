@@ -143,7 +143,7 @@ def main():
     logger.info(f"Saved structured results to: '{results_file}'")
 
     report_file = exp_dir / "report.md"
-    report_md = ExperimentReporter.generate_full_report(
+    ExperimentReporter.generate_full_report(
         experiment_id="experiment_001",
         title="Does a Compiler Make a Small Model Better?",
         config=harness.config,

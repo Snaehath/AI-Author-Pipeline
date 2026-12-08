@@ -10,16 +10,16 @@ Enforces strict canonical state immutability until ONE winning candidate is sele
 Outputs structured candidate audit records with full token economics.
 """
 
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import List, Dict, Any, Optional, Tuple
+from typing import List, Dict, Any, Optional
 import json
 import time
 
 try:
-    from AI_Author.pipeline.evaluator.composite_reward_model import CompositeStoryRewardModel, RewardBreakdown
+    from AI_Author.pipeline.evaluator.composite_reward_model import CompositeStoryRewardModel
 except ImportError:
-    from evaluator.composite_reward_model import CompositeStoryRewardModel, RewardBreakdown
+    from evaluator.composite_reward_model import CompositeStoryRewardModel
 
 try:
     from AI_Author.utils.logger import setup_logger
@@ -317,8 +317,6 @@ class CompilerGuidedSearch:
             evaluated_candidates.append(evaluation)
 
         # Gate summary counts
-        g1_fails = sum(1 for c in evaluated_candidates if c.gate == "GATE_1_FAILED")
-        g2_fails = sum(1 for c in evaluated_candidates if c.gate == "GATE_2_FAILED")
         survivors = [c for c in evaluated_candidates if c.gate == "SURVIVOR"]
 
         repair_attempted = False

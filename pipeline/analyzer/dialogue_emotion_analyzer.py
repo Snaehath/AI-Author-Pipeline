@@ -4,7 +4,6 @@ Dialogue Emotion and Conflict Analyzer Module.
 Analyzes emotional state and sub-conflict levels for individual spoken dialogue lines.
 """
 
-import re
 from typing import Dict, Any, Optional
 from AI_Author.pipeline.analyzer.pov_detector import KnowledgeItem
 from AI_Author.utils.logger import setup_logger

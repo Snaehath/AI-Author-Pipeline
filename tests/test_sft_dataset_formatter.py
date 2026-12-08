@@ -12,9 +12,7 @@ Validates:
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
 
-import pytest
 
 from dataset_generator.sft_dataset_formatter import (
     clean_craft_analysis,

@@ -1,4 +1,3 @@
-import pytest
 from story_engine.state.world import WorldState
 from story_engine.state.characters import Character
 from story_engine.state.objects import StoryObject

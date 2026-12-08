@@ -4,8 +4,6 @@ Unit and Integration Tests for Module 12 (Evaluation Suite).
 Executes automated checks on BLEU, ROUGE, and Author Style Consistency metrics.
 """
 
-import json
-import os
 import sys
 import tempfile
 import unittest
