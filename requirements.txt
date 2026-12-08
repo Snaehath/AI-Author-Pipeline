@@ -1,25 +1,22 @@
-# Full dependency set (training included). For just writing with Ollama: pip install -e .  (see pyproject.toml)
-torch>=2.0.0
-transformers>=4.38.0
-peft>=0.8.0
-bitsandbytes>=0.42.0
-accelerate>=0.27.0
-huggingface-hub>=0.20.0
-datasets>=2.16.0
-trl>=0.8.0                 # pipeline/trainer/train_pipeline.py
-llama-cpp-python>=0.2.60   # pipeline/inference/gguf_writer.py (Gemma GGUF writer used in Phases 7-8)
+# Everything, including training. For writing with Ollama only: pip install -e .  (see pyproject.toml)
+pyyaml>=6.0
 python-docx>=1.1.0
 fpdf2>=2.7.8
-nltk>=3.8.1
-rouge-score>=0.1.2
-pyarrow>=14.0.0
-pyyaml>=6.0
 
-# Optional: EPUB / PDF / HTML ingestion (pipeline/ingestion/extractors.py)
-ebooklib>=0.18
-beautifulsoup4>=4.12
-pypdf>=4.0
-PyMuPDF>=1.23
+# Training, evaluation and the transformers/LoRA writer backend
+torch>=2.0.0
+transformers>=4.46.0
+peft>=0.13.0
+trl>=0.12.0
+bitsandbytes>=0.42.0
+accelerate>=0.27.0
+datasets>=2.16.0
+huggingface-hub>=0.20.0
+pyarrow>=14.0.0
+
+# Optional: local GGUF writer backend (pipeline/inference/gguf_writer.py)
+llama-cpp-python>=0.2.80
 
 # Development
-pytest>=7.4
+pytest>=8.0
+pyflakes>=3.0

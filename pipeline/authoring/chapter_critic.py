@@ -1,5 +1,5 @@
 """
-Chapter Critic & Literary Originality Auditor (AI Author Studio Phase 8).
+Chapter Critic & Literary Originality Auditor.
 
 Implements strictly structured multi-dimensional critique:
 - Generic AI Prose & Cliché Detection (tapestry of, testament to, palpable silence)
@@ -47,10 +47,6 @@ class ChapterCriticReport:
     prose_originality_score: float = 7.0
     character_agency_score: float = 7.0
     pacing_score: float = 7.0
-
-    @property
-    def has_critical_defects(self) -> bool:
-        return any(d.severity >= 7 for d in self.diagnoses)
 
     def get_revision_targets(self) -> List[CriticDiagnosis]:
         """Returns sorted revision targets by severity."""

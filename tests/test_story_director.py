@@ -1,5 +1,5 @@
 """
-Unit tests for Story Director Multi-Perspective Writing Room (AI Author Studio Phase 8).
+Unit tests for Story Director Multi-Perspective Writing Room.
 """
 
 from __future__ import annotations

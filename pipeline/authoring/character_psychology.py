@@ -1,5 +1,5 @@
 """
-Deep Character Psychology Engine (AI Author Studio Phase 8).
+Deep Character Psychology Engine.
 
 Implements the 7-Pillar Psychological Architecture for narrative agency:
 1. Initial Misbelief (The lie believed about the world)
@@ -97,43 +97,6 @@ class DeepCharacterModel:
     pillars: PsychologicalPillars = field(default_factory=PsychologicalPillars)
     milestones: Dict[int, TransformationMilestone] = field(default_factory=dict)
     current_drive: Optional[SceneDramaticDrive] = None
-
-    def add_milestone(self, milestone: TransformationMilestone) -> None:
-        self.milestones[milestone.chapter_num] = milestone
-
-    def get_milestone(self, chapter_num: int) -> Optional[TransformationMilestone]:
-        return self.milestones.get(chapter_num)
-
-    def evaluate_action_agency(self, action_text: str) -> Dict[str, Any]:
-        """Evaluates whether an action reflects active choice or passive reaction."""
-        active_verbs = [
-            "decides", "chooses", "confronts", "demands", "intervenes", "declares",
-            "steps between", "confesses", "takes responsibility", "defends", "executes",
-            "refuses", "strikes", "insists"
-        ]
-        passive_verbs = [
-            "whimpers", "cowers", "hopes", "prays", "fleeing", "pleads", "shrinks",
-            "avoids", "trembles", "weeps", "freezes", "dragged", "forced to"
-        ]
-
-        text_lower = action_text.lower()
-        active_matches = [v for v in active_verbs if v in text_lower]
-        passive_matches = [v for v in passive_verbs if v in text_lower]
-
-        is_active = len(active_matches) > len(passive_matches) or (len(active_matches) > 0 and len(passive_matches) == 0)
-        
-        if is_active:
-            agency_level = "HIGH" if len(active_matches) >= 2 else "MEDIUM"
-        else:
-            agency_level = "LOW"
-
-        return {
-            "character": self.name,
-            "is_active_choice": is_active,
-            "agency_level": agency_level,
-            "active_indicators": active_matches,
-            "passive_indicators": passive_matches,
-        }
 
     def to_prompt_context(self, chapter_num: Optional[int] = None) -> str:
         """Formats the psychological profile into a compact, high-signal prompt block."""

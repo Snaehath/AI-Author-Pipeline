@@ -1,9 +1,8 @@
 """
 AI Author Studio Project Initialization & Book Downloader Script.
 
-Automatically sets up directory structures, downloads public-domain classic comedy books
-from Project Gutenberg, runs ingestion/anonymization pipelines, and synthesizes datasets
-so anyone can replicate this project with 1 command.
+Creates the working folders, downloads and verifies the public-domain comic novels from
+Project Gutenberg, and downloads the Qwen2.5-1.5B-Instruct base model for fine-tuning.
 """
 
 import urllib.request
@@ -70,7 +69,8 @@ def setup_workspace():
         PROJECT_ROOT / "books",
         PROJECT_ROOT / "datasets",
         PROJECT_ROOT / "models",
-        PROJECT_ROOT / "outputs",
+        PROJECT_ROOT / "stories",
+        PROJECT_ROOT / "runs",
         PROJECT_ROOT / "config",
     ]
     for d in dirs:
@@ -134,22 +134,13 @@ def setup_workspace():
             logger.warning(f"  ! HuggingFace download note: {e}")
             logger.info("    You can also download via: huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct --local-dir models/Qwen2.5-1.5B-Instruct")
 
-    # 4. Synthesize DPO Preference Dataset
-    logger.info("\n--- Synthesizing DPO Comedic Preference Alignment Dataset ---")
-    try:
-        from AI_Author.dataset_generator.dpo_synthesizer import DPOComedicSynthesizer
-        synthesizer = DPOComedicSynthesizer()
-        saved_dpo = synthesizer.save_dpo_dataset()
-        logger.info(f"✓ Saved DPO Dataset to: '{saved_dpo.relative_to(PROJECT_ROOT)}'")
-    except Exception as e:
-        logger.warning(f"! DPO Dataset synthesis note: {e}")
-
     logger.info("\n==================================================")
     logger.info("✓ AI Author Studio Setup Complete!")
     logger.info("==================================================")
-    logger.info("To train models and generate novels, run:")
-    logger.info("  python -m pytest tests/")
-    logger.info("  python run_pipeline.py --help")
+    logger.info("Next steps:")
+    logger.info("  ai-author doctor")
+    logger.info("  python -m dataset_generator.build_story_sft   # training data")
+    logger.info("  ai-author plan \"<premise>\"                    # or: ai-author write stories/hampshire_marrow.yaml")
     logger.info("==================================================")
 
 

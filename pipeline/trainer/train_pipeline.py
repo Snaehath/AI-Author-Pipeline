@@ -7,27 +7,17 @@ builds a 4-bit QLoRA model, trains locally and saves the LoRA adapter.
     python -m pipeline.trainer.train_pipeline --config config/train_story_config.json
 """
 
-import sys
-try:
-    import pyarrow  # noqa: F401  (probe: a broken pyarrow DLL must not crash transformers)
-except OSError:
-    sys.modules["pyarrow"] = None
-
 import json
 from datetime import datetime, timezone
 from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Dict, Any, Optional
 
-# Ensure project root is in sys.path
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-for _p in (PROJECT_ROOT, PROJECT_ROOT.parent):  # parent makes `import AI_Author` resolvable
-    if str(_p) not in sys.path:
-        sys.path.insert(0, str(_p))
-
 from .dataset_loader import load_and_tokenize_sft_dataset
 from .qlora_builder import build_qlora_model_and_tokenizer, TrainingDependencyError
 from AI_Author.utils.logger import setup_logger
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 logger = setup_logger("AI_Author.Trainer.Pipeline")
 
@@ -55,10 +45,10 @@ class TrainingPipeline:
         """Initializes TrainingPipeline.
 
         Args:
-            config_path: Path to train_config.json.
+            config_path: Training config JSON (default: config/train_story_config.json).
         """
         self.root_dir = PROJECT_ROOT
-        self.config_path = config_path or (self.root_dir / "config" / "train_config.json")
+        self.config_path = config_path or (self.root_dir / "config" / "train_story_config.json")
         self.config = self._load_config()
 
     def _load_config(self) -> Dict[str, Any]:
@@ -78,8 +68,8 @@ class TrainingPipeline:
         Returns:
             TrainingResult object containing output paths and metrics.
         """
-        logger.info(f"==================================================")
-        logger.info(f"Starting AI Author Studio Local Training Pipeline...")
+        logger.info("=" * 50)
+        logger.info("Starting QLoRA training...")
 
         # Step 1: Resolve Model Path
         raw_base_path = self.config.get("base_model_path", "models/Qwen2.5-1.5B-Instruct")
@@ -180,7 +170,7 @@ class TrainingPipeline:
             json.dump(metrics, f, indent=2)
 
         logger.info("Local QLoRA fine-tuning complete!")
-        logger.info(f"==================================================")
+        logger.info("=" * 50)
 
         return TrainingResult(
             adapter_output_dir=adapter_output_path,
@@ -195,7 +185,7 @@ if __name__ == "__main__":
     import argparse
 
     ap = argparse.ArgumentParser(description="Local QLoRA fine-tuning")
-    ap.add_argument("--config", type=Path, default=None, help="training config JSON (default: config/train_config.json)")
+    ap.add_argument("--config", type=Path, default=None, help="training config JSON (default: config/train_story_config.json)")
     cli = ap.parse_args()
     pipeline = TrainingPipeline(config_path=cli.config.resolve() if cli.config else None)
     res = pipeline.run_training()

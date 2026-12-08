@@ -1,5 +1,5 @@
 """
-Targeted Chapter Reviser (AI Author Studio Phase 8).
+Targeted Chapter Reviser.
 
 Executes surgical in-loop paragraph repairs guided by ChapterCritic diagnoses:
 - Strictly protects dialogue turns from mutation.

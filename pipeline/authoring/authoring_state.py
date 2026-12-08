@@ -1,5 +1,5 @@
 """
-Persistent Story Bible & Dynamic Authoring State (AI Author Studio Phase 5).
+Persistent Story Bible & Dynamic Authoring State.
 
 Provides externalized memory and localized state management so the 1.5B model
 only ever processes a tight, relevant context slice without context overflow or drift.
@@ -30,13 +30,6 @@ class StoryBible:
 
     def add_character(self, spec: CharacterSpec) -> None:
         self.characters[spec.name] = spec
-
-    def record_chapter_summary(self, chapter_num: int, summary: str, callbacks_used: List[str] = None) -> None:
-        self.chapter_history.append({
-            "chapter_num": chapter_num,
-            "summary": summary,
-            "callbacks_used": callbacks_used or [],
-        })
 
     def to_dict(self) -> Dict[str, Any]:
         data = asdict(self)
@@ -129,7 +122,7 @@ class AuthoringState:
         self.escalation_level = min(10, max(0, self.escalation_level + escalation_delta))
         self.embarrassment_level = min(10, max(0, self.embarrassment_level + embarrassment_delta))
 
-        # Phase 8B Catchphrase Tracking
+        # Catchphrase Tracking
         text_to_scan = (beat_prose or beat_summary or "").lower()
         all_phrases = []
         if story_bible:
@@ -183,7 +176,7 @@ class AuthoringState:
             else:
                 lines.append(f"• MANDATORY CALLBACK: Must naturally echo/include '{beat.required_callback}'.")
 
-        # Character guidance with Phase 8B Catchphrase Gating
+        # Character guidance with catchphrase gating
         if story_bible:
             participants = beat.dialogue_participants if beat.dialogue_participants else self.current_characters
             char_lines = []

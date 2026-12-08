@@ -1,5 +1,5 @@
 """
-Deterministic Plot & Entity Invariant Checker (AI Author Studio Phase 5A).
+Deterministic Plot & Entity Invariant Checker.
 
 Performs machine-checkable invariant verification against StoryBible canon state:
 - Flags NEW_CHARACTER, NEW_PROP, NEW_LOCATION, and ALTERED_FACT.

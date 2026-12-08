@@ -1,5 +1,5 @@
 """
-Story Director Multi-Perspective Writing Room (AI Author Studio Phase 8).
+Story Director Multi-Perspective Writing Room.
 
 Coordinates three specialist perspectives to direct the 4B Writer:
 1. Character Director: Injects active internal motives, flaws, and choice requirements.

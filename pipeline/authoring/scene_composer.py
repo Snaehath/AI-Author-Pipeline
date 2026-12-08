@@ -1,5 +1,5 @@
 """
-Scene Composer Module for Unit 3 (AI Author Studio Phase 5).
+Scene Composer.
 
 Assembles flexible sequences of comedic beats into a coherent 500-1,000 word
 scene while dynamically updating AuthoringState to prevent context drift,
@@ -9,18 +9,9 @@ repetition, and voice degradation.
 from __future__ import annotations
 
 import re
-import sys
 import time
 from dataclasses import dataclass, asdict
-from pathlib import Path
 from typing import Optional, Any, List, Dict
-
-# Path resolution
-WORKSPACE_ROOT = Path(__file__).resolve().parent.parent.parent
-if str(WORKSPACE_ROOT) not in sys.path:
-    sys.path.insert(0, str(WORKSPACE_ROOT))
-if str(WORKSPACE_ROOT.parent) not in sys.path:
-    sys.path.insert(0, str(WORKSPACE_ROOT.parent))
 
 from AI_Author.pipeline.authoring.comic_blueprint import SceneBlueprint
 from AI_Author.pipeline.authoring.authoring_state import AuthoringState, StoryBible

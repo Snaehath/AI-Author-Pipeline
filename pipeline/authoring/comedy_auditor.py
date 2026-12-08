@@ -1,5 +1,5 @@
 """
-Two-Layered Comedy Auditor and Quality Evaluator (AI Author Studio Phase 5).
+Two-Layered Comedy Auditor and Quality Evaluator.
 
 Separates:
 - Layer 1: Craft & Structural Audit (mechanisms, voice contrast, repetition, escalation, payoffs)

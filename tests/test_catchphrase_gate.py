@@ -1,5 +1,5 @@
 """
-Unit tests for Catchphrase Frequency Gate (AI Author Studio Phase 8B).
+Unit tests for Catchphrase Frequency Gate.
 """
 
 from AI_Author.pipeline.authoring.comic_blueprint import CharacterSpec, ComedicBeat

@@ -1,5 +1,5 @@
 """
-AI Authoring System (Phase 5).
+Comic novel authoring: story spec, planning, beats, scenes, chapters and revision.
 
 Modular, hierarchical comic novel authoring architecture designed for
 small language models (1.5B parameter regime).

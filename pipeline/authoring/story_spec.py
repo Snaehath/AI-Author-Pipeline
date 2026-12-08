@@ -59,13 +59,13 @@ import yaml
 
 from AI_Author.pipeline.authoring.authoring_state import StoryBible
 from AI_Author.pipeline.authoring.comic_blueprint import (
+    CANONICAL_MECHANISMS,
     ChapterBlueprint,
     CharacterSpec,
     ComedicBeat,
     SceneBlueprint,
 )
 from AI_Author.pipeline.authoring.theme_engine import ThematicArchitecture, ThematicPolarity
-from AI_Author.pipeline.evaluator.comedy_craft_evaluator import CANONICAL_MECHANISMS
 
 MECHANISMS: List[str] = list(CANONICAL_MECHANISMS)
 BEAT_TYPES = {"narrative": "NARRATIVE_BEAT", "dialogue": "DIALOGUE_EXCHANGE"}
@@ -372,32 +372,3 @@ def check_story(spec: StorySpec) -> Tuple[List[str], List[str]]:
         if not c.voice_cadence:
             warnings.append(f"{c.name}: no 'voice' given; characters will sound alike.")
     return errors, warnings
-
-
-# ---------------------------------------------------------------------------
-# The built-in example story (the original hard-coded Phase 8 novel)
-# ---------------------------------------------------------------------------
-def builtin_story() -> StorySpec:
-    """The Hampshire Horticultural Conspiracy, assembled from the legacy planner and blueprint modules."""
-    from AI_Author.pipeline.authoring.chapter_01_blueprint import build_chapter_1_blueprint
-    from AI_Author.pipeline.authoring.chapter_02_blueprint import build_chapter_2_blueprint
-    from AI_Author.pipeline.authoring.chapter_03_blueprint import build_chapter_3_blueprint
-    from AI_Author.pipeline.authoring.chapters_04_to_10_blueprints import CHAPTER_BLUEPRINTS
-    from AI_Author.pipeline.authoring.novel_planner import NovelPlanner
-
-    planner = NovelPlanner()
-    blueprints = [build_chapter_1_blueprint(), build_chapter_2_blueprint(), build_chapter_3_blueprint()]
-    blueprints += [CHAPTER_BLUEPRINTS[n] for n in sorted(CHAPTER_BLUEPRINTS)]
-    theme = ThematicArchitecture(
-        central_question="Does maintaining a polished facade of aristocratic dignity justify any degree of manic deceit?",
-        polarity=ThematicPolarity(
-            thesis="Polished Pretense & Absurd Deception",
-            antithesis="Radical Truth & Authentic Ruin",
-        ),
-        primary_motif="An oversized prize marrow that looks majestic outside while rotting into mush beneath.",
-    )
-    return StorySpec(
-        bible=planner.get_bible(),
-        theme=theme,
-        chapters=[planner.enrich_blueprint_with_dramatic_functions(bp) for bp in blueprints],
-    )

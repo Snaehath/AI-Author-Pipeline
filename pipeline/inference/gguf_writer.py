@@ -1,5 +1,5 @@
 """
-GGUF Model Writer Wrapper (AI Author Studio Phase 7A).
+GGUF Model Writer Wrapper.
 
 Provides hardware-accelerated local inference for quantized GGUF models
 (e.g., Gemma 3 4B Writer) using llama-cpp-python with CUDA offloading.

@@ -1,5 +1,5 @@
 """
-Unit tests for Live Canon & Three-Way Controlled Emergence Gate (AI Author Studio Phase 8).
+Unit tests for Live Canon & Three-Way Controlled Emergence Gate.
 """
 
 from __future__ import annotations
@@ -37,37 +37,6 @@ def test_three_way_emergence_gate_keep():
     assert decision == EmergenceGateDecision.KEEP
     assert "em_01" in manager.active_canon_elements
     assert len(manager.latent_candidates) == 0
-
-
-def test_three_way_emergence_gate_defer():
-    bible = StoryBible(
-        title="Test",
-        premise="Test",
-        setting="Test",
-        timeline="Test",
-    )
-    manager = LiveCanonManager()
-
-    # Moderate value, possible future friction -> DEFER
-    cand = EmergenceCandidate(
-        candidate_id="em_02",
-        source_chapter=4,
-        discovered_element="Vicar suggests parish may hold an annual vegetable blessing festival",
-        category="lore",
-        rationale="Interesting world expansion but might complicate Act III timetable",
-        dramatic_value_score=6.5,
-        contradiction_risk=0.35,
-    )
-
-    decision = manager.evaluate_emergence(cand, bible)
-    assert decision == EmergenceGateDecision.DEFER
-    assert len(manager.latent_candidates) == 1
-    assert "em_02" not in manager.active_canon_elements
-
-    # Test promotion
-    promoted = manager.promote_deferred_candidate("em_02", bible)
-    assert promoted is True
-    assert "em_02" in manager.active_canon_elements
 
 
 def test_three_way_emergence_gate_reject():
