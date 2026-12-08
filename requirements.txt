@@ -1,4 +1,4 @@
-# AI Author Studio core dependencies
+# Full dependency set (training included). For just writing with Ollama: pip install -e .  (see pyproject.toml)
 torch>=2.0.0
 transformers>=4.38.0
 peft>=0.8.0
@@ -13,6 +13,7 @@ fpdf2>=2.7.8
 nltk>=3.8.1
 rouge-score>=0.1.2
 pyarrow>=14.0.0
+pyyaml>=6.0
 
 # Optional: EPUB / PDF / HTML ingestion (pipeline/ingestion/extractors.py)
 ebooklib>=0.18

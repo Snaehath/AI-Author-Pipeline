@@ -4,6 +4,60 @@ An end-to-end framework for training small language models (1.5B) into **creativ
 
 ---
 
+## Using AI Author
+
+AI Author turns a one-paragraph premise into a planned comic novel, then writes it chapter by chapter
+with a local model, using cast locks, grounding checks, a chapter critic and targeted revision.
+
+```bash
+pip install -e .                 # the `ai-author` command; add [train] for fine-tuning, [gguf] for llama.cpp
+ollama pull <model>              # any Ollama model; set it in config/author.yaml
+ai-author doctor                 # check Ollama, models, GPU and data
+```
+
+The workflow:
+
+```bash
+# 1. Plan: premise -> stories/<title>.yaml (cast, theme, chapters, scenes, comic beats)
+ai-author plan "A pompous mayor enters his wife's sourdough starter in a national science fair..." --chapters 6
+
+# 2. Read and edit the YAML (it is the story; change anything), then validate it
+ai-author check stories/the_sourdough_affair.yaml
+ai-author outline stories/the_sourdough_affair.yaml --detail
+
+# 3. Write. Finished chapters are kept, so re-running continues where it stopped.
+ai-author write stories/the_sourdough_affair.yaml --chapters 1-3
+ai-author write stories/the_sourdough_affair.yaml --chapters 2 --force     # redo one chapter
+
+# 4. Export
+ai-author export runs/the_sourdough_affair --format docx pdf
+```
+
+`ai-author example` saves the built-in example novel (*The Hampshire Horticultural Conspiracy*) to
+`stories/hampshire_marrow.yaml`. The story-file format is documented at the top of
+[pipeline/authoring/story_spec.py](pipeline/authoring/story_spec.py).
+
+**Settings** (`config/author.yaml`): the writer backend (`ollama`, `gguf` or a trained LoRA `adapter`), the
+model name, the planner model, and default chapter, scene and beat counts. Flags override the file:
+`ai-author write story.yaml --backend adapter --model models/comedy_story_adapter`.
+
+**Training your own comic writer**: `ai-author train` and `ai-author eval`. See
+[docs/STORY_MODEL_TRAINING.md](docs/STORY_MODEL_TRAINING.md).
+
+| Command | What it does |
+| --- | --- |
+| `doctor` | Checks Ollama, the configured models, the GPU, the base model and the training data |
+| `plan PREMISE` | Plans a story (concept, then chapter arc, then scenes and beats per chapter) and saves YAML |
+| `check FILE` | Validates a story file: cast consistency, speakers, mechanisms, numbering, chapter length |
+| `outline FILE` | Prints the chapter outline (`--detail` adds scenes and beats) |
+| `write FILE` | Writes chapters into `runs/<story>/` (resumable; `--force` rewrites) |
+| `export RUN` | Exports `manuscript.md` to DOCX and/or PDF |
+| `train` / `eval` | Fine-tunes the comic writer and scores it on a held-out book |
+
+The rest of this README documents the research phases behind the engine.
+
+---
+
 ## Overview: The Three Pillars
 
 Generating long-form creative fiction with small language models (e.g. 1.5B parameters) frequently suffers from two competing failure modes: **continuity collapse** (hallucinated locations, epistemic leaks, object teleportation) and **prose superficiality** (imitating period vocabulary rather than understanding comedic craft).
@@ -339,8 +393,10 @@ Original comedy
 ```bash
 git clone https://github.com/Snaehath/AI-Author-Pipeline.git
 cd AI-Author-Pipeline
-pip install -r requirements.txt
+pip install -e ".[train,dev]"      # or: pip install -r requirements.txt
 ```
+
+The package is imported as `AI_Author` whatever the checkout folder is called.
 
 ### Automated Workspace Setup
 
@@ -376,23 +432,22 @@ python -m dataset_generator.annotation_calibration_report
 python -m dataset_generator.annotation_calibration_report --audit-file reports/comedy_craft_calibration_sheet.json
 ```
 
-### Run Novel Generation with Stateful Engine
+### Write a Novel
 
-```powershell
-python inference/novel_builder_v2.py --chapters 5 --title "The Mischief at Blackwood Manor"
-```
-
-### Run Experiment 001 Ablation
-
-```powershell
-python -m experiments.run_experiment_001
-```
+See [Using AI Author](#using-ai-author) above. The research-phase runners (Experiment 001, Phases 5-8)
+are kept for reference in `archive/experiments/` and are no longer maintained.
 
 ---
 
 ## Repository Structure
 
 ```
+├── cli.py              # `ai-author` command (plan, check, outline, write, export, train, eval, doctor)
+├── config/author.yaml  # Writer/planner backend and model settings
+├── stories/            # Story files (YAML); hampshire_marrow.yaml is the built-in example
+├── runs/               # Written manuscripts, one folder per story (git-ignored)
+├── pipeline/authoring/ # Story spec, planner, novel writer, beat generator, critic, revisers
+├── archive/            # Retired research-phase experiment runners
 ├── story_engine/       # Stateful narrative engine & Narrative Type System
 │   ├── state/          # Pure WorldState snapshots, characters, objects, spatial graph, checkpoints
 │   ├── epistemic/      # Ground truth, character knowledge isolation, reader knowledge
@@ -409,7 +464,7 @@ python -m experiments.run_experiment_001
 ├── utils/              # Token sanitizer & manuscript exporter (.docx, .pdf)
 ├── docs/               # Technical documentation (comedy_craft_taxonomy.md)
 ├── reports/            # Audit reports & human calibration sheets
-├── tests/              # Pytest test suite (119 passing tests)
+├── tests/              # Pytest test suite
 ├── setup_project.py    # Automated book downloader & workspace setup
 └── requirements.txt    # Python dependencies
 ```

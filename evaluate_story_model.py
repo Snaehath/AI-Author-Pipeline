@@ -132,7 +132,7 @@ def summarise(rows: List[Dict[str, object]]) -> Dict[str, object]:
     }
 
 
-def main() -> None:
+def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--base", type=Path, default=ROOT / "models" / "Qwen2.5-1.5B-Instruct")
     ap.add_argument("--adapter", type=Path, default=None)
@@ -140,7 +140,7 @@ def main() -> None:
     ap.add_argument("--n", type=int, default=30)
     ap.add_argument("--out-dir", type=Path, default=ROOT / "reports" / "story_model_eval")
     ap.add_argument("--seed", type=int, default=7)
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
     test = [json.loads(line) for line in open(args.data / "test.jsonl", encoding="utf-8") if line.strip()]
     step = max(1, len(test) // args.n)

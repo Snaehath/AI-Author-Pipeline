@@ -22,7 +22,7 @@ for _p in (ROOT, ROOT.parent):  # parent makes `import AI_Author` resolvable
         sys.path.insert(0, str(_p))
 
 
-def main() -> None:
+def main(argv=None) -> None:
     import argparse
     import json
 
@@ -30,7 +30,7 @@ def main() -> None:
 
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", type=Path, default=ROOT / "config" / "train_story_config.json")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     result = TrainingPipeline(config_path=args.config.resolve()).run_training()
     print(json.dumps(result.to_dict(), indent=2))
 

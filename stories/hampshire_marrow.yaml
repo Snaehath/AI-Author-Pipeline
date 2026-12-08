@@ -1,0 +1,1360 @@
+title: The Hampshire Horticultural Conspiracy
+premise: When Lord Reginald Finch accidentally pulverizes Aunt Agatha's prized 40-pound marrow with an ill-advised
+  Charleston kick on the eve of the Hampshire Horticultural Gala, he and his deadpan butler Barnaby must stage an
+  escalating series of deceptions to survive the scrutiny of formidable matriarchs, inquisitive vicars, and rival
+  gardeners, accidentally inventing modern Post-Impressionist art.
+setting: Hampshire Country Estate, Hampshire Horticultural Show, August 1926
+timeline: Saturday 1:00 PM to Sunday 5:00 PM
+theme:
+  central_question: Does maintaining a polished facade of aristocratic dignity justify any degree of manic deceit?
+  thesis: Polished Pretense & Absurd Deception
+  antithesis: Radical Truth & Authentic Ruin
+  motif: An oversized prize marrow that looks majestic outside while rotting into mush beneath.
+cast:
+- name: Lord Reginald Finch
+  archetype: Aristocratic dandy
+  voice: Breathless, enthusiastic banter filled with sudden panics
+  vulnerability: Fear of social ruin and disinheritance
+  status: 8
+  max_words_per_turn: 25
+  catchphrases:
+  - By Jove!
+  - Absolute dashed catastrophe!
+  - Old bean
+- name: Barnaby
+  archetype: Deadpan butler
+  voice: Austere laconic deadpan
+  vulnerability: Fastidious decorum
+  status: 3
+  max_words_per_turn: 12
+  catchphrases:
+  - Indeed, my Lord.
+  - Undoubtedly so, my Lord.
+- name: Aunt Agatha
+  archetype: Formidable matriarch
+  voice: Imperious commanding inquisition
+  vulnerability: Obsession with family propriety and horticultural supremacy
+  status: 10
+  max_words_per_turn: 25
+  catchphrases:
+  - Do not mumble, Reginald!
+  - Preposterous nonsense!
+- name: Countess of Dumbleton
+  archetype: High society arbiter
+  voice: Haughty critical aristocratic disdain
+  vulnerability: Cultivating avant-garde cultural prestige
+  status: 9
+  max_words_per_turn: 20
+  catchphrases:
+  - It is art!
+  - How dreadfully provincial.
+- name: The Reverend Dimbleby
+  archetype: Inquisitive parish vicar
+  voice: Earnest, convoluted ecclesiastical sermonizing
+  vulnerability: Desperation to publish a popular moral tract
+  status: 6
+  max_words_per_turn: 25
+  catchphrases:
+  - Heaven forefend!
+  - A parable in cucurbits!
+- name: Grimsby
+  archetype: Rival head gardener
+  voice: Gruff, suspicious Hampshire dialect
+  vulnerability: Bitter professional envy of Finch Hall
+  status: 4
+  max_words_per_turn: 18
+  catchphrases:
+  - '''Tis witchcraft, mark my words.'
+  - No marrow grows like that.
+- name: Sir Archibald Sterling
+  archetype: Chief Horticultural Inquest Judge
+  voice: Pedantic scientific skepticism
+  vulnerability: Blind faith in empirical measurement
+  status: 9
+  max_words_per_turn: 25
+  catchphrases:
+  - Calipers do not lie!
+  - Remarkable anomaly!
+objects:
+  prize marrow: The original 40-pound marrow, punctured and hidden beneath burlap.
+  cucumber frame: The shattered glass cucumber frame in the conservatory.
+  burlap sack: Garden sacking used to conceal the ruined marrow.
+  silver shears: Aunt Agatha's ceremonial shears for horticultural cuts.
+  inspection glass: Aunt Agatha's brass magnifying glass.
+  stained shoe: Reginald's footwear bearing green marrow ooze.
+  decoy marrow: A bizarrely painted vegetable meant to pass as Post-Impressionist art.
+  calipers: Sir Archibald's nickel-plated measuring calipers.
+  parish bulletin: The Vicar's weekly pamphlet containing the avant-garde editorial.
+chapters:
+- number: 1
+  title: The Affair of the Prize Marrow
+  premise: Reginald accidentally squashes Aunt Agatha's prized horticultural exhibit and must survive tea through
+    desperate deception and Barnaby's deadpan intervention.
+  secrets:
+  - Reginald destroyed the marrow attempting the Charleston.
+  - The green fluid seeping across the rug is Aunt Agatha's pride and joy.
+  callbacks:
+  - vital spiritual fumigating
+  - boiled squash
+  - shattered cucumber frame
+  scenes:
+  - title: The Secret of the Umbrella Stand
+    setting: The Vestibule and Morning Room
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    objective: Assess the damage to the squashed marrow and establish a plan of concealment.
+    comic_opportunity: Contrast between Reginald's manic terror and Barnaby's chilled valet pragmatism.
+    props:
+    - Umbrella Stand
+    - Sticky Shoe
+    - Silk Cravats
+    opposition: Aristocratic vanity vs horticultural humiliation
+    choice: Reginald commits to Assess the damage to the squashed marrow and establish a plan of concealment..
+    emotional_movement: Panic -> Desperate bravado
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Appearance vs Reality under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 1's outcome.
+    setup_payoff: 'Seed/Payoff (sp_01): Charleston green marrow stain on Persian rug; Seed/Payoff (sp_02): Punctured
+      deflated marrow concealed in burlap'
+    beats:
+    - mechanism: VERBAL_WIT
+      type: narrative
+      objective: Reginald contemplates the pleasant afternoon before remembering the catastrophe.
+      setup: Reginald lounges by the french windows in an immaculate flannel suit.
+      escalation: His gaze falls upon the green sticky residue adhering to the heel of his bespoke shoe.
+      payoff: He remembers with sudden horror that the prize marrow is currently wedged inside the umbrella stand.
+      length: 180
+    - mechanism: DEADPAN_REACTION
+      type: dialogue
+      objective: Reginald seeks emergency counsel from Barnaby.
+      setup: Barnaby enters carrying freshly pressed cravats.
+      escalation: Reginald frantically asks if an umbrella stand can be quietly buried in the rose garden.
+      payoff: Barnaby observes that Victorian furniture rarely thrives in horticultural soil.
+      participants:
+      - Lord Reginald Finch
+      - Barnaby
+      length: 260
+  - title: Tea, Temperance, and Trouble
+    setting: The Grand Drawing Room
+    characters:
+    - Lord Reginald Finch
+    - Aunt Agatha
+    - Barnaby
+    objective: Prevent Aunt Agatha from discovering the decaying vegetable before tea concludes.
+    comic_opportunity: Rising social embarrassment and dramatic irony under the eye of the family matriarch.
+    props:
+    - Silver Teapot
+    - Persian Hall Runner
+    - Satin Slippers
+    opposition: Aristocratic vanity vs horticultural humiliation
+    choice: Reginald commits to Prevent Aunt Agatha from discovering the decaying vegetable before tea concludes..
+    emotional_movement: Panic -> Desperate bravado
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Appearance vs Reality under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 1's outcome.
+    setup_payoff: 'Seed/Payoff (sp_01): Charleston green marrow stain on Persian rug; Seed/Payoff (sp_02): Punctured
+      deflated marrow concealed in burlap'
+    beats:
+    - mechanism: DRAMATIC_IRONY
+      type: narrative
+      objective: Establish Aunt Agatha presiding over tea unaware of the impending vegetable disaster.
+      setup: Aunt Agatha sits erect as a cavalry sergeant behind the silver tea service.
+      escalation: She announces that the Horticultural Committee judges will arrive in precisely twenty minutes.
+      payoff: She compliments Reginald on the delightfully earthy, rustic fragrance currently wafting into the hall.
+      length: 180
+    - mechanism: MISUNDERSTANDING
+      type: dialogue
+      objective: Reginald attempts to divert Agatha's attention from the foyer.
+      setup: Agatha prepares to inspect the front hall.
+      escalation: Reginald claims the vestibule is undergoing vital spiritual fumigation.
+      payoff: Agatha demands to know since when the Church of England required boiled squash for spiritual hygiene.
+      participants:
+      - Lord Reginald Finch
+      - Aunt Agatha
+      length: 260
+    - mechanism: ESCALATION
+      type: narrative
+      objective: The domestic tension reaches a boiling point.
+      setup: A sudden gust of wind rattles the vestibule door.
+      escalation: The heavy brass handle of the umbrella stand gives way with a metallic snap.
+      payoff: A slow, emerald-tinted trickle begins its majestic journey across the Persian hall runner toward Aunt
+        Agatha's satin slippers.
+      length: 190
+  - title: The Victory of Puree
+    setting: The Grand Vestibule and Terrace
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - Aunt Agatha
+    objective: Resolve the catastrophic vegetable squashing with family honor intact.
+    comic_opportunity: Absurd status reversal and deadpan valet salvation.
+    props:
+    - Silver Tray
+    - Telegram
+    - Broken Cucumber Frame
+    opposition: Aristocratic vanity vs horticultural humiliation
+    choice: Blames dance and begs Barnaby to bury the evidence
+    emotional_movement: Panic -> Desperate bravado
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Appearance vs Reality under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 1's outcome.
+    setup_payoff: 'Seed/Payoff (sp_01): Charleston green marrow stain on Persian rug; Seed/Payoff (sp_02): Punctured
+      deflated marrow concealed in burlap'
+    beats:
+    - mechanism: STATUS_REVERSAL
+      type: narrative
+      objective: The truth threatens to explode into complete social disgrace.
+      setup: Aunt Agatha stands and points an accusatory lorgnette at the green tide on the carpet.
+      escalation: Reginald attempts to step onto the stain to hide it, slipping and performing an accidental waltz
+        across the polished floor.
+      payoff: He lands on one knee before his aunt, clutching half a broken cucumber frame in a posture of desperate
+        devotion.
+      length: 190
+    - mechanism: CALLBACK
+      type: dialogue
+      objective: Barnaby delivers the absurd but socially infallible resolution.
+      setup: Aunt Agatha inhales for a shrieking condemnation.
+      escalation: Barnaby glides smoothly into the room with a silver tray and an urgent telegram.
+      payoff: Barnaby solemnly announces that Lord Emsworth's prize pig has conceded defeat to Reginald's avant-garde
+        vegetable puree.
+      participants:
+      - Lord Reginald Finch
+      - Barnaby
+      - Aunt Agatha
+      callback: vital spiritual fumigating
+      length: 280
+- number: 2
+  title: The Perilous Substitution
+  premise: Reginald and Barnaby must stave off Aunt Agatha and the Countess while concealing the ruined prize marrow.
+  secrets:
+  - The prize marrow in the conservatory is crushed; Agatha and the Countess believe it is pristine.
+  callbacks:
+  - shattered cucumber frame
+  - vital spiritual fumigating
+  - boiled squash
+  scenes:
+  - title: The Relic of the Cucumber Frame
+    setting: The Glass Conservatory
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    objective: Assess the ruined marrow and plan the decoy substitution.
+    comic_opportunity: Contrast between Reginald's frantic improvisations and Barnaby's minimalist realism.
+    props:
+    - Ruined Marrow
+    - Shattered Cucumber Frame
+    - Burlap Sack
+    opposition: Family decorum vs the unbearable stink of decay
+    choice: Reginald commits to Assess the ruined marrow and plan the decoy substitution..
+    emotional_movement: Smug certainty -> Rising dread
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Sacrifice vs Self-Preservation under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 2's outcome.
+    setup_payoff: 'Seed/Payoff (sp_03): Aunt Agatha''s brass magnifying glass; Seed/Payoff (sp_04): Odor of boiled
+      squash permeating the parlour'
+    beats:
+    - mechanism: PHYSICAL_COMPLICATION
+      type: narrative
+      objective: Reginald examines the crime scene in the conservatory.
+      setup: Lord Reginald creeps into the glass conservatory where sunlight illuminates the disaster.
+      escalation: The crushed prize marrow rests beneath an old garden burlap sack next to the shattered cucumber
+        frame.
+      payoff: Reginald notes that the vegetable now resembles a deflated rugby ball rather than the pride of Hampshire.
+      callback: shattered cucumber frame
+      length: 180
+    - mechanism: DEADPAN_REACTION
+      type: dialogue
+      objective: Barnaby presents the decoy marrow plan.
+      setup: Barnaby materializes quietly with gardening shears and an austere expression.
+      escalation: Reginald frantically suggests painting a large melon green before three o'clock.
+      payoff: Barnaby observes with icy calm that Aunt Agatha's horticultural expertise extends beyond painted fruit.
+      participants:
+      - Lord Reginald Finch
+      - Barnaby
+      length: 220
+  - title: The Magnifying Glass of Doom
+    setting: The Drawing Room
+    characters:
+    - Lord Reginald Finch
+    - Aunt Agatha
+    objective: Survive Aunt Agatha's pre-inspection interrogation.
+    comic_opportunity: Dramatic irony of Agatha praising the marrow's imminent triumph while Reginald hides his
+      shoes.
+    props:
+    - Silver Shears
+    - Inspection Glass
+    - Stained Shoe
+    opposition: Family decorum vs the unbearable stink of decay
+    choice: Reginald commits to Survive Aunt Agatha's pre-inspection interrogation..
+    emotional_movement: Smug certainty -> Rising dread
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Sacrifice vs Self-Preservation under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 2's outcome.
+    setup_payoff: 'Seed/Payoff (sp_03): Aunt Agatha''s brass magnifying glass; Seed/Payoff (sp_04): Odor of boiled
+      squash permeating the parlour'
+    beats:
+    - mechanism: DRAMATIC_IRONY
+      type: narrative
+      objective: Aunt Agatha investigates the persistent boiled squash aroma in the drawing room.
+      setup: Aunt Agatha sits erect in the drawing room polishing her brass magnifying glass, loudly sniffing the
+        lingering odor of boiled squash.
+      escalation: She remarks with mounting suspicion that the morning's boiled squash aroma has penetrated from
+        the hallway into the parlor.
+      payoff: She reminds Reginald that failure at the flower show would result in an immediate alteration to his
+        inheritance.
+      callback: boiled squash
+      length: 240
+    - mechanism: MISUNDERSTANDING
+      type: dialogue
+      objective: Aunt Agatha quizzes Reginald on his strange behavior and smell.
+      setup: Reginald tries to slip past to the vestibule without displaying his verdant shoes.
+      escalation: Agatha demands to know why he smells strange and walks like a wounded flamingo.
+      payoff: 'Reginald declares: ''It is merely vital spiritual fumigating!'''
+      participants:
+      - Lord Reginald Finch
+      - Aunt Agatha
+      callback: vital spiritual fumigating
+      length: 240
+  - title: The Standoff on the Terrace
+    setting: The Front Terrace and Conservatory Steps
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - Aunt Agatha
+    - Countess of Dumbleton
+    objective: Hold the terrace line against the combined scrutiny of Agatha and the Countess.
+    comic_opportunity: Escalating farcical tension as two formidable matriarchs converge on the hidden disaster.
+    props:
+    - Silver Tray
+    - Cucumber Sandwiches
+    - Carriage
+    opposition: Family decorum vs the unbearable stink of decay
+    choice: Concocts spiritual cleansing alibi to conceal odor
+    emotional_movement: Smug certainty -> Rising dread
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Sacrifice vs Self-Preservation under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 2's outcome.
+    setup_payoff: 'Seed/Payoff (sp_03): Aunt Agatha''s brass magnifying glass; Seed/Payoff (sp_04): Odor of boiled
+      squash permeating the parlour'
+    beats:
+    - mechanism: STATUS_REVERSAL
+      type: narrative
+      objective: The Countess of Dumbleton arrives on the terrace as the clock strikes quarter to three.
+      setup: The Countess sweeps onto the terrace like a galleon under full sail, accompanied by her prize Pomeranian.
+      escalation: She announces she has come to inspect the Finch marrow before the committee arrives.
+      payoff: Barnaby intercepts her with a silver tray of cucumber sandwiches, stepping precisely between her gaze
+        and the conservatory door.
+      length: 200
+    - mechanism: VERBAL_WIT
+      type: dialogue
+      objective: Stall the Countess and Agatha while the substitution clock ticks down.
+      setup: Reginald, Agatha, and the Countess assemble on the terrace steps.
+      escalation: The Countess asks if the marrow is truly as magnificent as the county rumors claim.
+      payoff: Barnaby deadpans that the marrow's magnificence must be approached with the utmost solemnity.
+      participants:
+      - Lord Reginald Finch
+      - Aunt Agatha
+      - Countess of Dumbleton
+      - Barnaby
+      length: 260
+- number: 3
+  title: The Three O'Clock Reckoning
+  premise: Agatha and the Countess inspect the conservatory marrow, culminating in the farcical unveiling of the
+    decoy.
+  secrets:
+  - The original prize marrow was crushed by Reginald; the displayed vegetable is a desperate decoy.
+  callbacks:
+  - silver shears
+  - boiled squash
+  - vital spiritual fumigating
+  - shattered cucumber frame
+  scenes:
+  - title: The Chimes of Three O'Clock
+    setting: The Drawing Room
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - Aunt Agatha
+    - Countess of Dumbleton
+    objective: Stave off the departure to the conservatory through hospitality and deflection.
+    comic_opportunity: Reginald's escalating panic juxtaposed against Barnaby's unfazed butler stoicism.
+    props:
+    - Sherry Decanter
+    - Crystal Glasses
+    - Silver Shears
+    opposition: Tradition vs high-society avant-garde snobbery
+    choice: Reginald commits to Stave off the departure to the conservatory through hospitality and deflection..
+    emotional_movement: Bafflement -> Feigned genius
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Authenticity vs Pretense under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 3's outcome.
+    setup_payoff: 'Seed/Payoff (sp_05): Countess declares decoy ''Post-Impressionist Art''; Seed/Payoff (sp_06):
+      Aunt Agatha''s ceremonial silver shears'
+    beats:
+    - mechanism: PHYSICAL_COMPLICATION
+      type: narrative
+      objective: Reginald serves sherry to stall the inspection party as three o'clock approaches.
+      setup: Lord Reginald trembles by the mahogany sideboard, his hands shaking as he attempts to pour amber sherry
+        into fragile crystal glasses.
+      escalation: The grandfather clock begins its deep, ominous chimes, echoing through the drawing room.
+      payoff: Aunt Agatha brandishes the ceremonial silver shears, announcing the hour of Hampshire horticultural
+        judgment has arrived.
+      callback: silver shears
+      length: 220
+    - mechanism: DEADPAN_REACTION
+      type: dialogue
+      objective: Countess quizzes Barnaby on the marrow's unique temperament.
+      setup: The Countess raises her lorgnette, fixing Barnaby with an imperious glare.
+      escalation: She demands to know if the Finch marrow has been cultivated according to the latest Parisian organic
+        methods.
+      payoff: Barnaby observes with glacial gravity that the specimen's humility is its most profound attribute.
+      participants:
+      - Countess of Dumbleton
+      - Barnaby
+      - Lord Reginald Finch
+      length: 240
+  - title: The Solemn Procession
+    setting: The Long Gallery and Conservatory Steps
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - Aunt Agatha
+    - Countess of Dumbleton
+    objective: Cross the distance to the conservatory while Reginald tries every absurd delaying tactic.
+    comic_opportunity: Farce mechanics of physical blocking and frantic excuses on the threshold of disaster.
+    props:
+    - Brass Door Handle
+    - Conservatory Key
+    - Magnifying Glass
+    opposition: Tradition vs high-society avant-garde snobbery
+    choice: Reginald commits to Cross the distance to the conservatory while Reginald tries every absurd delaying
+      tactic..
+    emotional_movement: Bafflement -> Feigned genius
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Authenticity vs Pretense under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 3's outcome.
+    setup_payoff: 'Seed/Payoff (sp_05): Countess declares decoy ''Post-Impressionist Art''; Seed/Payoff (sp_06):
+      Aunt Agatha''s ceremonial silver shears'
+    beats:
+    - mechanism: DRAMATIC_IRONY
+      type: narrative
+      objective: The inspection party marches along the sunlit corridor toward the glasshouse.
+      setup: Aunt Agatha leads the solemn procession down the flagstone hallway like an admiral leading a fleet
+        into combat.
+      escalation: The Countess pauses near the threshold, sniffing the air and declaring that the atmosphere carries
+        the unmistakable essence of boiled squash.
+      payoff: Agatha nods with grim satisfaction, reminding Reginald that deception in Hampshire always meets swift
+        justice.
+      callback: boiled squash
+      length: 240
+    - mechanism: MISUNDERSTANDING
+      type: dialogue
+      objective: Reginald attempts a desperate diversion on the conservatory steps.
+      setup: Reginald throws himself in front of the brass handle of the conservatory door.
+      escalation: Agatha demands he step aside immediately or face disinheritance on the spot.
+      payoff: Reginald gasps that entering without proper prayer would disrupt the vital spiritual fumigating.
+      participants:
+      - Lord Reginald Finch
+      - Aunt Agatha
+      - Countess of Dumbleton
+      callback: vital spiritual fumigating
+      length: 240
+  - title: The Triumph of Post-Impressionist Gardening
+    setting: The Glass Conservatory
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - Aunt Agatha
+    - Countess of Dumbleton
+    objective: Survive the unveiling of the ruined vegetable and emerge with social standing miraculously intact.
+    comic_opportunity: Pretentious high-society aestheticism misinterpreting an utter disaster as visionary art.
+    props:
+    - Shattered Cucumber Frame
+    - Burlap Sack
+    - Decoy Marrow
+    - Silver Shears
+    opposition: Tradition vs high-society avant-garde snobbery
+    choice: Leans into Countess's Post-Impressionist verdict to dodge disinheritance
+    emotional_movement: Bafflement -> Feigned genius
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Authenticity vs Pretense under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 3's outcome.
+    setup_payoff: 'Seed/Payoff (sp_05): Countess declares decoy ''Post-Impressionist Art''; Seed/Payoff (sp_06):
+      Aunt Agatha''s ceremonial silver shears'
+    beats:
+    - mechanism: STATUS_REVERSAL
+      type: narrative
+      objective: The burlap sack is lifted to reveal the substitution.
+      setup: The party surrounds the shattered cucumber frame where sunlight glints off piles of fractured glass.
+      escalation: With a flourish of her silver shears, Aunt Agatha whips away the garden burlap sack.
+      payoff: Beneath the sacking sits the hastily concocted decoy—a bizarrely shaped, painted marrow that resembles
+        an avant-garde modern sculpture.
+      callback: shattered cucumber frame
+      length: 260
+    - mechanism: VERBAL_WIT
+      type: dialogue
+      objective: Deliver the comedic resolution to the vegetable catastrophe.
+      setup: A dead silence falls over the conservatory as the Countess peers through her lorgnette.
+      escalation: Reginald closes his eyes, bracing for total ruin and immediate expulsion from the family.
+      payoff: The Countess proclaims it the most daring triumph of Post-Impressionist gardening the county has ever
+        witnessed.
+      participants:
+      - Countess of Dumbleton
+      - Aunt Agatha
+      - Lord Reginald Finch
+      - Barnaby
+      length: 260
+- number: 4
+  title: The Inquisitive Vicar
+  premise: The parish vicar seeks a theological lecture on the sacred marrow, threatening the deception.
+  scenes:
+  - title: The Parish Delegation
+    setting: The Morning Room
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - The Reverend Dimbleby
+    objective: Stave off the Vicar's request for a theological lecture on the marrow.
+    comic_opportunity: Dimbleby's piety colliding with Reginald's frantic artistic pretenses.
+    props:
+    - Parish Bulletin
+    - Porcelain Teacup
+    opposition: Parish orthodoxy vs bizarre aesthetic theories
+    choice: Reginald commits to Stave off the Vicar's request for a theological lecture on the marrow..
+    emotional_movement: Reluctance -> Oratorical intoxication
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Faith vs Speculation under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 4's outcome.
+    setup_payoff: 'Seed/Payoff (sp_05): Vicar demands an urgent parish newsletter essay on modern gardening'
+    beats:
+    - mechanism: VERBAL_WIT
+      type: narrative
+      objective: Vicar Dimbleby arrives clutching the parish bulletin.
+      setup: The Reverend Dimbleby flutters into the morning room like a startled crow.
+      escalation: He waves the parish bulletin, proclaiming Countess Dumbleton's report of a spiritual vegetable
+        must be shared with the diocese.
+      payoff: Reginald chokes on his tea, stammering that his art is strictly ecumenical.
+      callback: boiled squash
+      length: 220
+    - mechanism: MISUNDERSTANDING
+      type: dialogue
+      objective: Vicar quizzes Reginald on the moral symbolism of the crooked gourd.
+      setup: Dimbleby adjusts his spectacles and leans forward earnestly.
+      escalation: The Vicar asks if the asymmetrical curves signify original sin.
+      payoff: Barnaby solemnly interjects that the vegetable's posture represents penitence.
+      participants:
+      - The Reverend Dimbleby
+      - Lord Reginald Finch
+      - Barnaby
+      length: 240
+  - title: The Avant-Garde Defense
+    setting: The Library
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - Aunt Agatha
+    - The Reverend Dimbleby
+    objective: Prevent Aunt Agatha from discovering the Vicar's inquiry.
+    comic_opportunity: Reginald improvising French aesthetic philosophy to baffle Agatha.
+    props:
+    - Leather-bound Encyclopedia
+    - Silver Shears
+    opposition: Parish orthodoxy vs bizarre aesthetic theories
+    choice: Reginald commits to Prevent Aunt Agatha from discovering the Vicar's inquiry..
+    emotional_movement: Reluctance -> Oratorical intoxication
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Faith vs Speculation under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 4's outcome.
+    setup_payoff: 'Seed/Payoff (sp_05): Vicar demands an urgent parish newsletter essay on modern gardening'
+    beats:
+    - mechanism: STATUS_REVERSAL
+      type: narrative
+      objective: Aunt Agatha enters demanding to know why theology is being discussed in the library.
+      setup: Aunt Agatha marches in with the rustle of stiff silk and the aura of an approaching thunderstorm.
+      escalation: She demands to know if Reginald has been preaching heresy to the clergy.
+      payoff: Reginald launches into a breathless defense of modernism to stun her into silence.
+      callback: silver shears
+      length: 220
+    - mechanism: DEADPAN_REACTION
+      type: dialogue
+      objective: Reginald and Barnaby convince Agatha that the Vicar is offering a county blessing.
+      setup: Agatha's eyes narrow suspiciously upon the Vicar's open notebook.
+      escalation: She asks why Finch Hall's vegetable requires liturgical intervention.
+      payoff: Barnaby observes that even humble squash benefits from church patronage.
+      participants:
+      - Aunt Agatha
+      - Lord Reginald Finch
+      - Barnaby
+      length: 240
+  - title: The Vicar's Blessing
+    setting: The Front Hallway
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - The Reverend Dimbleby
+    objective: Usher the Vicar out before he visits the conservatory.
+    comic_opportunity: Reginald's relief as the Vicar pledges front-page diocese coverage.
+    props:
+    - Umbrella
+    - Carriage Gloves
+    opposition: Parish orthodoxy vs bizarre aesthetic theories
+    choice: Agrees to explain artistic theory to the Vicar
+    emotional_movement: Reluctance -> Oratorical intoxication
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Faith vs Speculation under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 4's outcome.
+    setup_payoff: 'Seed/Payoff (sp_05): Vicar demands an urgent parish newsletter essay on modern gardening'
+    beats:
+    - mechanism: ESCALATION
+      type: narrative
+      objective: Reginald rushes Dimbleby to the carriage.
+      setup: Dimbleby pauses on the threshold, promising to write a 3,000-word treatise on the Finch Marrow.
+      escalation: A sudden draft from the conservatory carries a pungent whiff of ripening vegetable pulp.
+      payoff: Reginald quickly insists the smell is the aroma of monastic contemplation.
+      callback: vital spiritual fumigating
+      length: 220
+    - mechanism: VERBAL_WIT
+      type: dialogue
+      objective: Vicar bids a profound farewell to Reginald as the visionary dandy.
+      setup: Dimbleby shakes Reginald's hand vigorously at the front door.
+      escalation: The Vicar proclaims Hampshire is on the precipice of a spiritual awakening.
+      payoff: Barnaby offers the Vicar his umbrella, murmuring that rain is the only certainty.
+      participants:
+      - The Reverend Dimbleby
+      - Lord Reginald Finch
+      - Barnaby
+      length: 230
+- number: 5
+  title: The Rival's Espionage
+  premise: Sir Archibald's head gardener attempts espionage to steal Finch Hall's secret formula.
+  scenes:
+  - title: Shadows in the Shrubbery
+    setting: The Outer Terrace and Shrubbery
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    objective: Investigate rustling sounds near the conservatory.
+    comic_opportunity: Reginald's terrified reconnaissance armed only with a croquet mallet.
+    props:
+    - Croquet Mallet
+    - Sundial
+    - Flashlight
+    opposition: Rival envy vs household solidarity
+    choice: Reginald commits to Investigate rustling sounds near the conservatory..
+    emotional_movement: Vigilance -> Tense confrontation
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Espionage vs Loyalty under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 5's outcome.
+    setup_payoff: 'Seed/Payoff (sp_04): Falsely explained as a secret Parisian organic fertilizer to Sir Archibald''s
+      spy; Seed/Payoff (sp_07): Rival gardener''s stolen notebook'
+    beats:
+    - mechanism: PHYSICAL_COMPLICATION
+      type: narrative
+      objective: Reginald stalks an intruder through the rhododendrons.
+      setup: Reginald creeps across the dewy turf gripping a brass-tipped croquet mallet.
+      escalation: He spots a pair of muddy corduroy trousers protruding from the hedge.
+      payoff: He pounces forward only to strike an iron sundial with a resounding gong.
+      callback: shattered cucumber frame
+      length: 220
+    - mechanism: DEADPAN_REACTION
+      type: dialogue
+      objective: Barnaby critiques Reginald's military strategy.
+      setup: Barnaby appears silently beside the sundial carrying a brass flashlight.
+      escalation: Reginald insists the enemy has superior reconnaissance.
+      payoff: Barnaby remarks that croquet mallets rarely frighten experienced horticulturists.
+      participants:
+      - Lord Reginald Finch
+      - Barnaby
+      length: 240
+  - title: Cornered in the Potting Shed
+    setting: The Old Potting Shed
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - Grimsby
+    objective: Interrogate Grimsby and protect the decoy's secret.
+    comic_opportunity: Grimsby's sullen accusations countered by Reginald's outrageous bluffs.
+    props:
+    - Garden Trowel
+    - Fertilizer Sack
+    - Terracotta Pots
+    opposition: Rival envy vs household solidarity
+    choice: Reginald commits to Interrogate Grimsby and protect the decoy's secret..
+    emotional_movement: Vigilance -> Tense confrontation
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Espionage vs Loyalty under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 5's outcome.
+    setup_payoff: 'Seed/Payoff (sp_04): Falsely explained as a secret Parisian organic fertilizer to Sir Archibald''s
+      spy; Seed/Payoff (sp_07): Rival gardener''s stolen notebook'
+    beats:
+    - mechanism: STATUS_REVERSAL
+      type: narrative
+      objective: Reginald corners Grimsby among the terracotta pots.
+      setup: Grimsby sneers from behind a pyramid of fertilizer sacks.
+      escalation: Grimsby claims Sir Archibald sent him to expose the 'paint and varnish fraud.'
+      payoff: Reginald declares the smell is rare Peruvian guano imported at vast expense.
+      callback: boiled squash
+      length: 220
+    - mechanism: VERBAL_WIT
+      type: dialogue
+      objective: Grimsby and Reginald exchange threats over county rules.
+      setup: Grimsby shakes a trowel at Reginald's silk waistcoat.
+      escalation: Grimsby warns that calipers will reveal the true hollow interior.
+      payoff: Barnaby notes that trespassing carries twelve months hard labor in Winchester gaol.
+      participants:
+      - Grimsby
+      - Lord Reginald Finch
+      - Barnaby
+      length: 240
+  - title: The Spy's Notebook
+    setting: The Potting Shed Threshold
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    objective: Examine the dropped evidence after Grimsby flees.
+    comic_opportunity: Finding Grimsby's absurd notes on rival horticultural tactics.
+    props:
+    - Gardener Notebook
+    - Tongs
+    - Lime Bucket
+    opposition: Rival envy vs household solidarity
+    choice: Physically guards the conservatory against rival gardener's espionage
+    emotional_movement: Vigilance -> Tense confrontation
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Espionage vs Loyalty under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 5's outcome.
+    setup_payoff: 'Seed/Payoff (sp_04): Falsely explained as a secret Parisian organic fertilizer to Sir Archibald''s
+      spy; Seed/Payoff (sp_07): Rival gardener''s stolen notebook'
+    beats:
+    - mechanism: ESCALATION
+      type: narrative
+      objective: Grimsby scrambles over the garden wall, dropping his notebook.
+      setup: With a muffled curse, Grimsby vaults the brick wall into the apple orchard.
+      escalation: His battered leather notebook lands squarely in a pail of lime wash.
+      payoff: Barnaby fishes it out with tongs, declaring the espionage campaign successfully repelled.
+      callback: shattered cucumber frame
+      length: 220
+    - mechanism: DEADPAN_REACTION
+      type: dialogue
+      objective: Reginald and Barnaby decipher Grimsby's espionage sketches.
+      setup: Reginald flips through damp pages covered in pencil sketches of marrow circumferences.
+      escalation: He discovers Sir Archibald has drawn a schematic diagram of Finch Hall's glasshouse.
+      payoff: Barnaby observes that the drawing flatters the estate's masonry.
+      participants:
+      - Lord Reginald Finch
+      - Barnaby
+      length: 240
+- number: 6
+  title: The Midnight Relocation
+  premise: The summer heat forces Reginald and Barnaby into a midnight operation to exhume and bury the decomposing
+    original.
+  scenes:
+  - title: The Midnight Necessity
+    setting: The Conservatory Corridor
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    objective: Prepare for the midnight exhumation of the decomposing original marrow.
+    comic_opportunity: Reginald dressed in smoking jacket and garden wellingtons.
+    props:
+    - Garden Spade
+    - Scented Handkerchief
+    - Burlap Sack
+    opposition: The physical law of putrefaction vs aristocratic honor
+    choice: Reginald commits to Prepare for the midnight exhumation of the decomposing original marrow..
+    emotional_movement: Stealthy confidence -> Clumsy disaster
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Buried Sins vs Exposure under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 6's outcome.
+    setup_payoff: 'Seed/Payoff (sp_02): Must be exhumed and relocated at midnight due to summer heat; Seed/Payoff
+      (sp_08): Reginald loses stained shoe in muddy flowerbed'
+    beats:
+    - mechanism: PHYSICAL_COMPLICATION
+      type: narrative
+      objective: Summer heat accelerates decomposition, forcing immediate midnight disposal.
+      setup: The grandfather clock strikes midnight as Hampshire swelters in an August heatwave.
+      escalation: The odor rising from beneath the burlap sack has become an active biological hazard.
+      payoff: Barnaby provides Reginald with garden spade and eau-de-cologne soaked handkerchief.
+      callback: burlap sack
+      length: 220
+    - mechanism: DEADPAN_REACTION
+      type: dialogue
+      objective: Reginald and Barnaby coordinate stealth rules.
+      setup: Reginald tests the weight of the garden spade in whispered agitation.
+      escalation: He fears Aunt Agatha's terrier might sound the midnight alarm.
+      payoff: Barnaby assures him that the terrier has already retired on cold cutlets.
+      participants:
+      - Lord Reginald Finch
+      - Barnaby
+      length: 230
+  - title: Stealth Across the Moonlit Lawn
+    setting: The South Lawn
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    objective: Transport the liquefying original marrow to the compost heap.
+    comic_opportunity: Two figures carrying a soggy burlap sack like a gangland corpse.
+    props:
+    - Ash Poles
+    - Birdbath
+    - Burlap Parcel
+    opposition: The physical law of putrefaction vs aristocratic honor
+    choice: Reginald commits to Transport the liquefying original marrow to the compost heap..
+    emotional_movement: Stealthy confidence -> Clumsy disaster
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Buried Sins vs Exposure under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 6's outcome.
+    setup_payoff: 'Seed/Payoff (sp_02): Must be exhumed and relocated at midnight due to summer heat; Seed/Payoff
+      (sp_08): Reginald loses stained shoe in muddy flowerbed'
+    beats:
+    - mechanism: DRAMATIC_IRONY
+      type: narrative
+      objective: Reginald and Barnaby navigate moonlight and creaky lawn furniture.
+      setup: They hoist the sagging 40-pound parcel between two sturdy ash poles.
+      escalation: A sudden light flickers in Aunt Agatha's second-floor bedchamber window.
+      payoff: Both men freeze in rigid stillness, disguised as neoclassical lawn statues.
+      callback: stained shoe
+      length: 220
+    - mechanism: VERBAL_WIT
+      type: dialogue
+      objective: Whispered banter while pretending to be statues.
+      setup: Reginald balances on one leg, his stained shoe suspended over a birdbath.
+      escalation: He asks Barnaby which mythological figure he currently resembles.
+      payoff: Barnaby suggests Mercury in flight, or perhaps a heron with indigestion.
+      participants:
+      - Lord Reginald Finch
+      - Barnaby
+      length: 240
+  - title: The Rhododendron Internment
+    setting: The Far Shrubbery and Compost Pit
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    objective: Inter the remains and return before dawn.
+    comic_opportunity: Reginald's funeral oration for the ruined vegetable.
+    props:
+    - Spade
+    - Peat Sacks
+    - Lost Slipper
+    opposition: The physical law of putrefaction vs aristocratic honor
+    choice: Executes midnight operation to relocate liquefying original marrow
+    emotional_movement: Stealthy confidence -> Clumsy disaster
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Buried Sins vs Exposure under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 6's outcome.
+    setup_payoff: 'Seed/Payoff (sp_02): Must be exhumed and relocated at midnight due to summer heat; Seed/Payoff
+      (sp_08): Reginald loses stained shoe in muddy flowerbed'
+    beats:
+    - mechanism: ESCALATION
+      type: narrative
+      objective: The parcel is buried deep beneath three feet of peat moss.
+      setup: Spadefuls of rich Hampshire loam fly into the darkness.
+      escalation: Reginald loses his silk evening slipper in the sticky clay.
+      payoff: They stamp down the turf just as the morning roosters begin to crow.
+      callback: silver shears
+      length: 220
+    - mechanism: STATUS_REVERSAL
+      type: dialogue
+      objective: Reginald and Barnaby deliver the final comedic epitaph.
+      setup: Reginald leans exhausted on his spade, covered in dewy moss.
+      escalation: He wonders if the ghost of the marrow will haunt the dining room.
+      payoff: Barnaby murmurs that vegetable spirits are known for their quiet forbearance.
+      participants:
+      - Lord Reginald Finch
+      - Barnaby
+      length: 230
+- number: 7
+  title: The Eve of the Midsummer Gala
+  premise: Fleet Street press arrives to photograph the Post-Impressionist marrow, followed by Sir Archibald's inquest
+    threat.
+  scenes:
+  - title: Fleet Street in Hampshire
+    setting: The Gravel Driveway
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - Countess of Dumbleton
+    objective: Manage the arrival of the county press and society photographers.
+    comic_opportunity: Reginald basking in sudden avant-garde celebrity.
+    props:
+    - Tripod Camera
+    - Flash Powder
+    - Silver Sandwich Tray
+    opposition: National spotlight vs terror of imminent discovery
+    choice: Reginald commits to Manage the arrival of the county press and society photographers..
+    emotional_movement: Exhilaration -> Giddy entrapment
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Fame vs Fraud under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 7's outcome.
+    setup_payoff: 'Seed/Payoff (sp_08): Nearly discovered by the Daily Mail photographer'
+    beats:
+    - mechanism: VERBAL_WIT
+      type: narrative
+      objective: Motor cars deposit reporters eager to view the Post-Impressionist Marrow.
+      setup: Shiny Daimlers and Austins crunch up the gravel driveway under yellow canvas bunting.
+      escalation: A photographer from the *Daily Mail* sets up a wooden tripod and magnesium flash powder.
+      payoff: The Countess commands the press to behold England's green revolution.
+      callback: Countess of Dumbleton
+      length: 220
+    - mechanism: DEADPAN_REACTION
+      type: dialogue
+      objective: Countess instructs reporters on how to write about Finch Hall.
+      setup: The Countess adjusts her fur stole and addresses the notebooks.
+      escalation: She warns that conventional vegetable criticism is utterly forbidden.
+      payoff: Barnaby distributes cucumber sandwiches with robotic precision.
+      participants:
+      - Countess of Dumbleton
+      - Lord Reginald Finch
+      - Barnaby
+      length: 240
+  - title: The Photographic Ordeal
+    setting: The Conservatory Steps
+    characters:
+    - Lord Reginald Finch
+    - Aunt Agatha
+    - Countess of Dumbleton
+    objective: Pose with the painted decoy without exposing its artificial texture.
+    comic_opportunity: Reginald concealing his mud-stained ankle while striking artistic poses.
+    props:
+    - Camera Flash
+    - Lace Fan
+    - Potted Palm
+    opposition: National spotlight vs terror of imminent discovery
+    choice: Reginald commits to Pose with the painted decoy without exposing its artificial texture..
+    emotional_movement: Exhilaration -> Giddy entrapment
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Fame vs Fraud under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 7's outcome.
+    setup_payoff: 'Seed/Payoff (sp_08): Nearly discovered by the Daily Mail photographer'
+    beats:
+    - mechanism: PHYSICAL_COMPLICATION
+      type: narrative
+      objective: The magnesium flash explodes, nearly blinding the assembled aristocrats.
+      setup: Reginald poses beside the decoy marrow with an expression of tortured genius.
+      escalation: The magnesium flash erupts with a deafening bang and a cloud of white smoke.
+      payoff: Aunt Agatha coughs violently, demanding that the smoke be driven from her conservatory.
+      callback: stained shoe
+      length: 220
+    - mechanism: MISUNDERSTANDING
+      type: dialogue
+      objective: Agatha suspects the flash was a trick to conceal flaws.
+      setup: Agatha fans away white smoke with her ceremonial fan.
+      escalation: She demands to know why Reginald is standing on one foot behind the potted palm.
+      payoff: Reginald claims it is the posture recommended by Parisian sculptor Rodin.
+      participants:
+      - Aunt Agatha
+      - Lord Reginald Finch
+      - Countess of Dumbleton
+      length: 240
+  - title: The Herald of the Inquest
+    setting: The Grand Vestibule
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - Sir Archibald Sterling
+    objective: Confront Sir Archibald Sterling's announcement of a formal inquest.
+    comic_opportunity: Scientific pedantry meeting aristocratic defiance.
+    props:
+    - Brass Calipers
+    - Society Scroll
+    - Top Hat
+    opposition: National spotlight vs terror of imminent discovery
+    choice: Welcomes national press with flamboyant avant-garde jargon
+    emotional_movement: Exhilaration -> Giddy entrapment
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Fame vs Fraud under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 7's outcome.
+    setup_payoff: 'Seed/Payoff (sp_08): Nearly discovered by the Daily Mail photographer'
+    beats:
+    - mechanism: STATUS_REVERSAL
+      type: narrative
+      objective: Sir Archibald Sterling arrives with brass calipers and formal scroll.
+      setup: Sir Archibald Sterling marches into the vestibule like a general delivering an ultimatum.
+      escalation: He displays the Royal Horticultural Society's silver seals of examination.
+      payoff: He declares that tomorrow at noon, every millimeter of the Finch specimen will undergo scientific
+        audit.
+      callback: silver shears
+      length: 220
+    - mechanism: VERBAL_WIT
+      type: dialogue
+      objective: Reginald and Archibald trade barbs over science versus art.
+      setup: Sterling taps his caliper against his palm with mathematical precision.
+      escalation: Sterling insists that chlorophyll cannot abide cubist geometry.
+      payoff: Barnaby presents Sterling's hat, remarking that science should never miss the evening train.
+      participants:
+      - Sir Archibald Sterling
+      - Lord Reginald Finch
+      - Barnaby
+      length: 240
+- number: 8
+  title: The Royal Horticultural Inquest
+  premise: Sir Archibald Sterling convenes the scientific inquest with calipers and acid probes.
+  scenes:
+  - title: The Convening of the Calipers
+    setting: The Conservatory
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - Aunt Agatha
+    - Sir Archibald Sterling
+    objective: Survive the preliminary scientific inspection.
+    comic_opportunity: Sterling's measuring instruments versus Reginald's dramatic obstruction.
+    props:
+    - Brass Calipers
+    - Velvet Instrument Case
+    - Inspection Glass
+    opposition: Rigid empirical scrutiny vs unassailable aesthetic mystique
+    choice: Reginald commits to Survive the preliminary scientific inspection..
+    emotional_movement: Dread -> Defiant audacity
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Science vs Modernism under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 8's outcome.
+    setup_payoff: 'Seed/Payoff (sp_03): Used by Royal Judge to inspect the vegetable''s painted rind; Seed/Payoff
+      (sp_07): Presented as false evidence of rival sabotage during the inquest'
+    beats:
+    - mechanism: PHYSICAL_COMPLICATION
+      type: narrative
+      objective: Sterling applies brass calipers to the decoy's painted surface.
+      setup: Sir Archibald lays velvet-lined cases of nickel calipers across the garden bench.
+      escalation: He brings the cold metal jaws against the decoy's lopsided flank.
+      payoff: Reginald gasps dramatically, crying that contact with cold steel disrupts the vegetable's aura.
+      callback: decoy marrow
+      length: 220
+    - mechanism: DEADPAN_REACTION
+      type: dialogue
+      objective: Aunt Agatha and Sterling debate vegetable ethics.
+      setup: Aunt Agatha peers through her inspection glass at Sterling's work.
+      escalation: Sterling declares the rind exhibits unnatural structural density.
+      payoff: Barnaby remarks that Finch Hall produce has always possessed extraordinary fortitude.
+      participants:
+      - Sir Archibald Sterling
+      - Aunt Agatha
+      - Barnaby
+      length: 240
+  - title: The Threat of the Acid Test
+    setting: The Conservatory Bench
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - Sir Archibald Sterling
+    - Countess of Dumbleton
+    objective: Prevent Sterling from injecting chemical probe into the vegetable.
+    comic_opportunity: Countess physically shielding the gourd with her parasol.
+    props:
+    - Copper Syringe
+    - Silk Parasol
+    - Reagent Bottle
+    opposition: Rigid empirical scrutiny vs unassailable aesthetic mystique
+    choice: Reginald commits to Prevent Sterling from injecting chemical probe into the vegetable..
+    emotional_movement: Dread -> Defiant audacity
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Science vs Modernism under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 8's outcome.
+    setup_payoff: 'Seed/Payoff (sp_03): Used by Royal Judge to inspect the vegetable''s painted rind; Seed/Payoff
+      (sp_07): Presented as false evidence of rival sabotage during the inquest'
+    beats:
+    - mechanism: STATUS_REVERSAL
+      type: narrative
+      objective: Sterling draws a long copper syringe for internal sap sampling.
+      setup: Sterling fills a syringe with testing reagent to extract internal marrow tissue.
+      escalation: The Countess sweeps forward, slamming her silk parasol down between needle and rind.
+      payoff: She threatens to strike Sterling off every guest list from Belgravia to Biarritz.
+      callback: Countess of Dumbleton
+      length: 220
+    - mechanism: VERBAL_WIT
+      type: dialogue
+      objective: Countess and Sterling clash in high-society fury.
+      setup: The Countess's plumage quivers in magnificent outrage.
+      escalation: Sterling insists the Royal Charter requires empirical proof.
+      payoff: Reginald declares that piercing the skin would murder an artistic soul.
+      participants:
+      - Countess of Dumbleton
+      - Sir Archibald Sterling
+      - Lord Reginald Finch
+      length: 240
+  - title: The Notebook Counterstroke
+    setting: The Conservatory Threshold
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - Sir Archibald Sterling
+    objective: Turn the tables on Sterling using Grimsby's dropped spy notebook.
+    comic_opportunity: Accusing the judge's own head gardener of criminal sabotage.
+    props:
+    - Silver Salver
+    - Grimsby Notebook
+    opposition: Rigid empirical scrutiny vs unassailable aesthetic mystique
+    choice: Defends his creative method against hostile scientific judging probes
+    emotional_movement: Dread -> Defiant audacity
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Science vs Modernism under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 8's outcome.
+    setup_payoff: 'Seed/Payoff (sp_03): Used by Royal Judge to inspect the vegetable''s painted rind; Seed/Payoff
+      (sp_07): Presented as false evidence of rival sabotage during the inquest'
+    beats:
+    - mechanism: ESCALATION
+      type: narrative
+      objective: Barnaby presents Grimsby's muddy notebook to Sterling.
+      setup: Barnaby steps forward with a silver salver bearing the recovered evidence.
+      escalation: Sterling recognizes his own gardener's handwriting plotting to infiltrate Finch Hall.
+      payoff: Sterling turns pale as Reginald demands a formal apology for industrial sabotage.
+      callback: boiled squash
+      length: 220
+    - mechanism: DEADPAN_REACTION
+      type: dialogue
+      objective: Sterling backs down under threat of public scandal.
+      setup: Sterling clutches his forehead in sudden mortification.
+      escalation: He promises to suspend all chemical testing until the final gala judging.
+      payoff: Barnaby inquires if Sir Archibald would care for a sedative restorative.
+      participants:
+      - Sir Archibald Sterling
+      - Lord Reginald Finch
+      - Barnaby
+      length: 230
+- number: 9
+  title: The Liquefaction Crisis
+  premise: Under the scorching noon sun, the painted decoy begins to melt, forcing Reginald to make a consequential
+    choice.
+  scenes:
+  - title: Ninety-Five in the Glasshouse
+    setting: The Conservatory
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    objective: Contain the physical collapse of the painted decoy under noon sun.
+    comic_opportunity: Frantic culinary repairs using starch, varnish, and ice blocks.
+    props:
+    - Silver Toast Racks
+    - Ice Pail
+    - Butter Knives
+    opposition: Selfish survival vs noble loyalty to a servant
+    choice: Reginald commits to Contain the physical collapse of the painted decoy under noon sun..
+    emotional_movement: Temptation to flee -> Stepping into the breach
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Blame vs Protection under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 9's outcome.
+    setup_payoff: Sets up dramatic stakes for subsequent chapters.
+    beats:
+    - mechanism: PHYSICAL_COMPLICATION
+      type: narrative
+      objective: The sun causes the decoy's painted shell to soften and droop.
+      setup: The noon sun beats mercilessly through the glass roof, turning the conservatory into a furnace.
+      escalation: The decoy marrow develops a conspicuous, tragic sag along its left flank.
+      payoff: Reginald frantically props up the sagging belly with a pair of silver toast racks.
+      callback: decoy marrow
+      length: 220
+    - mechanism: DEADPAN_REACTION
+      type: dialogue
+      objective: Barnaby critiques Reginald's emergency engineering.
+      setup: Reginald adjusts the toast racks with manic urgency.
+      escalation: He claims toast racks provide the optimal structural cantilever.
+      payoff: Barnaby observes that butter knives might offer additional reinforcement.
+      participants:
+      - Lord Reginald Finch
+      - Barnaby
+      length: 230
+  - title: Reginald's Consequential Choice
+    setting: The Conservatory Ante-Room
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - Aunt Agatha
+    objective: Face Aunt Agatha's final confrontation; Reginald chooses honesty to protect Barnaby.
+    comic_opportunity: Reginald's noble self-sacrifice undermined by absurd circumstances.
+    props:
+    - Silver Shears
+    - Pocket Watch
+    opposition: Selfish survival vs noble loyalty to a servant
+    choice: Reginald commits to Face Aunt Agatha's final confrontation; Reginald chooses honesty to protect Barnaby..
+    emotional_movement: Temptation to flee -> Stepping into the breach
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Blame vs Protection under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 9's outcome.
+    setup_payoff: Sets up dramatic stakes for subsequent chapters.
+    beats:
+    - mechanism: STATUS_REVERSAL
+      type: narrative
+      objective: Aunt Agatha corners Barnaby, demanding to know the truth of the smell.
+      setup: Aunt Agatha looms over Barnaby with the majesty of a Roman emperor.
+      escalation: She accuses Barnaby of negligence and threatens his dismissal without references.
+      payoff: Reginald steps boldly forward, shouting that he alone is the culprit and architect of disaster.
+      callback: silver shears
+      length: 220
+    - mechanism: VERBAL_WIT
+      type: dialogue
+      objective: Reginald confesses his Charleston accident to Agatha.
+      setup: Reginald squares his shoulders with unprecedented aristocratic courage.
+      escalation: He admits the original marrow was squashed during a vigorous dance step.
+      payoff: Agatha stares at him in stunned silence before demanding a complete demonstration.
+      participants:
+      - Lord Reginald Finch
+      - Aunt Agatha
+      - Barnaby
+      length: 240
+  - title: The Pop Heard Round Hampshire
+    setting: The Conservatory Central Plinth
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - Aunt Agatha
+    - Countess of Dumbleton
+    - Sir Archibald Sterling
+    objective: The decoy deflates right as the Countess and judges enter for the grand unveiling.
+    comic_opportunity: Total physical catastrophe turning into aesthetic drama.
+    props:
+    - Toast Racks
+    - Plinth
+    - Gala Committee Badges
+    opposition: Selfish survival vs noble loyalty to a servant
+    choice: Steps forward to take full blame when Aunt Agatha corners Barnaby
+    emotional_movement: Temptation to flee -> Stepping into the breach
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Blame vs Protection under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 9's outcome.
+    setup_payoff: Sets up dramatic stakes for subsequent chapters.
+    beats:
+    - mechanism: ESCALATION
+      type: narrative
+      objective: The toast racks slip and the decoy collapses with a squelch.
+      setup: The double doors open as the entire Gala committee streams into the room.
+      escalation: With a sudden hiss of escaping steam, the decoy deflates into a flat, colorful pancake.
+      payoff: A gasp of horror ripples through the room, followed by absolute, breathless silence.
+      callback: shattered cucumber frame
+      length: 220
+    - mechanism: DEADPAN_REACTION
+      type: dialogue
+      objective: Characters react to the flat vegetable.
+      setup: The judges freeze in horror around the flattened specimen.
+      escalation: Sir Archibald Sterling raises his finger to disqualify Finch Hall for eternity.
+      payoff: Barnaby solemnly steps forward and announces the performance is now complete.
+      participants:
+      - Sir Archibald Sterling
+      - Countess of Dumbleton
+      - Barnaby
+      length: 240
+- number: 10
+  title: The Masterpiece Triumph
+  premise: The deflated decoy is proclaimed a triumph of Dadaist modern art, securing Finch Hall's victory.
+  scenes:
+  - title: The Countess's Epiphany
+    setting: The Conservatory
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - Aunt Agatha
+    - Countess of Dumbleton
+    - Sir Archibald Sterling
+    objective: Countess reframes the deflated vegetable as supreme modern art.
+    comic_opportunity: Snobbery triumphing over physical failure.
+    props:
+    - Lorgnette
+    - Linen Handkerchief
+    opposition: High farce transformed into permanent triumph
+    choice: Reginald commits to Countess reframes the deflated vegetable as supreme modern art..
+    emotional_movement: Anxious anticipation -> Unbounded vindication
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Accident vs Masterpiece under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 10's outcome.
+    setup_payoff: 'Seed/Payoff (sp_01): Celebrated as the inaugural canvas of British Vegetable Modernism; Seed/Payoff
+      (sp_06): Used by the Countess to snip the ceremonial ribbon on the winning display'
+    beats:
+    - mechanism: STATUS_REVERSAL
+      type: narrative
+      objective: Countess Dumbleton is struck by divine aesthetic inspiration.
+      setup: The Countess raises her lorgnette to the deflated, colorful puddle of squash.
+      escalation: Instead of disgust, tears of aesthetic ecstasy well in her eyes.
+      payoff: She proclaims the deliberate collapse the greatest critique of bourgeois horticulture in Europe.
+      callback: Countess of Dumbleton
+      length: 220
+    - mechanism: VERBAL_WIT
+      type: dialogue
+      objective: The Countess browbeats Sir Archibald into surrender.
+      setup: The Countess towers over Sir Archibald Sterling.
+      escalation: She dares him to admit his calipers lack the soul to measure genius.
+      payoff: Sterling blinks rapidly, nervously conceding that the emotional impact is undeniable.
+      participants:
+      - Countess of Dumbleton
+      - Sir Archibald Sterling
+      - Aunt Agatha
+      length: 240
+  - title: The Snip of the Silver Shears
+    setting: The Grand Terrace Plinth
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - Aunt Agatha
+    - Countess of Dumbleton
+    objective: Aunt Agatha performs the ceremonial victory ribbon-cutting.
+    comic_opportunity: Agatha embracing modern art to claim the county trophy.
+    props:
+    - Silver Shears
+    - Blue Silk Ribbon
+    - Brass Band Bugle
+    opposition: High farce transformed into permanent triumph
+    choice: Reginald commits to Aunt Agatha performs the ceremonial victory ribbon-cutting..
+    emotional_movement: Anxious anticipation -> Unbounded vindication
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Accident vs Masterpiece under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 10's outcome.
+    setup_payoff: 'Seed/Payoff (sp_01): Celebrated as the inaugural canvas of British Vegetable Modernism; Seed/Payoff
+      (sp_06): Used by the Countess to snip the ceremonial ribbon on the winning display'
+    beats:
+    - mechanism: ESCALATION
+      type: narrative
+      objective: Aunt Agatha cuts the victory ribbon with her silver shears.
+      setup: The brass band on the lawn strikes up 'Rule Britannia' as the crowd cheers.
+      escalation: Aunt Agatha mounts the dais, raising her polished silver shears to the August sun.
+      payoff: She snips the blue ribbon, officially christening Finch Hall as the birthplace of Modernist Gardening.
+      callback: silver shears
+      length: 220
+    - mechanism: STATUS_REVERSAL
+      type: dialogue
+      objective: Agatha forgives Reginald and claims credit for his genius.
+      setup: Agatha turns to Reginald with majestic pride.
+      escalation: She announces to the county that she nurtured his artistic rebellion from infancy.
+      payoff: Reginald bows deeply, murmuring that inspiration struck with his very first Charleston.
+      participants:
+      - Aunt Agatha
+      - Lord Reginald Finch
+      - Barnaby
+      length: 240
+  - title: The Grand Gold Cup
+    setting: The Grand Terrace
+    characters:
+    - Lord Reginald Finch
+    - Barnaby
+    - Countess of Dumbleton
+    objective: Final toast and resolution of the novel arc.
+    comic_opportunity: Barnaby serving champagne as Reginald drinks from the championship trophy.
+    props:
+    - Grand Gold Cup
+    - Champagne Flute
+    - Heritage Plaque
+    opposition: High farce transformed into permanent triumph
+    choice: Accepts the Grand Gold Cup as founder of British Horticultural Modernism
+    emotional_movement: Anxious anticipation -> Unbounded vindication
+    information_asymmetry: Reginald and Barnaby conceal the destroyed marrow from guests and judges.
+    thematic_function: Examines Accident vs Masterpiece under comedic pressure.
+    consequence: The web of deception deepens, binding characters irrevocably to Chapter 10's outcome.
+    setup_payoff: 'Seed/Payoff (sp_01): Celebrated as the inaugural canvas of British Vegetable Modernism; Seed/Payoff
+      (sp_06): Used by the Countess to snip the ceremonial ribbon on the winning display'
+    beats:
+    - mechanism: VERBAL_WIT
+      type: narrative
+      objective: Reginald drinks champagne from the Hampshire Grand Gold Cup.
+      setup: The enormous gilded trophy gleams in Reginald's hands as photographers ignite flash powder.
+      escalation: The green Charleston stain on the parlour rug is officially marked with a brass heritage plaque.
+      payoff: Reginald realizes that by failing completely, he has achieved immortal social victory.
+      callback: boiled squash
+      length: 220
+    - mechanism: DEADPAN_REACTION
+      type: dialogue
+      objective: The final exchange between master and butler.
+      setup: Reginald gazes over the cheering lawn with a serene smile.
+      escalation: He asks Barnaby what vegetable they should revolutionize for next year's competition.
+      payoff: Barnaby softly suggests that carrots require far less dancing.
+      participants:
+      - Lord Reginald Finch
+      - Barnaby
+      length: 230

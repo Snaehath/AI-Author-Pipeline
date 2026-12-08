@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-author"
+version = "0.10.0"
+description = "Plan, write and revise comic novels with local language models"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0",
+    "python-docx>=1.1.0",
+    "fpdf2>=2.7.8",
+]
+
+[project.optional-dependencies]
+# Fine-tuning, the transformers/adapter writer backend and evaluation.
+train = [
+    "torch>=2.0.0",
+    "transformers>=4.46.0",
+    "peft>=0.13.0",
+    "trl>=0.12.0",
+    "bitsandbytes>=0.42.0",
+    "accelerate>=0.27.0",
+    "datasets>=2.16.0",
+    "huggingface-hub>=0.20.0",
+    "pyarrow>=14.0.0",
+]
+# Local GGUF writer backend.
+gguf = ["llama-cpp-python>=0.2.80"]
+# Corpus analysis and legacy research tooling.
+research = ["nltk>=3.8.1", "rouge-score>=0.1.2"]
+dev = ["pytest>=8.0", "pyflakes>=3.0"]
+
+[project.scripts]
+ai-author = "AI_Author.cli:main"
+
+[tool.setuptools]
+# The repository root is the `AI_Author` package, so the import name stays the same
+# whatever the checkout folder is called.
+package-dir = { "AI_Author" = "." }
+packages = [
+    "AI_Author",
+    "AI_Author.compiler",
+    "AI_Author.dataset_generator",
+    "AI_Author.pipeline",
+    "AI_Author.pipeline.analyzer",
+    "AI_Author.pipeline.authoring",
+    "AI_Author.pipeline.editor",
+    "AI_Author.pipeline.evaluator",
+    "AI_Author.pipeline.experiments",
+    "AI_Author.pipeline.inference",
+    "AI_Author.pipeline.ingestion",
+    "AI_Author.pipeline.parser",
+    "AI_Author.pipeline.trainer",
+    "AI_Author.story_engine",
+    "AI_Author.story_engine.context",
+    "AI_Author.story_engine.contracts",
+    "AI_Author.story_engine.epistemic",
+    "AI_Author.story_engine.events",
+    "AI_Author.story_engine.state",
+    "AI_Author.utils",
+]
+
+[tool.setuptools.package-data]
+AI_Author = ["config/*.json", "config/*.yaml", "stories/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

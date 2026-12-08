@@ -656,7 +656,7 @@ def build_chapter_9_blueprint() -> ChapterBlueprint:
         scene_number=3,
         title="The Pop Heard Round Hampshire",
         setting="The Conservatory Central Plinth",
-        characters_present=["Lord Reginald Finch", "Barnaby", "Aunt Agatha", "Countess of Dumbleton"],
+        characters_present=["Lord Reginald Finch", "Barnaby", "Aunt Agatha", "Countess of Dumbleton", "Sir Archibald Sterling"],
         scene_objective="The decoy deflates right as the Countess and judges enter for the grand unveiling.",
         comedic_opportunity="Total physical catastrophe turning into aesthetic drama.",
         beats=[
