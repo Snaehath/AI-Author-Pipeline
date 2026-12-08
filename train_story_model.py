@@ -10,12 +10,6 @@ Full instructions: docs/STORY_MODEL_TRAINING.md
 import sys
 from pathlib import Path
 
-try:
-    # On some Windows installs pyarrow must load before transformers, or imports fail with WinError 6714.
-    import pyarrow  # noqa: F401
-except (OSError, ImportError):
-    sys.modules["pyarrow"] = None
-
 ROOT = Path(__file__).resolve().parent
 for _p in (ROOT, ROOT.parent):  # parent makes `import AI_Author` resolvable
     if str(_p) not in sys.path:

@@ -1,5 +1,5 @@
 """
-Unit tests for Scene Composer (Unit 3).
+Unit tests for the Scene Composer.
 """
 
 from unittest.mock import MagicMock

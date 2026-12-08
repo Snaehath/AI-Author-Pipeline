@@ -1,5 +1,5 @@
 """
-Targeted Revision Engine for Comic Beats and Scenes (AI Author Studio Phase 5).
+Targeted Revision Engine for Comic Beats and Scenes.
 
 Applies line-level craft revisions based on Two-Layer Comedy Auditor feedback:
 Draft 0 -> Audit -> Revision -> Draft 1 -> Final
@@ -7,16 +7,7 @@ Draft 0 -> Audit -> Revision -> Draft 1 -> Final
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
 from typing import Optional, Any
-
-# Path resolution
-WORKSPACE_ROOT = Path(__file__).resolve().parent.parent.parent
-if str(WORKSPACE_ROOT) not in sys.path:
-    sys.path.insert(0, str(WORKSPACE_ROOT))
-if str(WORKSPACE_ROOT.parent) not in sys.path:
-    sys.path.insert(0, str(WORKSPACE_ROOT.parent))
 
 from AI_Author.pipeline.authoring.comic_blueprint import ComedicBeat
 from AI_Author.pipeline.authoring.authoring_state import AuthoringState, StoryBible

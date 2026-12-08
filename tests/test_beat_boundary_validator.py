@@ -1,5 +1,5 @@
 """
-Unit tests for BeatBoundaryValidator (AI Author Studio Phase 8B).
+Unit tests for BeatBoundaryValidator.
 """
 
 from AI_Author.pipeline.authoring.beat_boundary_validator import (

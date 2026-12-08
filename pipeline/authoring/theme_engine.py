@@ -1,5 +1,5 @@
 """
-Thematic Architecture & Emotional State Engine (AI Author Studio Phase 8).
+Thematic Architecture & Emotional State Engine.
 
 Implements:
 1. Thematic Dilemma & Moral Polarities (Thesis vs Antithesis vs Synthesis).
@@ -10,7 +10,7 @@ Implements:
 from __future__ import annotations
 
 from dataclasses import dataclass, field, asdict
-from typing import Dict, List, Any
+from typing import Dict, Any
 
 
 @dataclass
@@ -93,71 +93,3 @@ class ReaderStakesMatrix:
         return cls(**data)
 
 
-@dataclass
-class EmotionalMovement:
-    """Measures the emotional vector from start of scene to ending climax."""
-    scene_id: str
-    starting_state: str
-    ending_state: str
-    trigger: str
-    intensity_delta: float = 0.0
-
-    def has_significant_movement(self) -> bool:
-        """Determines if the scene achieved dynamic emotional movement."""
-        return self.intensity_delta >= 1.5 or (self.starting_state.lower() != self.ending_state.lower())
-
-    def to_dict(self) -> Dict[str, Any]:
-        return asdict(self)
-
-
-class EmotionalArcTracker:
-    """Audits the trajectory of emotional movement across the chapter and novel."""
-
-    def __init__(self):
-        self.transitions: List[EmotionalMovement] = []
-
-    def record_scene_transition(
-        self,
-        scene_id: str,
-        starting_state: str,
-        ending_state: str,
-        trigger: str,
-        intensity_delta: float = 0.0,
-    ) -> EmotionalMovement:
-        movement = EmotionalMovement(
-            scene_id=scene_id,
-            starting_state=starting_state,
-            ending_state=ending_state,
-            trigger=trigger,
-            intensity_delta=intensity_delta,
-        )
-        self.transitions.append(movement)
-        return movement
-
-    def record_movement(
-        self,
-        chapter_num: int,
-        scene_num: int,
-        movement: str,
-        dominant_emotion: str = "",
-        intensity_delta: float = 2.0,
-    ) -> EmotionalMovement:
-        """Helper to record emotional movement from chapter/scene blueprint string."""
-        parts = movement.split("->")
-        start = parts[0].strip() if len(parts) > 0 else "Initial"
-        end = parts[1].strip() if len(parts) > 1 else (dominant_emotion or "Final")
-        return self.record_scene_transition(
-            scene_id=f"Ch{chapter_num:02d}_Sc{scene_num:02d}",
-            starting_state=start,
-            ending_state=end,
-            trigger=movement,
-            intensity_delta=intensity_delta,
-        )
-
-    def get_emotional_progression_summary(self) -> str:
-        if not self.transitions:
-            return "No emotional transitions recorded."
-        parts = []
-        for t in self.transitions:
-            parts.append(f"{t.scene_id}: [{t.starting_state} -> {t.ending_state}] via '{t.trigger}'")
-        return " | ".join(parts)

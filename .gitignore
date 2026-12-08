@@ -61,21 +61,13 @@ venv.bak/
 DS_Store
 Thumbs.db
 
-# Large Data, Model Weights & Generated Artifacts
-# (All automatically fetched/generated on-demand by setup_project.py)
+# Downloaded and generated data (fetched/built by setup_project.py and dataset_generator)
 books/
 datasets/
 models/
 outputs/
+reports/
 *.log
-
-# Experiment generated runs & checkpoints
-experiments/**/baseline/
-!experiments/baseline/
-experiments/**/stateful/
-experiments/**/bon/
-experiments/**/checkpoints/
-
 
 # Manuscripts written by `ai-author write`
 runs/

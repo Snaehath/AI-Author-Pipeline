@@ -1,5 +1,5 @@
 """
-Unit tests for Chapter Orchestrator (Unit 4 & Unit 5).
+Unit tests for the Chapter Orchestrator.
 """
 
 from unittest.mock import MagicMock

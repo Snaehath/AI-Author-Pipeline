@@ -1,5 +1,5 @@
 """
-Unit tests for Phase 5 authoring contracts and state machine.
+Unit tests for the authoring contracts and state machine.
 """
 
 import pytest

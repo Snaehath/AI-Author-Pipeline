@@ -1,5 +1,5 @@
 """
-Comic Beat Generator for Unit 1 (Micro-Beat) and Unit 2 (Dialogue Exchange).
+Comic Beat Generator: narrative paragraphs and dialogue exchanges, with grounding and clean-ending guards.
 
 Compiles tight, targeted prompt contexts for the 1.5B model to generate
 single comic narrative beats and snappy contrasting dialogue exchanges.
@@ -8,16 +8,8 @@ single comic narrative beats and snappy contrasting dialogue exchanges.
 from __future__ import annotations
 
 import re
-import sys
 from pathlib import Path
 from typing import Optional, Any, Dict
-
-# Path resolution
-WORKSPACE_ROOT = Path(__file__).resolve().parent.parent.parent
-if str(WORKSPACE_ROOT) not in sys.path:
-    sys.path.insert(0, str(WORKSPACE_ROOT))
-if str(WORKSPACE_ROOT.parent) not in sys.path:
-    sys.path.insert(0, str(WORKSPACE_ROOT.parent))
 
 from AI_Author.pipeline.authoring.comic_blueprint import ComedicBeat
 from AI_Author.pipeline.authoring.authoring_state import AuthoringState, StoryBible
@@ -30,6 +22,8 @@ from AI_Author.pipeline.inference.model_loader import load_inference_model_and_t
 from AI_Author.utils.logger import setup_logger
 
 logger = setup_logger("AI_Author.Authoring.BeatGenerator")
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 # Small writer models sometimes leak drafting notes ("(Revised Version)", "Here is the scene:") or
 # fall back to screenplay format ("Reginald (sweating): Line."). clean_model_prose repairs both.
@@ -80,7 +74,7 @@ class BeatGenerator:
         adapter_path: Optional[str] = "models/comedy_contrastive_adapter/checkpoint-epoch-2",
         writer_backend: Optional[Any] = None,
     ):
-        self.workspace_root = WORKSPACE_ROOT
+        self.workspace_root = PROJECT_ROOT
         self.writer_backend = writer_backend
         self.validator = BeatBoundaryValidator()
         self.grounding = EntityGroundingGate()
@@ -177,7 +171,7 @@ class BeatGenerator:
         bible: StoryBible,
         extra_directive: str = "",
     ) -> str:
-        """Unit 1: Generates a single comic narrative paragraph executing the designated mechanism."""
+        """Generates a single comic narrative paragraph executing the designated mechanism."""
         context_slice = state.get_relevant_context_slice(beat, story_bible=bible)
 
         system_prompt = (
@@ -225,7 +219,7 @@ class BeatGenerator:
         bible: StoryBible,
         extra_directive: str = "",
     ) -> str:
-        """Unit 2: Generates a 8-16 turn comic dialogue exchange with stark voice contrast."""
+        """Generates a 8-16 turn comic dialogue exchange with stark voice contrast."""
         context_slice = state.get_relevant_context_slice(beat, story_bible=bible)
 
         system_prompt = (

@@ -5,12 +5,6 @@ Configures 4-bit NF4 quantization via bitsandbytes, loads model weights,
 and attaches PEFT LoRA adapters optimized for low VRAM.
 """
 
-import sys
-try:
-    import pyarrow  # noqa: F401  (probe: a broken pyarrow DLL must not crash transformers)
-except OSError:
-    sys.modules["pyarrow"] = None
-
 from pathlib import Path
 from typing import Dict, Any, Tuple, Optional
 from AI_Author.utils.logger import setup_logger

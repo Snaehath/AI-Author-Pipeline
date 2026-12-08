@@ -1,5 +1,5 @@
 """
-Beat Boundary Validator for Generation Integrity (AI Author Studio Phase 8B).
+Beat Boundary Validator for Generation Integrity.
 
 Performs structural and contextual validation on generated narrative and dialogue beats:
 - Checks quotation closure and dialogue state

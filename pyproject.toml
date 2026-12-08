@@ -29,8 +29,6 @@ train = [
 ]
 # Local GGUF writer backend.
 gguf = ["llama-cpp-python>=0.2.80"]
-# Corpus analysis and legacy research tooling.
-research = ["nltk>=3.8.1", "rouge-score>=0.1.2"]
 dev = ["pytest>=8.0", "pyflakes>=3.0"]
 
 [project.scripts]
@@ -42,29 +40,16 @@ ai-author = "AI_Author.cli:main"
 package-dir = { "AI_Author" = "." }
 packages = [
     "AI_Author",
-    "AI_Author.compiler",
     "AI_Author.dataset_generator",
     "AI_Author.pipeline",
-    "AI_Author.pipeline.analyzer",
     "AI_Author.pipeline.authoring",
-    "AI_Author.pipeline.editor",
-    "AI_Author.pipeline.evaluator",
-    "AI_Author.pipeline.experiments",
     "AI_Author.pipeline.inference",
-    "AI_Author.pipeline.ingestion",
-    "AI_Author.pipeline.parser",
     "AI_Author.pipeline.trainer",
-    "AI_Author.story_engine",
-    "AI_Author.story_engine.context",
-    "AI_Author.story_engine.contracts",
-    "AI_Author.story_engine.epistemic",
-    "AI_Author.story_engine.events",
-    "AI_Author.story_engine.state",
     "AI_Author.utils",
 ]
 
 [tool.setuptools.package-data]
-AI_Author = ["config/*.json", "config/*.yaml", "stories/*.yaml"]
+AI_Author = ["config/*.json", "config/*.yaml", "stories/*.yaml", "docs/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

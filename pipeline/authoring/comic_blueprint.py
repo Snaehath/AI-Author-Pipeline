@@ -1,5 +1,5 @@
 """
-Comic Blueprint Schemas for Hierarchical Generation (AI Author Studio Phase 5).
+Comic Blueprint Schemas for Hierarchical Generation.
 
 Defines structured blueprints for:
 - CharacterSpec: Comic archetypes, speech cadences, vulnerabilities, status levels.
@@ -13,7 +13,19 @@ from __future__ import annotations
 from dataclasses import dataclass, field, asdict
 from typing import List, Dict, Any, Optional
 
-from AI_Author.pipeline.evaluator.comedy_craft_evaluator import CANONICAL_MECHANISMS
+# The ten comic mechanisms a beat can use (see docs/STORY_FILES.md).
+CANONICAL_MECHANISMS = [
+    "ESCALATION",
+    "MISUNDERSTANDING",
+    "VERBAL_WIT",
+    "DEADPAN_REACTION",
+    "PHYSICAL_COMPLICATION",
+    "STATUS_REVERSAL",
+    "SOCIAL_EMBARRASSMENT",
+    "DIALOGUE_SUBTEXT",
+    "DRAMATIC_IRONY",
+    "CALLBACK",
+]
 
 
 @dataclass
@@ -33,7 +45,7 @@ class CharacterSpec:
         suppressed_phrases: Optional[List[str]] = None,
         callback_phrases: Optional[List[str]] = None,
     ) -> str:
-        """Compact instruction for model prompting, supporting Phase 8B 3-state catchphrase gating."""
+        """Compact instruction for model prompting, supporting 3-state catchphrase gating."""
         active_phrases = [
             p for p in self.catchphrases
             if not (suppressed_phrases and p in suppressed_phrases) or (callback_phrases and p in callback_phrases)
@@ -106,7 +118,7 @@ class SceneBlueprint:
     beats: List[ComedicBeat] = field(default_factory=list)
     props: List[str] = field(default_factory=list)
     expected_payoff: str = ""
-    # Phase 8 Masterpiece Dramatic Functions
+    # Dramatic functions
     opposition: str = ""
     character_choice: str = ""
     emotional_movement: str = ""

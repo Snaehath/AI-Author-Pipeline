@@ -5,7 +5,6 @@ import pytest
 
 from AI_Author.pipeline.authoring.story_spec import (
     StorySpecError,
-    builtin_story,
     check_story,
     load_story,
     save_story,
@@ -85,14 +84,9 @@ def test_yaml_round_trip(tmp_path):
     assert spec_to_dict(load_story(path)) == spec_to_dict(spec)
 
 
-def test_builtin_story_round_trips_and_has_no_errors(tmp_path):
-    spec = builtin_story()
-    again = load_story(save_story(spec, tmp_path / "builtin.yaml"))
-    assert spec_to_dict(again) == spec_to_dict(spec)
-    assert len(again.chapters) == 10
-    assert check_story(again)[0] == []
-
-
-def test_shipped_example_is_valid():
+def test_shipped_example_is_valid_and_round_trips(tmp_path):
     spec = load_story(ROOT / "stories" / "hampshire_marrow.yaml")
+    assert len(spec.chapters) == 10
     assert check_story(spec)[0] == []
+    again = load_story(save_story(spec, tmp_path / "copy.yaml"))
+    assert spec_to_dict(again) == spec_to_dict(spec)

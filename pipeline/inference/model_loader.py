@@ -4,12 +4,6 @@ Model Loader Module for Inference.
 Loads local base model (Qwen 2.5 1.5B Instruct) and attaches fine-tuned LoRA adapter.
 """
 
-import sys
-try:
-    import pyarrow  # noqa: F401  (probe: a broken pyarrow DLL must not crash transformers)
-except (OSError, ModuleNotFoundError, ImportError):
-    sys.modules["pyarrow"] = None
-
 from pathlib import Path
 from typing import Tuple, Optional, Any
 from AI_Author.utils.logger import setup_logger

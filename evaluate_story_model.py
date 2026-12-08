@@ -21,11 +21,6 @@ from __future__ import annotations
 
 import sys
 
-try:
-    import pyarrow  # noqa: F401  (must load before transformers on some Windows installs)
-except (OSError, ImportError):
-    sys.modules["pyarrow"] = None
-
 import argparse
 import json
 import re

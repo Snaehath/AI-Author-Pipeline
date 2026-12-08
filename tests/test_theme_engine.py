@@ -1,5 +1,5 @@
 """
-Unit tests for Thematic Architecture & Emotional State Engine (AI Author Studio Phase 8).
+Unit tests for Thematic Architecture & Emotional State Engine.
 """
 
 from __future__ import annotations
@@ -8,7 +8,6 @@ from __future__ import annotations
 from AI_Author.pipeline.authoring.theme_engine import (
     ThematicPolarity,
     ThematicArchitecture,
-    EmotionalArcTracker,
     ReaderStakesMatrix,
 )
 
@@ -28,34 +27,6 @@ def test_thematic_architecture_initialization():
     assert "collective farce" in theme.central_question
     assert theme.polarity.thesis.startswith("Aristocratic decorum")
     assert theme.polarity.synthesis.startswith("Genuine authenticity")
-
-
-def test_emotional_movement_tracking():
-    tracker = EmotionalArcTracker()
-
-    # Track emotional change from scene start to scene climax
-    e1 = tracker.record_scene_transition(
-        scene_id="ch01_sc01",
-        starting_state="Frivolous aristocratic complacency",
-        ending_state="Sudden paralyzing dread",
-        trigger="The Charleston kick pulverizes the prize marrow",
-        intensity_delta=4.0,  # 1.0 (calm) -> 5.0 (acute panic)
-    )
-
-    assert e1.scene_id == "ch01_sc01"
-    assert e1.has_significant_movement() is True
-    assert "Frivolous" in e1.starting_state
-    assert "dread" in e1.ending_state
-
-    # Track an ineffective scene with zero emotional movement
-    e2 = tracker.record_scene_transition(
-        scene_id="ch01_sc02_flat",
-        starting_state="Mild irritation",
-        ending_state="Mild irritation",
-        trigger="Polishing a teaspoon",
-        intensity_delta=0.0,
-    )
-    assert e2.has_significant_movement() is False
 
 
 def test_reader_stakes_matrix_generation():

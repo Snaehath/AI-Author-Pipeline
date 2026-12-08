@@ -1,5 +1,5 @@
 """
-Unit tests for Targeted Chapter Reviser (AI Author Studio Phase 8).
+Unit tests for Targeted Chapter Reviser.
 """
 
 from __future__ import annotations

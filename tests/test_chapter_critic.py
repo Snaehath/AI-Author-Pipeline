@@ -1,5 +1,5 @@
 """
-Unit tests for Chapter Critic & Originality Auditor (AI Author Studio Phase 8).
+Unit tests for Chapter Critic & Originality Auditor.
 """
 
 from __future__ import annotations

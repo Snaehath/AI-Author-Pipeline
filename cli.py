@@ -2,7 +2,7 @@
 ai-author: plan, write, export, train and evaluate comic novels.
 
     ai-author doctor                                   check Ollama, models, GPU, data
-    ai-author example                                  save the built-in example story as YAML
+    ai-author example -o my_copy.yaml                  copy the example story to edit
     ai-author plan "A vicar's prize pig is kidnapped..." --chapters 6
     ai-author check stories/my_story.yaml              validate a story file
     ai-author outline stories/my_story.yaml            print the chapter outline
@@ -27,6 +27,7 @@ import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 DEFAULT_CONFIG = PROJECT_ROOT / "config" / "author.yaml"
+EXAMPLE_STORY = PROJECT_ROOT / "stories" / "hampshire_marrow.yaml"
 
 FALLBACK_CONFIG: Dict[str, Any] = {
     "writer": {"backend": "ollama", "model": "", "host": "http://localhost:11434", "n_ctx": 4096},
@@ -139,11 +140,15 @@ def cmd_outline(cfg, args) -> None:
 
 
 def cmd_example(cfg, args) -> None:
-    from AI_Author.pipeline.authoring.story_spec import builtin_story, save_story
+    import shutil
 
-    out = args.out or project_path(cfg["paths"]["stories"]) / "hampshire_marrow.yaml"
-    save_story(builtin_story(), out)
-    print(f"Saved the example story to {out}")
+    out = Path(args.out or project_path(cfg["paths"]["stories"]) / "hampshire_marrow.yaml")
+    if out.resolve() == EXAMPLE_STORY.resolve():
+        print(f"The example story is at {out}")
+        return
+    out.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(EXAMPLE_STORY, out)
+    print(f"Copied the example story to {out}")
 
 
 def cmd_plan(cfg, args) -> None:
@@ -274,7 +279,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("doctor", help="check Ollama, models, GPU and data").set_defaults(func=cmd_doctor)
 
-    p = sub.add_parser("example", help="save the built-in example story as YAML")
+    p = sub.add_parser("example", help="copy the example story (stories/hampshire_marrow.yaml)")
     p.add_argument("-o", "--out", type=Path)
     p.set_defaults(func=cmd_example)
 
