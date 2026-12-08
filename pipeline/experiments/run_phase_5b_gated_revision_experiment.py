@@ -35,7 +35,6 @@ from AI_Author.pipeline.authoring.prose_auditor import ProseAuditor
 from AI_Author.pipeline.authoring.semantic_preservation_checker import SemanticPreservationChecker
 from AI_Author.pipeline.authoring.transformation_benchmark import (
     get_curated_14_paragraph_benchmark,
-    BenchmarkItem,
 )
 from AI_Author.pipeline.authoring.two_pass_transformer import TwoPassTransformer
 from AI_Author.pipeline.authoring.gated_prose_reviser import GatedProseReviser, GatedRevisionResult

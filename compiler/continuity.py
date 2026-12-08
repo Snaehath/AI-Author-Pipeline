@@ -5,16 +5,16 @@ Executes narrative invariant checks over CandidateDiffs against WorldState and E
 Produces structured StateTransitions and commits sound diffs to the EventLedger.
 """
 
-from dataclasses import dataclass, field
-from typing import List, Optional, Tuple, Dict, Any
+from dataclasses import dataclass
+from typing import List, Optional
 
 from story_engine.state.world import WorldState
 from story_engine.epistemic.character_knowledge import EpistemicTracker
 from story_engine.epistemic.world_truth import WorldTruthBase
 from story_engine.contracts.scene import SceneContract
 from story_engine.contracts.invariants import NarrativeInvariants
-from story_engine.events.event import StoryEvent, EventType
-from story_engine.events.diff import CandidateDiff, StateDelta
+from story_engine.events.event import EventType
+from story_engine.events.diff import CandidateDiff
 from story_engine.events.ledger import EventLedger
 from compiler.violations import CompilerViolation, Severity
 

@@ -13,7 +13,6 @@ Generates a structured pre-prose blueprint before any chapter text is written:
 
 from dataclasses import dataclass, field, asdict
 from typing import List, Dict, Any
-import json
 
 
 @dataclass

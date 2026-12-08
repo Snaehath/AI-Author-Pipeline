@@ -18,11 +18,9 @@ Measures:
 from __future__ import annotations
 
 import json
-import re
 import sys
 import time
 from pathlib import Path
-from typing import Dict, Any, List
 
 # Path resolution
 WORKSPACE_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -105,7 +103,7 @@ def run_phase_5a2():
         # 2. Condition B (Single-Pass "Make Elegant")
         t0_b = time.time()
         text_b = render_single_pass_condition_b(generator, item)
-        time_b = round(time.time() - t0_b, 2)
+        round(time.time() - t0_b, 2)
         audit_b = auditor.audit(text_b)
         rep_b = prose_auditor.audit_prose(text_b)
         pres_b = preservation_checker.audit_preservation(item.gold_facts, text_b)
@@ -121,7 +119,7 @@ def run_phase_5a2():
             context_after=item.context_after,
             is_hard_negative=not item.is_defective,
         )
-        time_cd = round(time.time() - t0_cd, 2)
+        round(time.time() - t0_cd, 2)
 
         audit_c = auditor.audit(res_c.realized_prose)
         rep_c = prose_auditor.audit_prose(res_c.realized_prose)

@@ -6,7 +6,7 @@ Loads local base model (Qwen 2.5 1.5B Instruct) and attaches fine-tuned LoRA ada
 
 import sys
 try:
-    import pyarrow
+    import pyarrow  # noqa: F401  (probe: a broken pyarrow DLL must not crash transformers)
 except (OSError, ModuleNotFoundError, ImportError):
     sys.modules["pyarrow"] = None
 
@@ -59,11 +59,12 @@ def load_inference_model_and_tokenizer(
 
     if lora_adapter_path:
         a_path = Path(lora_adapter_path).resolve()
-        if a_path.exists():
-            logger.info(f"Attaching fine-tuned LoRA adapter from: '{a_path}'")
-            model = PeftModel.from_pretrained(model, str(a_path))
-        else:
-            logger.warning(f"LoRA adapter path not found at: '{a_path}'. Using base model.")
+        if not a_path.exists():
+            raise FileNotFoundError(
+                f"LoRA adapter not found at '{a_path}'. Pass lora_adapter_path=None to run the base model explicitly."
+            )
+        logger.info(f"Attaching fine-tuned LoRA adapter from: '{a_path}'")
+        model = PeftModel.from_pretrained(model, str(a_path))
 
     model.eval()
     return model, tokenizer

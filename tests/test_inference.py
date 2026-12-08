@@ -4,7 +4,6 @@ Unit and Mock Tests for Module 10 (Inference Engine).
 Executes automated checks on model loading resolution and 10 core novel generation APIs.
 """
 
-import os
 import sys
 import unittest
 from unittest.mock import MagicMock

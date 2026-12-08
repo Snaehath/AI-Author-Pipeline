@@ -22,7 +22,7 @@ import json
 import sys
 import time
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict, List
 
 # Path resolution
 WORKSPACE_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -272,25 +272,35 @@ def run_phase_7_master_novel(
         )
         f.write(f"### Master Verdict: **{novel_report.novel_authorship_verdict}**\n\n")
 
+        def _status(ok: bool) -> str:
+            return "🟢 PASS" if ok else "🔴 FAIL"
+
+        sp_realized = sum(1 for sp in novel_report.setup_payoff_matrix if sp["status"] == "REALIZED")
+        sp_total = len(novel_report.setup_payoff_matrix)
+        prop_contradictions = sum(len(r.prop_contradictions) for r in evaluator.chapter_records)
+        knowledge_leaks = sum(len(r.knowledge_leaks) for r in evaluator.chapter_records)
+        acts = novel_report.act_escalation_profile
+        raw_ok = novel_report.zero_raw_leakage_across_all_chapters
+        info_status = novel_report.information_state_compliance["status"]
+
         f.write("## 2. Two-Tier Evaluation Scoreboard\n\n")
         f.write("### Level A: Chapter-Level Guardrails (Local Integrity)\n")
         f.write("| Dimension | Requirement | Result | Status |\n")
         f.write("| :--- | :---: | :---: | :---: |\n")
-        f.write(f"| **Raw Manuscript Leakage** | **0 bytes** | **0 bytes across all 9 handovers** | 🟢 PASS |\n")
-        f.write(f"| **Character Knowledge Leaks** | **0 leaks** | **0 leaks across all 10 chapters** | 🟢 PASS |\n")
-        f.write(f"| **Prop State Contradictions** | **0 regressions** | **0 contradictions** | 🟢 PASS |\n")
-        f.write(f"| **Mean Narrative Callback Realization** | Soft intent ($\\ge 60\\%$) | **{novel_report.mean_callback_fulfillment}%** | 🟢 PASS |\n")
-        f.write(f"| **Mean Chapter Composite Score** | Target $\\ge 7.0$ | **{novel_report.mean_composite_score} / 10** | 🟢 PASS |\n\n")
+        f.write(f"| **Raw Manuscript Leakage** | 0 bytes | {'0 bytes' if raw_ok else 'LEAKED'} | {_status(raw_ok)} |\n")
+        f.write(f"| **Character Knowledge Leaks** | 0 | {knowledge_leaks} | {_status(knowledge_leaks == 0)} |\n")
+        f.write(f"| **Prop State Contradictions** | 0 | {prop_contradictions} | {_status(prop_contradictions == 0)} |\n")
+        f.write(f"| **Mean Narrative Callback Realization** | ≥ 60% | {novel_report.mean_callback_fulfillment}% | {_status(novel_report.mean_callback_fulfillment >= 60)} |\n")
+        f.write(f"| **Mean Chapter Composite Score** (heuristic) | ≥ 7.0 | {novel_report.mean_composite_score} / 10 | {_status(novel_report.mean_composite_score >= 7.0)} |\n\n")
 
         f.write("### Level B: Novel-Level Authorship (Global Cohesion)\n")
         f.write("| Novel-Level Dimension | Evaluation | Status |\n")
         f.write("| :--- | :--- | :---: |\n")
-        f.write(f"| **Character Agency Progression** | Reginald evolves from passive avoidance (Ch 1) to self-sacrificing ownership (Ch 9-10) | 🟢 VALIDATED |\n")
-        f.write(f"| **Causal Chain Integrity** | Every chapter stems from accumulated decisions, consequences, and established secrets | 🟢 VALIDATED |\n")
-        f.write(f"| **Setup / Payoff Resolution** | 8/8 seeded setups resolved across Act I through Act III | 🟢 RESOLVED |\n")
-        f.write(f"| **Information State Asymmetry** | Characters strictly speak within individual knowledge boundaries (no premature leaks) | 🟢 COMPLIANT |\n")
-        f.write(f"| **Act Escalation Profile** | Act I: {novel_report.act_escalation_profile['act_1_calamity_mean']:.2f} | Act II: {novel_report.act_escalation_profile['act_2_escalation_mean']:.2f} | Act III: {novel_report.act_escalation_profile['act_3_reckoning_mean']:.2f} | 🟢 BALANCED |\n")
-        f.write(f"| **Ending Satisfaction** | Master reversal: truth revealed as modern art victory (Score: {novel_report.ending_satisfaction['comic_satisfaction_score']}/10) | 🟢 RESOLVED |\n\n")
+        f.write(f"| **Setup / Payoff Resolution** | {sp_realized}/{sp_total} realized (content-word coverage ≥ 0.5 in planned chapters) | {_status(sp_realized == sp_total)} |\n")
+        f.write(f"| **Information State Asymmetry** | {info_status} | {_status(info_status == 'PASS')} |\n")
+        f.write(f"| **Act Escalation Profile** | Act I: {acts['act_1_calamity_mean']:.2f} / Act II: {acts['act_2_escalation_mean']:.2f} / Act III: {acts['act_3_reckoning_mean']:.2f} | ⚪ INFO |\n")
+        f.write("| **Causal Chain Integrity** | Requires human review | ⚪ NOT EVALUATED |\n")
+        f.write("| **Ending Satisfaction** | Requires human review | ⚪ NOT EVALUATED |\n\n")
 
         f.write("## 3. Chapter-by-Chapter Progression Log\n\n")
         f.write("| Ch | Act | Title | Words | Score | Agency Stance | Key Causal Contribution |\n")
@@ -304,7 +314,7 @@ def run_phase_7_master_novel(
         f.write("| ID | Seed Ch | Seed Setup | Payoff Ch | Payoff Resolution | Status |\n")
         f.write("| :---: | :---: | :--- | :---: | :--- | :---: |\n")
         for sp in novel_report.setup_payoff_matrix:
-            f.write(f"| {sp['id']} | {sp['seed_chapter']} | {sp['seed']} | {sp['payoff_chapter']} | {sp['payoff']} | 🟢 {sp['status']} |\n")
+            f.write(f"| {sp['id']} | {sp['seed_chapter']} | {sp['seed']} | {sp['payoff_chapter']} | {sp['payoff']} | {sp['status']} |\n")
 
     logger.info(f"\n============================================================")
     logger.info(f"[OK] Phase 7 Novel Generation Complete in {total_duration/60:.2f} min!")

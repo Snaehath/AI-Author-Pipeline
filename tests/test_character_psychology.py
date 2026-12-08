@@ -4,7 +4,6 @@ Unit tests for Deep Character Psychology Engine (AI Author Studio Phase 8).
 
 from __future__ import annotations
 
-import pytest
 
 from AI_Author.pipeline.authoring.character_psychology import (
     DeepCharacterModel,

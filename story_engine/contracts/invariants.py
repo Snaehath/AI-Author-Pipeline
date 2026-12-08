@@ -5,7 +5,7 @@ Pure mathematical predicates verifying candidate events against WorldState, Epis
 and SceneContracts to guarantee logical, spatial, and narrative soundness.
 """
 
-from typing import List, Optional, Tuple
+from typing import List, Optional
 from story_engine.state.world import WorldState
 from story_engine.epistemic.character_knowledge import EpistemicTracker
 from story_engine.epistemic.world_truth import WorldTruthBase

@@ -17,9 +17,8 @@ Implements strictly structured multi-dimensional critique:
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass, field, asdict
-from typing import Dict, List, Any, Optional
+from typing import Dict, List, Any
 
 
 @dataclass
@@ -87,7 +86,7 @@ class ChapterCritic:
     def audit_chapter(self, chapter_num: int, chapter_text: str) -> ChapterCriticReport:
         """Audits the manuscript and returns structured diagnoses and scores."""
         diagnoses: List[CriticDiagnosis] = []
-        text_lower = chapter_text.lower()
+        chapter_text.lower()
         paragraphs = [p.strip() for p in chapter_text.split("\n\n") if p.strip()]
 
         # 1. Scan for Generic AI Prose & Purple Melodrama

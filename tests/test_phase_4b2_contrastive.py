@@ -6,9 +6,7 @@ schema validation, zero-leakage invariants, and cryptographic determinism.
 """
 
 import json
-from pathlib import Path
 
-import pytest
 
 from dataset_generator.build_contrastive_dataset import (
     DEFAULT_DEV_PATH,

@@ -7,7 +7,6 @@ Validates the three core diagnostic questions:
 3. Question C: Cross-Chapter Continuity Checker (Catches knowledge leaks & prop regressions)
 """
 
-import json
 import tempfile
 from pathlib import Path
 import pytest

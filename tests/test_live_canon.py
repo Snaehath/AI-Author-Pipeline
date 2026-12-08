@@ -4,7 +4,6 @@ Unit tests for Live Canon & Three-Way Controlled Emergence Gate (AI Author Studi
 
 from __future__ import annotations
 
-import pytest
 
 from AI_Author.pipeline.authoring.authoring_state import StoryBible
 from AI_Author.pipeline.authoring.live_canon import (

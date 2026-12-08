@@ -5,8 +5,8 @@ Maintains an append-only transaction history of all state changes across chapter
 allowing branching, rollback, and inspection of story history.
 """
 
-from dataclasses import dataclass, field
-from typing import List, Dict, Any, Optional
+from dataclasses import dataclass
+from typing import List, Dict, Any
 import json
 from story_engine.events.event import StoryEvent
 from story_engine.events.diff import StateDelta

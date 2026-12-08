@@ -7,7 +7,7 @@ Implements a 3-Pass Generation Pipeline:
 - Pass 3 (Revision): Polish and rewrite the chapter incorporating editor feedback.
 """
 
-from typing import Dict, Any, Optional
+from typing import Optional
 from AI_Author.pipeline.inference.generator import StoryGenerator
 from AI_Author.utils.logger import setup_logger
 

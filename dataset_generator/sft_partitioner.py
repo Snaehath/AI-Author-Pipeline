@@ -182,7 +182,7 @@ def partition(
     }
 
     for rec in sorted_records:
-        score = _sft_score(rec)
+        _sft_score(rec)
         tier = _tier(rec)
 
         # Tier files (quality view, no cap)

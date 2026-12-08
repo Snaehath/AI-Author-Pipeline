@@ -5,7 +5,6 @@ Extracts narrative foreshadowing cues, cliffhangers, and core themes
 with confidence scores and supporting text snippets.
 """
 
-import re
 from typing import List, Dict, Any, Optional
 from AI_Author.pipeline.analyzer.pov_detector import KnowledgeItem
 from AI_Author.utils.logger import setup_logger

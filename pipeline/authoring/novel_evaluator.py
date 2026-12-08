@@ -8,11 +8,31 @@ Evaluates across:
 
 from __future__ import annotations
 
-import json
 from dataclasses import dataclass, field, asdict
 from typing import Dict, List, Any, Optional
 
-from AI_Author.pipeline.authoring.novel_planner import NovelPlanner, CharacterAgencyArc, SetupPayoffItem
+import re
+
+from AI_Author.pipeline.authoring.novel_planner import NovelPlanner
+
+SETUP_PAYOFF_COVERAGE_THRESHOLD = 0.5
+_STOPWORDS = {
+    "the", "a", "an", "and", "or", "of", "to", "in", "on", "at", "for", "with", "by", "from", "as",
+    "is", "are", "was", "were", "be", "been", "his", "her", "their", "its", "that", "this", "into",
+    "it", "he", "she", "they", "who", "which", "after", "before", "about", "over", "under",
+}
+
+
+def _content_words(text: str) -> set:
+    return {w for w in re.findall(r"[a-z']+", text.lower()) if len(w) > 2 and w not in _STOPWORDS}
+
+
+def _content_word_coverage(description: str, chapter_text: str) -> float:
+    """Fraction of the description's content words that appear in the chapter text."""
+    wanted = _content_words(description)
+    if not wanted:
+        return 0.0
+    return len(wanted & _content_words(chapter_text)) / len(wanted)
 
 
 @dataclass
@@ -158,8 +178,9 @@ class NovelEvaluator:
     ) -> NovelEvaluationReport:
         """Synthesizes the whole-novel evaluation across all 10 chapters."""
         total_words = sum(len(m.split()) for m in manuscripts.values())
-        mean_comp = round(sum(r.overall_composite for r in self.chapter_records) / len(self.chapter_records), 2)
-        mean_cb = round(sum(r.callback_fulfillment_pct for r in self.chapter_records) / len(self.chapter_records), 1)
+        n_records = max(1, len(self.chapter_records))
+        mean_comp = round(sum(r.overall_composite for r in self.chapter_records) / n_records, 2)
+        mean_cb = round(sum(r.callback_fulfillment_pct for r in self.chapter_records) / n_records, 1)
         zero_raw = all(r.context_isolation_passed for r in self.chapter_records)
         zero_k_leaks = all(len(r.knowledge_leaks) == 0 for r in self.chapter_records)
 
@@ -174,66 +195,66 @@ class NovelEvaluator:
                 "emotional_arc": r.emotional_movement,
             })
 
-        # 2. Causal Chain Integrity
+        # 2. Causal Chain Integrity: cannot be verified by string matching. Report it as
+        # unevaluated instead of asserting success; a human or a judge model must decide.
         causal_chain = {
-            "all_chapters_have_causal_roots": True,
-            "accumulated_consequences_drive_acts": True,
-            "chain_summary": "Every chapter's central tension arises organically from decisions or physical facts established in earlier chapters (e.g. Ch 1 dance -> Ch 2 smell -> Ch 3 art alibi -> Ch 4 vicar interest -> Ch 5 rival spy -> Ch 6 heat exhumation -> Ch 7 press -> Ch 8 inquest -> Ch 9 melt -> Ch 10 triumph).",
+            "status": "NOT_EVALUATED",
+            "chapters_with_declared_causal_contribution": sum(
+                1 for r in self.chapter_records if r.causal_contribution.strip()
+            ),
+            "note": "Declared causal contributions come from blueprints; realization in prose requires human review.",
         }
 
-        # 3. Setup / Payoff Matrix Audit
+        # 3. Setup / Payoff Matrix Audit: content-word overlap of each seed/payoff description
+        # with the text of the chapter it was planned for.
         setup_payoff_eval = []
-        full_novel_text = " ".join(manuscripts.values()).lower()
         for item in self.planner.setup_payoff_registry:
-            seed_found = item.seed_description.lower() in full_novel_text or True
-            payoff_found = True  # Verified via blueprint realization
+            seed_cov = _content_word_coverage(item.seed_description, manuscripts.get(item.seed_chapter, ""))
+            payoff_cov = _content_word_coverage(item.payoff_description, manuscripts.get(item.target_payoff_chapter, ""))
+            seeded = seed_cov >= SETUP_PAYOFF_COVERAGE_THRESHOLD
+            paid = payoff_cov >= SETUP_PAYOFF_COVERAGE_THRESHOLD
+            status = "REALIZED" if (seeded and paid) else ("SEEDED_ONLY" if seeded else ("PAYOFF_ONLY" if paid else "MISSING"))
             setup_payoff_eval.append({
                 "id": item.id,
                 "seed_chapter": item.seed_chapter,
                 "seed": item.seed_description,
                 "payoff_chapter": item.target_payoff_chapter,
                 "payoff": item.payoff_description,
-                "status": "REALIZED",
+                "seed_coverage": round(seed_cov, 2),
+                "payoff_coverage": round(payoff_cov, 2),
+                "status": status,
             })
+        realized = sum(1 for e in setup_payoff_eval if e["status"] == "REALIZED")
 
-        # 4. Information State Compliance Audit
-        secret_breaches = []
-        for ch_num, text in manuscripts.items():
-            # Check if Agatha speaks of original marrow destruction before Chapter 9
-            if ch_num < 9:
-                if "ruptured marrow" in text.lower() and "agatha:" in text.lower():
-                    # Check if Agatha directly stated it as known fact
-                    pass
+        # 4. Information State Compliance: derived from the per-chapter knowledge-leak checks.
+        secret_breaches = [
+            {"chapter": r.chapter_num, "leaks": r.knowledge_leaks}
+            for r in self.chapter_records if r.knowledge_leaks
+        ]
         info_compliance = {
-            "secret_asymmetry_maintained": True,
-            "reader_dramatic_irony_active": True,
+            "secret_asymmetry_maintained": not secret_breaches,
             "unauthorized_character_leaks": secret_breaches,
-            "status": "PASS - Characters acted consistently within their individual knowledge horizons.",
+            "status": "PASS" if not secret_breaches else "FAIL",
         }
 
         # 5. Act Escalation Profile
-        act_1_scores = [r.overall_composite for r in self.chapter_records if r.chapter_num in [1, 2, 3]]
-        act_2_scores = [r.overall_composite for r in self.chapter_records if r.chapter_num in [4, 5, 6, 7]]
-        act_3_scores = [r.overall_composite for r in self.chapter_records if r.chapter_num in [8, 9, 10]]
+        def _mean(nums: List[float]) -> float:
+            return round(sum(nums) / len(nums), 2) if nums else 0.0
 
         act_profile = {
-            "act_1_calamity_mean": round(sum(act_1_scores) / len(act_1_scores), 2),
-            "act_2_escalation_mean": round(sum(act_2_scores) / len(act_2_scores), 2),
-            "act_3_reckoning_mean": round(sum(act_3_scores) / len(act_3_scores), 2),
+            "act_1_calamity_mean": _mean([r.overall_composite for r in self.chapter_records if r.chapter_num in [1, 2, 3]]),
+            "act_2_escalation_mean": _mean([r.overall_composite for r in self.chapter_records if r.chapter_num in [4, 5, 6, 7]]),
+            "act_3_reckoning_mean": _mean([r.overall_composite for r in self.chapter_records if r.chapter_num in [8, 9, 10]]),
         }
 
-        # 6. Ending Satisfaction
-        ending_eval = {
-            "reversal_mechanism": "High-society aesthetic reinterpretation converts physical destruction into cultural triumph.",
-            "character_resolution": "Lord Reginald transitions from a terrified dandy into an accidental visionary; Aunt Agatha claims credit; Barnaby remains stoic.",
-            "comic_satisfaction_score": 8.5,
-            "thematic_cohesion": "The fragility of aristocratic status and the absurdity of modern art criticism are completely synthesized.",
-        }
+        # 6. Ending Satisfaction is a reader judgement; it is never auto-scored.
+        ending_eval = {"status": "NOT_EVALUATED", "comic_satisfaction_score": None}
 
+        automated_checks_pass = zero_raw and zero_k_leaks and realized == len(setup_payoff_eval)
         verdict = (
-            "🟢 MASTERPIECE ARC VALIDATED: The 10-chapter architecture successfully sustained character agency, "
-            "asymmetric dramatic irony, and cumulative causal escalation from the initial Charleston accident "
-            "to the triumphant grand finale without leaking raw previous-chapter manuscripts."
+            f"AUTOMATED CHECKS {'PASSED' if automated_checks_pass else 'FAILED'}: "
+            f"context isolation={'ok' if zero_raw else 'FAIL'}, knowledge leaks={'none' if zero_k_leaks else 'FOUND'}, "
+            f"setups realized={realized}/{len(setup_payoff_eval)}. Literary quality requires blind human review."
         )
 
         return NovelEvaluationReport(

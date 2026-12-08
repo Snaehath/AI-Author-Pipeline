@@ -10,7 +10,7 @@ Contains 12 calibrated test passages across:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, asdict
 from typing import List, Dict, Any
 
 from AI_Author.pipeline.authoring.semantic_fact_model import StructuredFactModel

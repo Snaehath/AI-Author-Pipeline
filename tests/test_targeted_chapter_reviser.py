@@ -4,11 +4,10 @@ Unit tests for Targeted Chapter Reviser (AI Author Studio Phase 8).
 
 from __future__ import annotations
 
-import pytest
 from unittest.mock import MagicMock
 
 from AI_Author.pipeline.authoring.chapter_critic import CriticDiagnosis, ChapterCriticReport
-from AI_Author.pipeline.authoring.targeted_chapter_reviser import TargetedChapterReviser, ChapterRevisionResult
+from AI_Author.pipeline.authoring.targeted_chapter_reviser import TargetedChapterReviser
 from AI_Author.pipeline.authoring.plot_invariant_checker import PlotInvariantChecker
 
 

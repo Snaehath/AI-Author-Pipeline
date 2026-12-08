@@ -3,9 +3,8 @@ Unit tests for Two-Layer Comedy Auditor and Beat Reviser.
 """
 
 from unittest.mock import MagicMock
-import pytest
 
-from AI_Author.pipeline.authoring.comic_blueprint import ComedicBeat, CharacterSpec
+from AI_Author.pipeline.authoring.comic_blueprint import ComedicBeat
 from AI_Author.pipeline.authoring.authoring_state import AuthoringState, StoryBible
 from AI_Author.pipeline.authoring.comedy_auditor import ComedyAuditor, CompleteAuditResult
 from AI_Author.pipeline.authoring.beat_reviser import BeatReviser

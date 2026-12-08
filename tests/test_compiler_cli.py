@@ -1,5 +1,3 @@
-import pytest
-from compiler.continuity import ContinuityCompiler
 from compiler.extractor import StateExtractor
 from compiler.repair import RepairEngine
 from compiler.violations import Severity

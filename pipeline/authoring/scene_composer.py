@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 import sys
 import time
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Optional, Any, List, Dict
 
@@ -22,10 +22,10 @@ if str(WORKSPACE_ROOT) not in sys.path:
 if str(WORKSPACE_ROOT.parent) not in sys.path:
     sys.path.insert(0, str(WORKSPACE_ROOT.parent))
 
-from AI_Author.pipeline.authoring.comic_blueprint import SceneBlueprint, ComedicBeat
+from AI_Author.pipeline.authoring.comic_blueprint import SceneBlueprint
 from AI_Author.pipeline.authoring.authoring_state import AuthoringState, StoryBible
 from AI_Author.pipeline.authoring.beat_generator import BeatGenerator
-from AI_Author.pipeline.authoring.comedy_auditor import ComedyAuditor, CompleteAuditResult
+from AI_Author.pipeline.authoring.comedy_auditor import ComedyAuditor
 from AI_Author.pipeline.authoring.beat_reviser import BeatReviser
 from AI_Author.utils.logger import setup_logger
 
@@ -105,6 +105,8 @@ class SceneComposer:
                 jokes_used=jokes_found,
                 escalation_delta=1,
                 embarrassment_delta=1 if "EMBARRASSMENT" in beat.mechanism or "REVERSAL" in beat.mechanism else 0,
+                beat_prose=prose,
+                story_bible=bible,
             )
 
         # Assemble full scene prose

@@ -78,7 +78,7 @@ def main():
     pipeline = ComedyCraftPipeline(random_seed=args.seed)
 
     # If extracting a sample, we scan enough candidates to achieve a rich stratified sample
-    max_scan = args.sample_size * 20 if not args.full_build else None
+    args.sample_size * 20 if not args.full_build else None
     records, stats = pipeline.build_from_jsonl(
         input_path, max_records=args.sample_size, stratified=True
     )

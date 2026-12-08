@@ -2,7 +2,6 @@
 Reader Knowledge & Dramatic Irony Tracking.
 """
 
-from dataclasses import dataclass, field
 from typing import Set, Dict, Any, List
 
 
@@ -10,7 +9,7 @@ class ReaderKnowledge:
     """Tracks what the reader currently knows, enabling dramatic irony modeling."""
 
     def __init__(self):
-        self.known_facts: Set[str] = field(default_factory=set)
+        self.known_facts: Set[str] = set()
         self.revealed_secrets: List[str] = []
 
     def reveal_to_reader(self, fact_id: str):

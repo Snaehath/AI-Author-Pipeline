@@ -41,7 +41,7 @@ if str(WORKSPACE_ROOT.parent) not in sys.path:
     sys.path.insert(0, str(WORKSPACE_ROOT.parent))
 
 try:
-    import pyarrow
+    import pyarrow  # noqa: F401  (probe: a broken pyarrow DLL must not crash transformers)
 except (OSError, ModuleNotFoundError, ImportError):
     sys.modules["pyarrow"] = None
 
@@ -413,7 +413,7 @@ def compute_evaluation_metrics(
         jaccard_scores.append(jaccard)
 
         # 4. Combined coverage diagnostic (did model identify gold primary anywhere?)
-        gold_all = {gold_primary}.union(gold_secondary)
+        {gold_primary}.union(gold_secondary)
         pred_all = {pred_primary}.union(pred_secondary)
         if gold_primary in pred_all:
             combined_coverage_matches += 1

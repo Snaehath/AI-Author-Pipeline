@@ -28,10 +28,8 @@ Experimental Controls (Strictly matched to 4B-1 for controlled comparison):
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
-import os
 import random
 import sys
 from pathlib import Path
@@ -45,7 +43,7 @@ if str(WORKSPACE_ROOT.parent) not in sys.path:
 
 # Safeguard against WinError 6714 on Windows when pyarrow is probed
 try:
-    import pyarrow
+    import pyarrow  # noqa: F401  (probe: a broken pyarrow DLL must not crash transformers)
 except (OSError, ModuleNotFoundError, ImportError):
     sys.modules["pyarrow"] = None
 
@@ -67,8 +65,6 @@ from dataset_generator.sft_dataset_formatter import (
 )
 from pipeline.evaluator.comedy_craft_evaluator import (
     compute_file_sha256,
-    format_eval_prompt,
-    parse_prediction,
 )
 
 EXPECTED_TRAIN_SHA256 = "65f6ec332b10c375b60d8bd57427c770eac5fd91406b40de01777eb7b5353da3"

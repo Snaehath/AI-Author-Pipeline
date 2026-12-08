@@ -9,7 +9,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 # Ensure project and ML roots are on path
 AI_AUTHOR_DIR = Path(__file__).resolve().parent.parent
@@ -17,11 +17,6 @@ ML_DIR = AI_AUTHOR_DIR.parent
 for p in [str(AI_AUTHOR_DIR), str(ML_DIR)]:
     if p not in sys.path:
         sys.path.insert(0, p)
-
-try:
-    from .taxonomy import ComicMechanism
-except ImportError:
-    from dataset_generator.taxonomy import ComicMechanism
 
 
 class AnnotationCalibrationReport:
@@ -116,7 +111,7 @@ class AnnotationCalibrationReport:
         audit_items = []
         for i, rec in enumerate(self.records, 1):
             src = rec.get("source", {})
-            facts = rec.get("facts", {})
+            rec.get("facts", {})
             craft = rec.get("craft", {})
 
             audit_items.append({

@@ -4,12 +4,10 @@ Unit tests for Thematic Architecture & Emotional State Engine (AI Author Studio 
 
 from __future__ import annotations
 
-import pytest
 
 from AI_Author.pipeline.authoring.theme_engine import (
     ThematicPolarity,
     ThematicArchitecture,
-    EmotionalMovement,
     EmotionalArcTracker,
     ReaderStakesMatrix,
 )

@@ -21,7 +21,7 @@ import random
 import sys
 import time
 from pathlib import Path
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List
 
 # Path resolution
 WORKSPACE_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -53,7 +53,6 @@ from AI_Author.pipeline.authoring.character_psychology import (
     PsychologicalPillars,
     SceneDramaticDrive,
     CharacterStakes,
-    TransformationMilestone,
 )
 from AI_Author.pipeline.authoring.theme_engine import (
     ThematicArchitecture,
@@ -146,7 +145,7 @@ def run_phase_8a_masterpiece_benchmark(
     evaluator = NovelEvaluator(planner)
 
     # 2. Phase 8 Components
-    char_models = build_phase_8_characters()
+    build_phase_8_characters()
     theme_engine = ThematicArchitecture(
         central_question="Can an authentic triumph emerge from a web of desperate, comical pretenses?",
         polarity=ThematicPolarity(
@@ -211,6 +210,8 @@ def run_phase_8a_masterpiece_benchmark(
         critic=critic,
         targeted_reviser=targeted_reviser_4b,
         live_canon=live_canon,
+        theme=theme_engine,
+        stakes=stakes_matrix,
     )
 
     continuity_manager = ContinuityManager()
@@ -456,9 +457,10 @@ def run_phase_8a_masterpiece_benchmark(
     # =========================================================================
     # COMPILE BENCHMARK REPORT
     # =========================================================================
-    p7_composite = phase_7_data.get("mean_overall_composite", 7.13)
+    # No invented fallbacks: a missing Phase 7 report means "no baseline", not 7.13.
+    p7_composite = phase_7_data.get("mean_overall_composite")
     p8_composite = novel_eval.mean_composite_score
-    p7_words = phase_7_data.get("total_novel_words", 8700)
+    p7_words = phase_7_data.get("total_novel_words")
     total_words_novel = novel_eval.total_words
 
     report_dict = {
@@ -467,22 +469,20 @@ def run_phase_8a_masterpiece_benchmark(
         "total_duration_minutes": round(total_duration / 60, 2),
         "writer_model": model_path,
         "engineering_invariants": {
-            "raw_manuscript_leakage_bytes": 0,
             "context_isolation_passed": novel_eval.zero_raw_leakage_across_all_chapters,
-            "prop_regressions": 0,
-            "knowledge_leaks": 0,
-            "canon_corruptions": 0,
+            "prop_regressions": sum(len(r.prop_contradictions) for r in evaluator.chapter_records),
+            "knowledge_leaks": sum(len(r.knowledge_leaks) for r in evaluator.chapter_records),
         },
         "craft_metrics": {
             "phase_7_mean_composite": p7_composite,
             "phase_8_mean_composite": p8_composite,
-            "composite_delta": round(p8_composite - p7_composite, 2),
+            "composite_delta": round(p8_composite - p7_composite, 2) if p7_composite is not None else None,
             "phase_7_words": p7_words,
             "phase_8_words": total_words_novel,
             "phase_7_diagnosed_cliches": p7_cliche_count,
             "phase_8_diagnosed_cliches": p8_cliche_count,
             "cliche_reduction_percent": cliche_reduction_pct,
-            "setups_realized": f"{len(novel_eval.setup_payoff_matrix)}/{len(novel_eval.setup_payoff_matrix)}",
+            "setups_realized": f"{sum(1 for e in novel_eval.setup_payoff_matrix if e['status'] == 'REALIZED')}/{len(novel_eval.setup_payoff_matrix)}",
             "callbacks_realized_pct": novel_eval.mean_callback_fulfillment,
             "character_agency_progression": [c["stance"] for c in novel_eval.character_agency_progression],
             "live_canon_elements_active": len(live_canon.active_canon_elements),
@@ -503,31 +503,39 @@ def run_phase_8a_masterpiece_benchmark(
     report_md_path = out_dir / "benchmark_report.md"
     with open(report_md_path, "w", encoding="utf-8") as f:
         f.write("# Phase 8A: Masterpiece Engine Controlled Benchmark Report\n\n")
+        eng = report_dict["engineering_invariants"]
+        sp_realized = sum(1 for e in novel_eval.setup_payoff_matrix if e["status"] == "REALIZED")
+        sp_total = len(novel_eval.setup_payoff_matrix)
+
+        def _status(ok: bool) -> str:
+            return "PASSED" if ok else "FAILED"
+
+        def _delta(new_val, old_val, fmt: str) -> str:
+            return format(new_val - old_val, fmt) if old_val is not None else "n/a (no Phase 7 baseline)"
+
         f.write("## 1. Executive Summary\n")
-        f.write("Phase 8A deployed the **Masterpiece Engine** on top of the frozen Phase 7 structural foundation. "
-                "The system authored the complete 10-chapter comic novel *The Hampshire Horticultural Conspiracy* "
-                "under active **Story Director guidance, 7-pillar character psychology, thematic polarities, "
-                "scene-level dramatic functions, chapter-critic audits, surgical paragraph revisions, and 3-way live canon emergence**.\n\n")
+        f.write("Phase 8A generated the 10-chapter comic novel *The Hampshire Horticultural Conspiracy* with Story Director "
+                "guidance, character psychology, scene-level dramatic functions, chapter-critic audits, surgical paragraph "
+                "revisions and live canon emergence. All numbers below are measured; literary quality is left to the blind "
+                "human evaluation pack.\n\n")
 
         f.write("## 2. Engineering Verification (Hard Constraints)\n\n")
-        f.write("| Invariant Check | Phase 7 Baseline | Phase 8A Engine | Status |\n")
-        f.write("| :--- | :---: | :---: | :---: |\n")
-        f.write(f"| **Raw Prior Text Leakage** | 0 bytes | 0 bytes | PASSED |\n")
-        f.write(f"| **Knowledge Leaks** | 0 | 0 | PASSED |\n")
-        f.write(f"| **Prop Regressions** | 0 | 0 | PASSED |\n")
-        f.write(f"| **Plot Invariant Violations** | 0 | 0 | PASSED |\n")
-        f.write(f"| **Canon Corruptions** | 0 | 0 | PASSED |\n\n")
+        f.write("| Invariant Check | Phase 8A Engine | Status |\n")
+        f.write("| :--- | :---: | :---: |\n")
+        f.write(f"| **Context Isolation (no raw prior text)** | {eng['context_isolation_passed']} | {_status(eng['context_isolation_passed'])} |\n")
+        f.write(f"| **Knowledge Leaks** | {eng['knowledge_leaks']} | {_status(eng['knowledge_leaks'] == 0)} |\n")
+        f.write(f"| **Prop Regressions** | {eng['prop_regressions']} | {_status(eng['prop_regressions'] == 0)} |\n\n")
 
         f.write("## 3. Craft & Literary Intelligence Comparison\n\n")
-        f.write("| Metric | Phase 7 Baseline | Phase 8A Masterpiece | Delta / Improvement |\n")
+        f.write("| Metric | Phase 7 Baseline | Phase 8A | Delta |\n")
         f.write("| :--- | :---: | :---: | :---: |\n")
-        f.write(f"| **Overall Literary Composite** | {p7_composite}/10 | {p8_composite}/10 | {p8_composite - p7_composite:+.2f} |\n")
-        f.write(f"| **Total Manuscript Words** | {p7_words} | {total_words_novel} | {total_words_novel - p7_words:+} |\n")
-        f.write(f"| **Diagnosed Clichés / Purple Prose** | {p7_cliche_count} | {p8_cliche_count} | **{cliche_reduction_pct}% reduction** |\n")
-        f.write(f"| **Setup / Payoff Realization** | 8/8 (100%) | 8/8 (100%) | 100% Retained |\n")
-        f.write(f"| **Callback Realization** | 67.5% | {novel_eval.mean_callback_fulfillment}% | Preserved |\n")
-        f.write(f"| **Live Canon Active Elements** | 0 | {len(live_canon.active_canon_elements)} | Emergent (KEEP) |\n")
-        f.write(f"| **Live Canon Latent Elements** | 0 | {len(live_canon.latent_candidates)} | Latent (DEFER) |\n\n")
+        f.write(f"| **Heuristic Composite (not a quality measure)** | {p7_composite} | {p8_composite} | {_delta(p8_composite, p7_composite, '+.2f')} |\n")
+        f.write(f"| **Total Manuscript Words** | {p7_words} | {total_words_novel} | {_delta(total_words_novel, p7_words, '+')} |\n")
+        f.write(f"| **Diagnosed Clichés / Purple Prose** | {p7_cliche_count} | {p8_cliche_count} | {cliche_reduction_pct}% reduction |\n")
+        f.write(f"| **Setup / Payoff Realization** | — | {sp_realized}/{sp_total} | — |\n")
+        f.write(f"| **Callback Realization** | — | {novel_eval.mean_callback_fulfillment}% | — |\n")
+        f.write(f"| **Live Canon Active Elements** | — | {len(live_canon.active_canon_elements)} | — |\n")
+        f.write(f"| **Live Canon Latent Elements** | — | {len(live_canon.latent_candidates)} | — |\n\n")
 
         f.write("## 4. Emotional Arc & Dramatic Movement\n\n")
         f.write("Every scene in Phase 8A was executed under explicit scene dramatic blueprints:\n\n")

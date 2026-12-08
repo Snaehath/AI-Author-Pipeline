@@ -9,7 +9,7 @@ Coordinates three specialist perspectives to direct the 4B Writer:
 
 from __future__ import annotations
 
-from typing import Dict, List, Any, Optional
+from typing import Dict, Any, Optional
 
 from AI_Author.pipeline.authoring.character_psychology import DeepCharacterModel
 from AI_Author.pipeline.authoring.theme_engine import ThematicArchitecture, ReaderStakesMatrix

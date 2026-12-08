@@ -75,18 +75,9 @@ class DPOComedicSynthesizer:
             ),
         ]
 
-        # Generate expanded synthetic DPO variations (1,000 target examples)
-        expanded_pairs = []
-        for i in range(200):
-            for base in dpo_pairs:
-                expanded_pairs.append(DPOExample(
-                    prompt=base.prompt,
-                    chosen=base.chosen,
-                    rejected=base.rejected,
-                    category=base.category,
-                ))
-
-        return expanded_pairs
+        # These are hand-written seed pairs only. They used to be copied 200x into a
+        # "1,000 example" file, which teaches memorization rather than preference.
+        return dpo_pairs
 
     def save_dpo_dataset(self, output_path: str = "datasets/dpo_train.jsonl") -> Path:
         """Synthesizes and saves DPO dataset to jsonl."""

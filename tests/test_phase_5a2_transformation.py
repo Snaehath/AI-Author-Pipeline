@@ -3,7 +3,6 @@ Unit tests for Phase 5A-2 Controlled Prose Transformation modules.
 """
 
 from unittest.mock import MagicMock
-import pytest
 
 from AI_Author.pipeline.authoring.semantic_fact_model import StructuredFactModel
 from AI_Author.pipeline.authoring.semantic_preservation_checker import SemanticPreservationChecker

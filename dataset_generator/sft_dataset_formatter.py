@@ -24,7 +24,6 @@ from pathlib import Path
 from typing import Any
 
 from pipeline.evaluator.comedy_craft_evaluator import (
-    CANONICAL_MECHANISMS,
     format_eval_prompt,
 )
 

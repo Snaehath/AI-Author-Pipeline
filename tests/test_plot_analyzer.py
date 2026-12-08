@@ -5,8 +5,6 @@ Executes automated checks on 8-point story structure classifiers, milestone mapp
 and end-to-end plot_analysis.json generation.
 """
 
-import json
-import os
 import sys
 import tempfile
 import unittest

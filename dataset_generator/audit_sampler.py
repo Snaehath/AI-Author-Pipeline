@@ -22,7 +22,6 @@ from dataset_generator.taxonomy import (
     CraftPresence,
     CraftStratum,
     MechanismHorizon,
-    ReviewStatus,
     get_mechanism_horizon,
 )
 

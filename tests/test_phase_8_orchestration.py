@@ -5,9 +5,7 @@ Verifies that StoryDirector, ChapterCritic, TargetedChapterReviser,
 and LiveCanonManager operate seamlessly within ChapterOrchestrator.
 """
 
-import pytest
 from pathlib import Path
-from typing import Dict, Any
 
 from AI_Author.pipeline.authoring.comic_blueprint import (
     ChapterBlueprint,
@@ -20,7 +18,7 @@ from AI_Author.pipeline.authoring.chapter_orchestrator import ChapterOrchestrato
 from AI_Author.pipeline.authoring.story_director import StoryDirector
 from AI_Author.pipeline.authoring.chapter_critic import ChapterCritic
 from AI_Author.pipeline.authoring.targeted_chapter_reviser import TargetedChapterReviser
-from AI_Author.pipeline.authoring.live_canon import LiveCanonManager, CanonFact, CanonDecision
+from AI_Author.pipeline.authoring.live_canon import LiveCanonManager
 
 
 class MockComposer(SceneComposer):

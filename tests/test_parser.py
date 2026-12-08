@@ -6,7 +6,6 @@ scene parsers, and end-to-end chapter parsing execution.
 """
 
 import json
-import os
 import sys
 import tempfile
 import unittest
@@ -20,7 +19,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from AI_Author.pipeline.parser.dialogue_extractor import DialogueExtractor
 from AI_Author.pipeline.parser.paragraph_parser import ParagraphParser
 from AI_Author.pipeline.parser.scene_parser import SceneParser
-from AI_Author.pipeline.parser.chapter_parser import ChapterParser, ParsedChapter
+from AI_Author.pipeline.parser.chapter_parser import ChapterParser
 from AI_Author.pipeline.ingestion.pipeline import IngestionPipeline
 
 

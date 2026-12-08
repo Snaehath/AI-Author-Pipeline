@@ -28,13 +28,29 @@ class CharacterSpec:
     catchphrases: List[str] = field(default_factory=list)
     behavioral_contradiction: str = ""
 
-    def to_prompt_guidance(self) -> str:
-        """Compact instruction for model prompting."""
-        phrases = f" Catchphrases: {', '.join(self.catchphrases)}." if self.catchphrases else ""
+    def to_prompt_guidance(
+        self,
+        suppressed_phrases: Optional[List[str]] = None,
+        callback_phrases: Optional[List[str]] = None,
+    ) -> str:
+        """Compact instruction for model prompting, supporting Phase 8B 3-state catchphrase gating."""
+        active_phrases = [
+            p for p in self.catchphrases
+            if not (suppressed_phrases and p in suppressed_phrases) or (callback_phrases and p in callback_phrases)
+        ]
+        phrases_part = f" Catchphrases: {', '.join(active_phrases)}." if active_phrases else ""
+        
+        suppressed_part = ""
+        if suppressed_phrases:
+            suppressed_part = (
+                f" RECENT PHRASES — DO NOT REPEAT: {', '.join(suppressed_phrases)}. "
+                "(Maintain the character's vocal mannerisms without mechanically repeating these specific phrases)."
+            )
+
         return (
             f"• {self.name} ({self.archetype}, Status: {self.status_level}/10): {self.voice_cadence} "
             f"Max {self.max_words_per_turn} words/turn. Vulnerability: {self.core_vulnerability}. "
-            f"Contradiction: {self.behavioral_contradiction}.{phrases}"
+            f"Contradiction: {self.behavioral_contradiction}.{phrases_part}{suppressed_part}"
         )
 
     def to_dict(self) -> Dict[str, Any]:
@@ -124,6 +140,7 @@ class SceneBlueprint:
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> SceneBlueprint:
+        data = dict(data)
         beats_raw = data.pop("beats", [])
         beats = [ComedicBeat.from_dict(b) if isinstance(b, dict) else b for b in beats_raw]
         return cls(beats=beats, **data)
@@ -144,6 +161,7 @@ class ChapterBlueprint:
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> ChapterBlueprint:
+        data = dict(data)
         scenes_raw = data.pop("scenes", [])
         scenes = [SceneBlueprint.from_dict(s) if isinstance(s, dict) else s for s in scenes_raw]
         return cls(scenes=scenes, **data)

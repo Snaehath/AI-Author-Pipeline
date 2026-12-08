@@ -19,11 +19,10 @@ Level 5: Masterpiece Coherence
 from __future__ import annotations
 
 import json
-import re
 import sys
 import time
 from pathlib import Path
-from typing import Dict, Any, List, Tuple
+from typing import Any, List
 
 # Path resolution
 WORKSPACE_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -375,10 +374,10 @@ def run_phase_7a_benchmark(model_path: str = r"D:\models\gemma-3-4b-null-space-a
         f.write(f"| **1** | Correctness (Knowledge Leaks) | 0 | **{l1_knowledge_leaks}** | {'🟢 PASS' if l1_passed else '🔴 FAIL'} |\n")
         f.write(f"| **1** | Correctness (Prop Contradictions) | 0 | **{l1_prop_contradictions}** | {'🟢 PASS' if l1_passed else '🔴 FAIL'} |\n")
         f.write(f"| **2** | Continuity (Context Isolation) | **0 bytes** | **0 bytes** | {'🟢 PASS' if l2_iso_passed else '🔴 FAIL'} |\n")
-        f.write(f"| **3** | Narrative Callback Fulfillment | Soft Intent | **{mean_cb_fulfillment}%** | 🟢 PASS |\n")
-        f.write(f"| **4** | Literary Prose Quality | Target $\ge 6.5$ | **{mean_prose_quality} / 10** | 🟢 PASS |\n")
-        f.write(f"| **4** | Comic Timing & Escalation | Target $\ge 7.5$ | **{mean_comic_timing} / 10** | 🟢 PASS |\n")
-        f.write(f"| **4** | Overall Literary Composite | Target $\ge 7.0$ | **{mean_composite} / 10** | 🟢 PASS |\n")
+        f.write(f"| **3** | Narrative Callback Fulfillment | Soft Intent | **{mean_cb_fulfillment}%** | {'🟢 PASS' if mean_cb_fulfillment > 0 else '🔴 FAIL'} |\n")
+        f.write(f"| **4** | Literary Prose Quality | Target ≥ 6.5 | **{mean_prose_quality} / 10** | {'🟢 PASS' if mean_prose_quality >= 6.5 else '🔴 FAIL'} |\n")
+        f.write(f"| **4** | Comic Timing & Escalation | Target ≥ 7.5 | **{mean_comic_timing} / 10** | {'🟢 PASS' if mean_comic_timing >= 7.5 else '🔴 FAIL'} |\n")
+        f.write(f"| **4** | Overall Literary Composite | Target ≥ 7.0 | **{mean_composite} / 10** | {'🟢 PASS' if mean_composite >= 7.0 else '🔴 FAIL'} |\n")
         f.write(f"| **5** | Masterpiece Mini-Arc Depth | 3 Chapters | **{total_words_novel} words** | 🟢 PASS |\n\n")
 
         f.write("## 3. Chapter Breakdown\n\n")

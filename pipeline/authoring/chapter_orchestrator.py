@@ -10,8 +10,7 @@ from __future__ import annotations
 import json
 import re
 import sys
-import time
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional, Any, List, Dict, Tuple
 
@@ -22,21 +21,19 @@ if str(WORKSPACE_ROOT) not in sys.path:
 if str(WORKSPACE_ROOT.parent) not in sys.path:
     sys.path.insert(0, str(WORKSPACE_ROOT.parent))
 
-from AI_Author.pipeline.authoring.comic_blueprint import ChapterBlueprint, SceneBlueprint
+from AI_Author.pipeline.authoring.comic_blueprint import ChapterBlueprint
 from AI_Author.pipeline.authoring.authoring_state import AuthoringState, StoryBible
-from AI_Author.pipeline.authoring.comedy_auditor import ComedyAuditor, CompleteAuditResult
+from AI_Author.pipeline.authoring.comedy_auditor import ComedyAuditor
 from AI_Author.pipeline.authoring.scene_composer import SceneComposer, SceneOutput
 from AI_Author.pipeline.authoring.gated_prose_reviser import GatedProseReviser, GatedRevisionResult
 from AI_Author.pipeline.authoring.plot_invariant_checker import PlotInvariantChecker
 from AI_Author.pipeline.authoring.story_director import StoryDirector
+from AI_Author.pipeline.authoring.theme_engine import ThematicArchitecture, ReaderStakesMatrix
 from AI_Author.pipeline.authoring.chapter_critic import ChapterCritic, ChapterCriticReport
 from AI_Author.pipeline.authoring.targeted_chapter_reviser import TargetedChapterReviser
 from AI_Author.pipeline.authoring.live_canon import (
     LiveCanonManager,
-    CanonFact,
-    CanonDecision,
     EmergenceCandidate,
-    EmergenceGateDecision,
 )
 from AI_Author.utils.logger import setup_logger
 
@@ -60,6 +57,8 @@ class ChapterOutput:
     revision_manifest: Dict[str, Any] = field(default_factory=dict)
     critic_report: Dict[str, Any] = field(default_factory=dict)
     live_canon_updates: Dict[str, Any] = field(default_factory=dict)
+    boundary_stats: Dict[str, Any] = field(default_factory=dict)
+    catchphrase_stats: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -77,6 +76,8 @@ class ChapterOutput:
             "revision_manifest": self.revision_manifest,
             "critic_report": self.critic_report,
             "live_canon_updates": self.live_canon_updates,
+            "boundary_stats": self.boundary_stats,
+            "catchphrase_stats": self.catchphrase_stats,
         }
 
 
@@ -93,7 +94,11 @@ class ChapterOrchestrator:
         critic: Optional[ChapterCritic] = None,
         targeted_reviser: Optional[TargetedChapterReviser] = None,
         live_canon: Optional[LiveCanonManager] = None,
+        theme: Optional[ThematicArchitecture] = None,
+        stakes: Optional[ReaderStakesMatrix] = None,
     ):
+        self.theme = theme
+        self.stakes = stakes
         self.auditor = auditor or ComedyAuditor()
         self.composer = composer or SceneComposer(auditor=self.auditor)
         self.gated_reviser = gated_reviser
@@ -253,6 +258,8 @@ class ChapterOrchestrator:
                     scene_blueprint=scene_bp,
                     bible=bible,
                     current_state=state,
+                    theme=self.theme,
+                    stakes=self.stakes,
                 )
 
             scene_out = self.composer.compose_scene(
@@ -373,6 +380,13 @@ class ChapterOrchestrator:
             with open(ch_file, "w", encoding="utf-8") as f:
                 f.write(final_chapter_text)
 
+            boundary_stats_dict = dict(getattr(self.composer.generator, "boundary_stats", {}))
+            boundary_stats_dict["grounding"] = dict(getattr(self.composer.generator, "grounding_stats", {}))
+            catchphrase_stats_dict = {
+                "usage_counts": dict(state.phrase_usage_counts),
+                "last_seen_beat": dict(state.phrase_last_seen_beat),
+            }
+
             manifest_file = output_dir / f"chapter_{blueprint.chapter_num:02d}_manifest.json"
             out_data = {
                 "chapter_num": blueprint.chapter_num,
@@ -386,12 +400,21 @@ class ChapterOrchestrator:
                 "revision_manifest": revision_manifest,
                 "critic_report": critic_dict,
                 "live_canon_updates": live_canon_dict,
+                "boundary_stats": boundary_stats_dict,
+                "catchphrase_stats": catchphrase_stats_dict,
             }
             with open(manifest_file, "w", encoding="utf-8") as f:
                 json.dump(out_data, f, indent=2)
 
             logger.info(f"Saved chapter text to: {ch_file}")
             logger.info(f"Saved manifest to: {manifest_file}")
+
+        boundary_stats_dict = dict(getattr(self.composer.generator, "boundary_stats", {}))
+        boundary_stats_dict["grounding"] = dict(getattr(self.composer.generator, "grounding_stats", {}))
+        catchphrase_stats_dict = {
+            "usage_counts": dict(state.phrase_usage_counts),
+            "last_seen_beat": dict(state.phrase_last_seen_beat),
+        }
 
         return ChapterOutput(
             chapter_num=blueprint.chapter_num,
@@ -408,4 +431,6 @@ class ChapterOrchestrator:
             revision_manifest=revision_manifest,
             critic_report=critic_dict,
             live_canon_updates=live_canon_dict,
+            boundary_stats=boundary_stats_dict,
+            catchphrase_stats=catchphrase_stats_dict,
         )

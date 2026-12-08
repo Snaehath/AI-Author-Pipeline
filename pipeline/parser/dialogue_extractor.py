@@ -86,7 +86,6 @@ class DialogueExtractor:
 
     def _extract_speech_tag(self, text: str, quote_start: int, quote_end: int) -> tuple[str, Optional[str]]:
         """Extracts the non-dialogue sentence context (speech tag) near a quote and infers speaker."""
-        tag_parts = []
         # Check text after quote up to clause end
         after_text = text[quote_end:].split(".")[0].strip()
         if after_text.startswith((",", " -", "-")):

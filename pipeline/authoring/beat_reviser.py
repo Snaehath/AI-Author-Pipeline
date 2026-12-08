@@ -7,10 +7,9 @@ Draft 0 -> Audit -> Revision -> Draft 1 -> Final
 
 from __future__ import annotations
 
-import re
 import sys
 from pathlib import Path
-from typing import Optional, Any, List
+from typing import Optional, Any
 
 # Path resolution
 WORKSPACE_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -22,6 +21,7 @@ if str(WORKSPACE_ROOT.parent) not in sys.path:
 from AI_Author.pipeline.authoring.comic_blueprint import ComedicBeat
 from AI_Author.pipeline.authoring.authoring_state import AuthoringState, StoryBible
 from AI_Author.pipeline.authoring.comedy_auditor import CompleteAuditResult, ComedyAuditor
+from AI_Author.pipeline.authoring.entity_grounding import EntityGroundingGate
 from AI_Author.utils.logger import setup_logger
 
 logger = setup_logger("AI_Author.Authoring.BeatReviser")
@@ -62,18 +62,44 @@ class BeatReviser:
         user_prompt = (
             f"ORIGINAL DRAFT:\n{draft}\n\n"
             f"COMIC MECHANISM: {beat.mechanism}\n"
-            f"TARGET PAYOFF: {beat.payoff}\n\n"
+            f"TARGET PAYOFF: {beat.payoff}\n"
+            f"CAST (do not add any other named person): {', '.join(bible.characters)}\n\n"
             "Rewrite and polish this draft now:"
         )
 
-        max_tokens = max(250, beat.target_tokens + 50)
+        max_tokens = max(420, int(beat.target_tokens * 1.6))
         revised = self.generator._generate(
             system_prompt=system_prompt,
             user_prompt=user_prompt,
             max_new_tokens=max_tokens,
             temperature=0.68,
         )
+        if hasattr(self.generator, "validator"):
+            check = self.generator.validator.validate(revised)
+            if not check.is_valid and check.suggested_action == "TRIM_SAFE" and check.safe_trimmed_text:
+                repaired, ok = self.generator.validator.repair(revised, check)
+                if ok:
+                    return repaired
         return revised
+
+    def _revision_is_acceptable(
+        self,
+        draft: str,
+        draft_audit: CompleteAuditResult,
+        revised: str,
+        revised_audit: CompleteAuditResult,
+        bible: StoryBible,
+    ) -> bool:
+        """A revision must not lower the audit score or introduce characters outside the StoryBible."""
+        if not revised.strip():
+            return False
+        if revised_audit.literary_scorecard.overall_composite < draft_audit.literary_scorecard.overall_composite:
+            return False
+        grounding = getattr(self.generator, "grounding", None)
+        if isinstance(grounding, EntityGroundingGate):
+            if grounding.check(revised, bible).violation_count > grounding.check(draft, bible).violation_count:
+                return False
+        return True
 
     def run_iterative_generation(
         self,
@@ -105,11 +131,16 @@ class BeatReviser:
             revised_text = self.revise_beat(current_draft, current_audit, beat, state, bible)
             revised_audit = self.auditor.audit(revised_text, beat=beat, story_bible=bible)
 
+            accepted = self._revision_is_acceptable(current_draft, current_audit, revised_text, revised_audit, bible)
             history.append({
                 "pass": pass_idx,
                 "text": revised_text,
                 "audit": revised_audit.to_dict(),
+                "accepted": accepted,
             })
+            if not accepted:
+                logger.info(f"Rejected revision pass {pass_idx} on beat '{beat.beat_id}' (regressed score or grounding).")
+                break
 
             current_draft = revised_text
             current_audit = revised_audit

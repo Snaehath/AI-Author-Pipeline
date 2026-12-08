@@ -4,15 +4,11 @@ Unit tests for Story Director Multi-Perspective Writing Room (AI Author Studio P
 
 from __future__ import annotations
 
-import pytest
 
 from AI_Author.pipeline.authoring.character_psychology import DeepCharacterModel, PsychologicalPillars
 from AI_Author.pipeline.authoring.theme_engine import ThematicArchitecture, ThematicPolarity, ReaderStakesMatrix
 from AI_Author.pipeline.authoring.comic_blueprint import SceneBlueprint
 from AI_Author.pipeline.authoring.story_director import (
-    CharacterDirector,
-    PlotThemeDirector,
-    ReaderDirector,
     StoryDirector,
 )
 

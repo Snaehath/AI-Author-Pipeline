@@ -10,7 +10,7 @@ from AI_Author.pipeline.authoring.plot_invariant_checker import PlotInvariantChe
 from AI_Author.pipeline.authoring.prose_auditor import ProseAuditor
 from AI_Author.pipeline.authoring.targeted_prose_reviser import TargetedProseReviser
 from AI_Author.pipeline.authoring.blind_evaluator import BlindEvaluator
-from AI_Author.pipeline.authoring.authoring_state import StoryBible, AuthoringState
+from AI_Author.pipeline.authoring.authoring_state import StoryBible
 from AI_Author.pipeline.authoring.comic_blueprint import CharacterSpec
 
 

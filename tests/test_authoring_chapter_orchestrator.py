@@ -3,10 +3,8 @@ Unit tests for Chapter Orchestrator (Unit 4 & Unit 5).
 """
 
 from unittest.mock import MagicMock
-import pytest
-from pathlib import Path
 
-from AI_Author.pipeline.authoring.comic_blueprint import ChapterBlueprint, SceneBlueprint, ComedicBeat
+from AI_Author.pipeline.authoring.comic_blueprint import ChapterBlueprint, SceneBlueprint
 from AI_Author.pipeline.authoring.authoring_state import StoryBible
 from AI_Author.pipeline.authoring.chapter_orchestrator import ChapterOrchestrator
 from AI_Author.pipeline.authoring.scene_composer import SceneOutput

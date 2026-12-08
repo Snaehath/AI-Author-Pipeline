@@ -6,7 +6,6 @@ Unit tests for Phase 4C-1: Generalization Benchmark Construction & Invariants.
 
 import json
 from pathlib import Path
-import pytest
 
 from dataset_generator.generalization_dataset_builder import (
     compute_sha256,

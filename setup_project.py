@@ -9,28 +9,54 @@ so anyone can replicate this project with 1 command.
 import urllib.request
 from pathlib import Path
 import sys
-import json
 
 # Ensure project root is in sys.path
 PROJECT_ROOT = Path(__file__).resolve().parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+for _p in (PROJECT_ROOT, PROJECT_ROOT.parent):  # parent makes `import AI_Author` resolvable
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 from AI_Author.utils.logger import setup_logger
 
 logger = setup_logger("AI_Author.Setup")
 
-# Public Domain Project Gutenberg Comedy Books Map
+# Public-domain Project Gutenberg comedy books: local name -> (ebook id, expected title prefix).
+# Every id below was verified against the live "Title:" header. The expected title is checked
+# on every run so a wrong id can never silently put a non-comedy text into the corpus again.
 GUTENBERG_BOOKS = {
-    "right_ho": "https://www.gutenberg.org/cache/epub/10554/pg10554.txt",
-    "my_man_jeeves": "https://www.gutenberg.org/cache/epub/8164/pg8164.txt",
-    "three_men_in_a_boat": "https://www.gutenberg.org/cache/epub/308/pg308.txt",
-    "a_damsel_in_distress": "https://www.gutenberg.org/cache/epub/2233/pg2233.txt",
-    "the_inimitable_jeeves": "https://www.gutenberg.org/cache/epub/6753/pg6753.txt",
-    "something_fresh": "https://www.gutenberg.org/cache/epub/2042/pg2042.txt",
-    "psmith_in_the_city": "https://www.gutenberg.org/cache/epub/1913/pg1913.txt",
-    "the_diary_of_a_nobody": "https://www.gutenberg.org/cache/epub/2631/pg2631.txt",
+    "right_ho": (10554, "Right Ho, Jeeves"),
+    "my_man_jeeves": (8164, "My man Jeeves"),
+    "three_men_in_a_boat": (308, "Three men in a boat"),
+    "three_men_on_the_bummel": (2183, "Three men on the bummel"),
+    "idle_thoughts": (849, "The Idle Thoughts of an Idle Fellow"),
+    "a_damsel_in_distress": (2233, "A Damsel in Distress"),
+    "something_fresh": (2042, "Something New"),
+    "psmith_in_the_city": (6753, "Psmith in the City"),
+    "the_diary_of_a_nobody": (1026, "The Diary of a Nobody"),
+    "jill_the_reckless": (20533, "Jill the Reckless"),
+    "love_among_the_chickens": (3829, "Love Among the Chickens"),
+    "piccadilly_jim": (2005, "Piccadilly Jim"),
+    "the_adventures_of_sally": (7464, "The Adventures of Sally"),
+    "the_clicking_of_cuthbert": (7028, "The Clicking of Cuthbert"),
+    "the_little_nugget": (6683, "The Little Nugget"),
+    "the_man_upstairs": (6768, "The Man Upstairs"),
+    "uneasy_money": (6684, "Uneasy Money"),
 }
+
+
+def gutenberg_url(ebook_id: int) -> str:
+    return f"https://www.gutenberg.org/cache/epub/{ebook_id}/pg{ebook_id}.txt"
+
+
+def read_gutenberg_title(text: str) -> str:
+    for line in text.splitlines()[:80]:
+        if line.lower().startswith("title:"):
+            return line.split(":", 1)[1].strip()
+    return ""
+
+
+def title_matches(text: str, expected: str) -> bool:
+    return read_gutenberg_title(text).lower().startswith(expected.lower())
 
 
 def setup_workspace():
@@ -56,18 +82,32 @@ def setup_workspace():
     books_dir = PROJECT_ROOT / "books"
     downloaded_count = 0
 
-    for book_id, url in GUTENBERG_BOOKS.items():
+    for book_id, (ebook_id, expected_title) in GUTENBERG_BOOKS.items():
         dest_path = books_dir / f"{book_id}.txt"
         if dest_path.exists():
-            logger.info(f"  • Found existing book: '{book_id}.txt'")
-            downloaded_count += 1
-            continue
+            existing = dest_path.read_text(encoding="utf-8", errors="replace")
+            if title_matches(existing, expected_title):
+                logger.info(f"  • Found verified book: '{book_id}.txt'")
+                downloaded_count += 1
+                continue
+            logger.error(
+                f"  ! '{book_id}.txt' is actually '{read_gutenberg_title(existing)}', "
+                f"expected '{expected_title}'. Re-downloading."
+            )
 
         try:
-            logger.info(f"  • Downloading '{book_id}' from Gutenberg...")
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req) as resp, open(dest_path, "wb") as f:
-                f.write(resp.read())
+            logger.info(f"  • Downloading '{book_id}' (Gutenberg #{ebook_id})...")
+            req = urllib.request.Request(gutenberg_url(ebook_id), headers={"User-Agent": "AI-Author-Setup/1.0"})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = resp.read()
+            text = data.decode("utf-8", errors="replace")
+            if not title_matches(text, expected_title):
+                logger.error(
+                    f"  ! Gutenberg #{ebook_id} is '{read_gutenberg_title(text)}', expected "
+                    f"'{expected_title}'. Not saved."
+                )
+                continue
+            dest_path.write_bytes(data)
             logger.info(f"  ✓ Saved '{book_id}.txt'")
             downloaded_count += 1
         except Exception as e:
@@ -108,8 +148,8 @@ def setup_workspace():
     logger.info("✓ AI Author Studio Setup Complete!")
     logger.info("==================================================")
     logger.info("To train models and generate novels, run:")
-    logger.info("  python trainer/dpo_trainer.py")
-    logger.info("  python inference/novel_builder_v2.py --chapters 5 --title \"The Mischief at Blackwood Manor\"")
+    logger.info("  python -m pytest tests/")
+    logger.info("  python run_pipeline.py --help")
     logger.info("==================================================")
 
 

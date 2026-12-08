@@ -21,9 +21,7 @@ from story_engine.state.objects import StoryObject
 from story_engine.epistemic.world_truth import WorldTruthBase
 from story_engine.epistemic.character_knowledge import EpistemicTracker
 from story_engine.contracts.scene import SceneContract
-from story_engine.events.event import StoryEvent, EventType
-from story_engine.events.diff import StateDelta
-from pipeline.inference.best_of_n_selector import CompilerGuidedSearch, CandidateEvaluation
+from pipeline.inference.best_of_n_selector import CompilerGuidedSearch
 
 
 @pytest.fixture

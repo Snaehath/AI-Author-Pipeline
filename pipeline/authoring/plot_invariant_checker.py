@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field, asdict
-from typing import List, Dict, Any, Optional, Set
+from typing import List, Dict, Any, Optional
 
 from AI_Author.pipeline.authoring.authoring_state import StoryBible, AuthoringState
 

@@ -25,7 +25,6 @@ import pytest
 
 from dataset_generator.sft_scorer import (
     TIER_GOLD,
-    TIER_STRONG,
     compute_mechanism_confidence,
     compute_sft_score,
 )

@@ -3,9 +3,8 @@ Unit tests for Scene Composer (Unit 3).
 """
 
 from unittest.mock import MagicMock
-import pytest
 
-from AI_Author.pipeline.authoring.comic_blueprint import SceneBlueprint, ComedicBeat, CharacterSpec
+from AI_Author.pipeline.authoring.comic_blueprint import SceneBlueprint, ComedicBeat
 from AI_Author.pipeline.authoring.authoring_state import AuthoringState, StoryBible
 from AI_Author.pipeline.authoring.comedy_auditor import ComedyAuditor
 from AI_Author.pipeline.authoring.scene_composer import SceneComposer

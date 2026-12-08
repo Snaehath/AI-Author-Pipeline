@@ -5,8 +5,6 @@ Executes automated checks on character discovery, trait extraction, goal/relatio
 arc tracking, and end-to-end character_analysis.json generation.
 """
 
-import json
-import os
 import sys
 import tempfile
 import unittest
@@ -20,7 +18,6 @@ if str(PROJECT_ROOT) not in sys.path:
 from AI_Author.pipeline.analyzer.character_extractor import CharacterExtractor
 from AI_Author.pipeline.analyzer.trait_extractor import TraitExtractor
 from AI_Author.pipeline.analyzer.goal_relationship_mapper import GoalRelationshipMapper
-from AI_Author.pipeline.analyzer.arc_tracker import ArcTracker
 from AI_Author.pipeline.analyzer.character_analyzer import CharacterAnalyzer
 from AI_Author.pipeline.ingestion.pipeline import IngestionPipeline
 from AI_Author.pipeline.parser.chapter_parser import ChapterParser

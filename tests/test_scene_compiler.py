@@ -19,14 +19,8 @@ from story_engine.state.checkpoints import StoryCheckpointManager
 from story_engine.epistemic.world_truth import WorldTruthBase
 from story_engine.epistemic.character_knowledge import EpistemicTracker
 from story_engine.contracts.scene import SceneContract
-from story_engine.contracts.mapper import BlueprintContractMapper
 from story_engine.scene_compiler import StatefulSceneCompiler
 from story_engine.events.event import StoryEvent, EventType
-try:
-    from AI_Author.pipeline.inference.blueprint_planner import ChapterBlueprint
-except ImportError:
-    from pipeline.inference.blueprint_planner import ChapterBlueprint
-
 
 @pytest.fixture
 def test_setup():

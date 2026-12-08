@@ -10,7 +10,7 @@ Implements controlled emergence allowing the AI to surprise itself safely:
 from __future__ import annotations
 
 from enum import Enum
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, asdict
 from typing import Dict, List, Any, Optional
 
 from AI_Author.pipeline.authoring.authoring_state import StoryBible

@@ -22,7 +22,7 @@ from dataclasses import dataclass, field, asdict
 from typing import Dict, Any, List, Optional
 
 from AI_Author.pipeline.authoring.prose_auditor import ProseAuditor
-from AI_Author.pipeline.authoring.two_pass_transformer import TwoPassTransformer, TransformationResult
+from AI_Author.pipeline.authoring.two_pass_transformer import TwoPassTransformer
 from AI_Author.pipeline.authoring.semantic_preservation_checker import SemanticPreservationChecker, SemanticPreservationReport
 from AI_Author.pipeline.authoring.semantic_fact_model import StructuredFactModel
 from AI_Author.pipeline.authoring.authoring_state import StoryBible, AuthoringState

@@ -11,9 +11,7 @@ Mechanically audits Chapter N+1 against Chapter N Checkpoint and ContinuityContr
 from __future__ import annotations
 
 import re
-import sys
 from dataclasses import dataclass, field, asdict
-from pathlib import Path
 from typing import Dict, List, Any, Optional
 
 from AI_Author.pipeline.authoring.continuity_contract import ContinuityContract, NarrativeCallback
@@ -84,7 +82,7 @@ class CrossChapterContinuityChecker:
 
             # Look for dialogue lines or narrative mentions attributed to this character
             # e.g., Aunt Agatha: "..." or Agatha said "..."
-            char_short = char_name.split()[-1].lower()
+            char_name.split()[-1].lower()
             for forbidden in spec.forbidden_facts:
                 forbidden_lower = forbidden.lower()
                 # Check if forbidden statement is directly stated by the character

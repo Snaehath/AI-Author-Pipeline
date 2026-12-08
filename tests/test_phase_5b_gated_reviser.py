@@ -9,19 +9,15 @@ Validates:
 5. 14-item benchmark contracts.
 """
 
-import pytest
 from unittest.mock import MagicMock
 
 from AI_Author.pipeline.authoring.gated_prose_reviser import (
     GatedProseReviser,
-    ProseAuditResult,
-    GatedRevisionResult,
 )
 from AI_Author.pipeline.authoring.semantic_fact_model import StructuredFactModel
 from AI_Author.pipeline.authoring.semantic_preservation_checker import SemanticPreservationReport
 from AI_Author.pipeline.authoring.transformation_benchmark import (
     get_curated_14_paragraph_benchmark,
-    BenchmarkItem,
 )
 
 

@@ -6,7 +6,7 @@ required state changes, and forbidden revelations for a single scene.
 """
 
 from dataclasses import dataclass, field, asdict
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any
 
 
 @dataclass

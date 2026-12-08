@@ -8,7 +8,7 @@ Emotion Timeline), and outputs outputs/<book_slug>/emotion_analysis.json.
 
 import json
 import sys
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 

@@ -4,11 +4,9 @@ Unit tests for Chapter Critic & Originality Auditor (AI Author Studio Phase 8).
 
 from __future__ import annotations
 
-import pytest
 
 from AI_Author.pipeline.authoring.chapter_critic import (
     CriticDiagnosis,
-    ChapterCriticReport,
     ChapterCritic,
 )
 

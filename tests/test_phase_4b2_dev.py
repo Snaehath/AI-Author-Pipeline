@@ -5,9 +5,7 @@ Unit and regression tests for Phase 4B-2 DEV set partitioning, invariants, and d
 """
 
 import json
-from pathlib import Path
 
-import pytest
 
 from dataset_generator.dev_dataset_builder import (
     DEFAULT_DEV_OUT_PATH,
@@ -15,7 +13,6 @@ from dataset_generator.dev_dataset_builder import (
     DEFAULT_REPORT_MANIFEST_PATH,
     DEFAULT_TEST_PATH,
     DEFAULT_TRAIN_PATH,
-    build_dev_dataset,
     compute_sha256,
 )
 

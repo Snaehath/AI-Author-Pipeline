@@ -7,7 +7,7 @@ executes comprehensive character profile & arc analysis, and outputs outputs/<bo
 
 import json
 import sys
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 
@@ -113,7 +113,10 @@ class CharacterAnalyzer:
             "section", "chapter", "preface", "title", "author", "rights", "reserved",
             "this", "that", "there", "here", "what", "where", "when", "with", "from",
             "about", "please", "royalty", "donations", "vanilla", "archive", "literary",
-            "terms", "general", "volunteers", "service", "professor", "public", "domain"
+            "terms", "general", "volunteers", "service", "professor", "public", "domain",
+            # Sentence-initial function words that capitalization-based discovery mistakes for names
+            "and", "but", "then", "you", "why", "well", "after", "how", "now", "yes", "no", "one",
+            "for", "picture", "oh", "if", "so", "not", "all", "they", "we", "she", "he", "it",
         }
 
         chapter_texts: List[str] = []
@@ -130,6 +133,10 @@ class CharacterAnalyzer:
 
         # Step 1: Discover Characters
         character_map = self.character_extractor.discover_characters(chapter_texts)
+        character_map = {
+            name: aliases for name, aliases in character_map.items()
+            if not any(tok.lower() in IGNORE_NAMES for tok in name.split())
+        }
 
         # Step 2: Build Character Profiles
         profiles: List[CharacterProfile] = []

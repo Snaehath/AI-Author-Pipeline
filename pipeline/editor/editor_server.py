@@ -9,8 +9,8 @@ import json
 import sys
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
-from typing import Dict, Any, Optional
-from urllib.parse import urlparse, parse_qs
+from typing import Any
+from urllib.parse import urlparse
 
 # Ensure project root is in sys.path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent

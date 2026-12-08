@@ -8,7 +8,6 @@ Provides machine-checkable structured atomic representations of narrative paragr
 
 from __future__ import annotations
 
-import json
 from dataclasses import dataclass, field, asdict
 from typing import List, Dict, Any, Optional
 

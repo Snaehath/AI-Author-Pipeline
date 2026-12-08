@@ -56,7 +56,7 @@ class StoryGenerator:
             lora_p = self.config.get("lora_adapter_path", "models/story_lora_adapter")
             self.model, self.tokenizer = load_inference_model_and_tokenizer(
                 str(self.root_dir / base_p),
-                str(self.root_dir / lora_p),
+                str(self.root_dir / lora_p) if lora_p else None,
             )
 
     def _load_config(self) -> Dict[str, Any]:

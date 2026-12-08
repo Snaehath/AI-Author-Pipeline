@@ -10,7 +10,7 @@ Provides strongly typed, prioritized contracts directing surgical prose revision
 from __future__ import annotations
 
 from dataclasses import dataclass, field, asdict
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any
 
 CANONICAL_DEFECT_TYPES = [
     "MELODRAMATIC_CLICHE",

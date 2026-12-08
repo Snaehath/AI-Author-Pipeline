@@ -21,7 +21,7 @@ import re
 import sys
 import time
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import List
 
 # Path resolution
 WORKSPACE_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -57,7 +57,7 @@ def run_phase_5a():
     logger.info("============================================================")
 
     bible = build_full_chapter_story_bible()
-    blueprint = build_full_chapter_blueprint()
+    build_full_chapter_blueprint()
 
     # Load Frozen Chapter 1 Baseline (Regime A)
     baseline_path = WORKSPACE_ROOT / "reports" / "phase_5_chapter_1" / "chapter_01_the_affair_of_the_prize_marrow.md"

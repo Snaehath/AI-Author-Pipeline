@@ -31,7 +31,6 @@ import re
 import sys
 import time
 from pathlib import Path
-from typing import Dict, Any, List, Tuple
 
 # Path resolution
 WORKSPACE_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -47,7 +46,7 @@ from AI_Author.pipeline.authoring.semantic_preservation_checker import SemanticP
 from AI_Author.pipeline.authoring.two_pass_transformer import TwoPassTransformer
 from AI_Author.pipeline.authoring.gated_prose_reviser import GatedProseReviser
 from AI_Author.pipeline.authoring.chapter_orchestrator import ChapterOrchestrator
-from AI_Author.pipeline.authoring.authoring_state import StoryBible, AuthoringState
+from AI_Author.pipeline.authoring.authoring_state import StoryBible
 from AI_Author.pipeline.authoring.plot_invariant_checker import PlotInvariantChecker
 from AI_Author.utils.logger import setup_logger
 

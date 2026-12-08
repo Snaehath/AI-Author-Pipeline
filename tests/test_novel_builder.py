@@ -4,8 +4,6 @@ Unit and Integration Tests for Automated Novel Builder.
 Executes automated checks on multi-chapter novel generation and workspace file exports.
 """
 
-import json
-import os
 import sys
 import tempfile
 import unittest

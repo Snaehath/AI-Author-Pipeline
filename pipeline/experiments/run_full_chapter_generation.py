@@ -7,7 +7,6 @@ to produce a complete comedic chapter.
 
 from __future__ import annotations
 
-import json
 import sys
 import time
 from pathlib import Path
@@ -25,7 +24,7 @@ from AI_Author.pipeline.authoring.comic_blueprint import (
     ComedicBeat,
     CharacterSpec,
 )
-from AI_Author.pipeline.authoring.authoring_state import StoryBible, AuthoringState
+from AI_Author.pipeline.authoring.authoring_state import StoryBible
 from AI_Author.pipeline.authoring.beat_generator import BeatGenerator
 from AI_Author.pipeline.authoring.comedy_auditor import ComedyAuditor
 from AI_Author.pipeline.authoring.beat_reviser import BeatReviser

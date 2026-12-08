@@ -5,7 +5,6 @@ Classifies dominant emotion states and identifies narrative shift triggers
 for emotion timeline points.
 """
 
-from typing import Dict, Any, Optional
 from AI_Author.pipeline.analyzer.pov_detector import KnowledgeItem
 from AI_Author.utils.logger import setup_logger
 

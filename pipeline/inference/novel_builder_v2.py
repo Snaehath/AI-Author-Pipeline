@@ -85,7 +85,7 @@ class NovelBuilderV2:
 
     def _init_epistemic_base(self):
         """Registers secrets and initializes private knowledge bases."""
-        f1 = self.truth.register_fact("fact_teapot_mislaid", "The teapot was mislaid behind books by Professor Thorne", category="secret")
+        self.truth.register_fact("fact_teapot_mislaid", "The teapot was mislaid behind books by Professor Thorne", category="secret")
         self.epistemic.grant_knowledge("barnaby", "fact_teapot_mislaid")
 
     def generate_novel_v2(

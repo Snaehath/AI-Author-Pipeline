@@ -12,7 +12,6 @@ Calculates:
 
 from typing import Dict, Any, List, Optional
 from pathlib import Path
-import json
 
 
 class ExperimentReporter:

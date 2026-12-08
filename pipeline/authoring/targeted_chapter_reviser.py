@@ -13,7 +13,7 @@ import re
 from dataclasses import dataclass, field, asdict
 from typing import Dict, List, Any, Optional
 
-from AI_Author.pipeline.authoring.chapter_critic import CriticDiagnosis, ChapterCriticReport
+from AI_Author.pipeline.authoring.chapter_critic import ChapterCriticReport
 from AI_Author.pipeline.authoring.plot_invariant_checker import PlotInvariantChecker
 from AI_Author.utils.logger import setup_logger
 

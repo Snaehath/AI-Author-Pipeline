@@ -13,8 +13,8 @@ from collections import Counter
 from dataclasses import dataclass, field, asdict
 from typing import List, Dict, Any, Optional
 
-from AI_Author.pipeline.authoring.comic_blueprint import ComedicBeat, CharacterSpec
-from AI_Author.pipeline.authoring.authoring_state import AuthoringState, StoryBible
+from AI_Author.pipeline.authoring.comic_blueprint import ComedicBeat
+from AI_Author.pipeline.authoring.authoring_state import StoryBible
 
 
 @dataclass

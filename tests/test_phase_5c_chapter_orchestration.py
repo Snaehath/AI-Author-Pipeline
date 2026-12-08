@@ -10,12 +10,9 @@ Validates:
 """
 
 from unittest.mock import MagicMock
-import pytest
-from pathlib import Path
 
-from AI_Author.pipeline.authoring.chapter_orchestrator import ChapterOrchestrator, ChapterOutput
-from AI_Author.pipeline.authoring.gated_prose_reviser import GatedProseReviser, GatedRevisionResult, ProseAuditResult
-from AI_Author.pipeline.authoring.comic_blueprint import ChapterBlueprint, SceneBlueprint
+from AI_Author.pipeline.authoring.chapter_orchestrator import ChapterOrchestrator
+from AI_Author.pipeline.authoring.gated_prose_reviser import GatedRevisionResult, ProseAuditResult
 from AI_Author.pipeline.authoring.authoring_state import StoryBible
 
 

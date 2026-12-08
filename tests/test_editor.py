@@ -6,7 +6,6 @@ and Editor Server REST API endpoints.
 """
 
 import json
-import os
 import sys
 import tempfile
 import unittest
@@ -18,7 +17,6 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from AI_Author.pipeline.editor.workspace_manager import WorkspaceManager
-from AI_Author.pipeline.editor.editor_server import AuthorStudioHTTPHandler
 
 
 class TestWorkspaceManager(unittest.TestCase):

@@ -7,11 +7,9 @@ Decoupled strictly from the generation loop to prevent feedback contamination.
 
 from __future__ import annotations
 
-import json
 import random
-from dataclasses import dataclass, field, asdict
-from pathlib import Path
-from typing import List, Dict, Any, Optional
+from dataclasses import dataclass, asdict
+from typing import List, Dict, Any
 
 
 @dataclass
