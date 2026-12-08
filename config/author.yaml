@@ -1,0 +1,20 @@
+# AI Author settings. Command-line flags override these; so does --config <file>
+# or the AI_AUTHOR_CONFIG environment variable.
+
+writer:
+  backend: ollama                                   # ollama | gguf | adapter
+  model: huihui_ai/gemma-4-abliterated:E2b-qat      # Ollama model name, GGUF path, or LoRA adapter dir
+  host: http://localhost:11434                      # Ollama only
+  n_ctx: 4096
+
+planner:                                            # premise -> story.yaml (needs Ollama)
+  model: huihui_ai/gemma-4-abliterated:E2b-qat
+  n_ctx: 8192
+  chapters: 6
+  scenes_per_chapter: 3
+  beats_per_scene: 4
+  cast_size: 5
+
+paths:
+  stories: stories                                  # where `plan` saves story files
+  runs: runs                                        # where `write` keeps manuscripts (one folder per story)

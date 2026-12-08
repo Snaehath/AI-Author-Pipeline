@@ -86,19 +86,22 @@ For orientation, the 3-step smoke test started at eval_loss ≈ 3.1.
 
 ## Writing chapters with the pipeline (any writer model)
 
-You don't need to train anything to write chapters. `write_novel.py` runs the full authoring
-pipeline with any of three writers:
+You don't need to train anything to write chapters. `ai-author write` runs the full authoring
+pipeline on any story file with any of three writers:
 
 ```bash
-python write_novel.py --ollama huihui_ai/gemma-4-abliterated:E2b-qat --chapters 1     # any Ollama model
-python write_novel.py --gguf D:/models/gemma-3-4b-null-space-abliterated-writer-q4_k_m.gguf --chapters 1-3
-python write_novel.py --adapter models/comedy_story_adapter --chapters all              # your trained model
+ai-author write stories/my_story.yaml --chapters 1                       # writer from config/author.yaml
+ai-author write stories/my_story.yaml --backend gguf --model D:/models/gemma-3-4b-null-space-abliterated-writer-q4_k_m.gguf
+ai-author write stories/my_story.yaml --backend adapter --model models/comedy_story_adapter   # your trained model
 ```
 
-Output goes to `reports/novel_runs/<timestamp>/`: `manuscript.md` and `run_report.json`
-(words per chapter, critic scores, grounding stats). The story itself (bible, cast and the
-10 chapter blueprints) is the built-in one from `NovelPlanner` and
-`pipeline/authoring/chapter_*_blueprint*.py`. To write a different story, edit those files.
+Output goes to `runs/<story>/`: `chapters/`, `manuscript.md` and `run_report.json` (words per
+chapter, critic scores, grounding stats). See the README's "Using AI Author" section for
+planning a new story with `ai-author plan`.
+
+To compare your trained adapter with the base writer fairly, write the same chapters of the
+same story file into two run folders (`--run runs/base` and `--run runs/adapter`) and read
+them blind.
 
 Or use the adapter directly in code:
 

@@ -10,6 +10,14 @@ import importlib.util
 from importlib.abc import MetaPathFinder, Loader
 from pathlib import Path
 
+# Windows: a pyarrow whose DLLs fail to load makes `import transformers` crash with WinError 6714
+# unless pyarrow is imported (or disabled) first. Do it once here so every entry point is covered.
+if sys.platform == "win32" and "pyarrow" not in sys.modules:
+    try:
+        import pyarrow  # noqa: F401
+    except (OSError, ImportError):
+        sys.modules["pyarrow"] = None
+
 # Ensure ROOT and pipeline directory are in sys.path
 ROOT_DIR = Path(__file__).resolve().parent
 PIPELINE_DIR = ROOT_DIR / "pipeline"

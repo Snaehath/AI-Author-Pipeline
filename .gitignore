@@ -76,3 +76,6 @@ experiments/**/stateful/
 experiments/**/bon/
 experiments/**/checkpoints/
 
+
+# Manuscripts written by `ai-author write`
+runs/
