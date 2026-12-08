@@ -124,8 +124,8 @@ class ProseAuditor:
                                 "Eliminate random ungrounded non-sequitur endings. Conclude with a sharp, grounded "
                                 "comic observation aligned strictly with the established scene props and stakes."
                             ),
-                            character_filter="Narrate through Lord Reginald's aristocratic dread and Barnaby's dry realism.",
-                            preserve_invariants=["Prize Marrow", "Umbrella Stand", "Tea Party stakes"],
+                            character_filter="Narrate through the point-of-view character's established voice and attitude.",
+                            preserve_invariants=["Scene props", "Scene stakes", "Characters present"],
                             negative_constraints=[
                                 "Do NOT introduce random modern objects (socks, cheese wheels)",
                                 "Do NOT alter dialogue turns",
@@ -152,7 +152,7 @@ class ProseAuditor:
                                 "Describe the unfolding disaster with dignified British understatement rather than horror fiction tropes."
                             ),
                             character_filter="High-status aristocratic pomposity collapsing into dignified panic.",
-                            preserve_invariants=["Lord Reginald", "Aunt Agatha", "Scene setting"],
+                            preserve_invariants=["Characters present", "Scene setting"],
                             negative_constraints=["Do NOT strip out comic personality", "Do NOT alter dialogue"],
                         )
                     )
